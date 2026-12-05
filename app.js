@@ -1,6 +1,8 @@
 /**
- * CipherMind — cryptanalysis page: results grouped by category (hash functions, block ciphers),
- * each result against the previous best. Rows with a report open it; `noReport` rows are plain. Shared chrome lives in site.js.
+ * CipherMind — results on a research-area page (<body data-area>): the categories of that area
+ * (symmetric: hash functions, block ciphers; post-quantum), each result against the previous best.
+ * Rows with a report open it; a `noReport` row opens its paper (`url`, new tab) if it has one and is
+ * plain otherwise. Shared chrome lives in site.js.
  */
 (function () {
   "use strict";
@@ -12,12 +14,19 @@
   const algMap = new Map(algorithms.map((a) => [a.id, a]));
 
   // ---------- 2. Categories: one heading + table each (hash functions, block ciphers) ----------
-  const categories = window.YISHAN_CATEGORIES || [{ id: "hash", title: { en: "", zh: "" } }];
+  const pageArea = document.body.dataset.area || "symmetric";
+  const categories = (window.YISHAN_CATEGORIES || [{ id: "hash", title: { en: "", zh: "" } }]).filter(
+    (c) => (c.area || "symmetric") === pageArea
+  );
   const groupsEl = document.getElementById("result-groups");
   const catOf = (r) => (algMap.get(r.algorithm) || {}).category || "hash";
 
+  // A category may rename a column (`columns: { colTime: { en, zh } }`), e.g. when its costs are not time.
+  let colLabels = {};
+  const colLabel = (key) => pick(colLabels[key]) || t(key);
+
   function headCell(key) {
-    const th = el("th", null, t(key));
+    const th = el("th", null, colLabel(key));
     th.scope = "col";
     return th;
   }
@@ -25,6 +34,8 @@
   function buildGroup(cat) {
     const items = results.filter((r) => catOf(r) === cat.id);
     if (!items.length) return null;
+    const labels = cat.columns || {};
+    colLabels = labels;
     const algs = algorithms.filter((a) => (a.category || "hash") === cat.id && items.some((r) => r.algorithm === a.id));
     let active = "all";
 
@@ -78,6 +89,7 @@
     block.append(panel);
 
     function render() {
+      colLabels = labels; // re-rendering after a filter click must use this category's labels
       tbody.replaceChildren(...items.filter((r) => active === "all" || r.algorithm === active).map(resultRow));
     }
     render();
@@ -87,7 +99,7 @@
   // ---------- 3. Results table: one row per result, against the previous best ----------
   function dataCell(cls, labelKey) {
     const td = el("td", cls);
-    td.dataset.label = t(labelKey); // column label for the stacked phone layout
+    td.dataset.label = colLabel(labelKey); // column label for the stacked phone layout
     return td;
   }
 
@@ -100,7 +112,14 @@
     const name = el("th", "ov-name");
     name.scope = "row";
     let link = null;
-    if (item.noReport) {
+    if (item.noReport && item.url) {
+      link = el("a", "ov-link"); // no report page: the row opens the paper instead
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.title = t("openPaperHint");
+      link.append(el("span", null, pick(ov.name) || pick(item.title)), svgFromMarkup(ICONS.arrow));
+    } else if (item.noReport) {
       tr.classList.add("is-static"); // no report page yet: plain text, not clickable
     } else {
       link = el("a", "ov-link");

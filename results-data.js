@@ -58,12 +58,19 @@ window.YISHAN_CONFIG = {
 };
 
 /**
- * Result categories on the symmetric-cryptography page, in display order. Each algorithm
- * names its category; each category gets its own heading and table.
+ * Result categories, in display order. Each category belongs to a research-area page (`area`,
+ * an id from research-areas.js); each algorithm names its category; each category gets its own
+ * heading and table on that page.
  */
 window.YISHAN_CATEGORIES = [
-  { id: "hash", title: { en: "Hash Function Security Analysis", zh: "哈希函数安全性分析" } },
-  { id: "block", title: { en: "Block Cipher Security Analysis", zh: "分组密码安全性分析" } },
+  { id: "hash", area: "symmetric", title: { en: "Hash Function Security Analysis", zh: "哈希函数安全性分析" } },
+  { id: "block", area: "symmetric", title: { en: "Block Cipher Security Analysis", zh: "分组密码安全性分析" } },
+  {
+    id: "multivariate",
+    area: "post-quantum",
+    title: { en: "Post-Quantum Cryptography and Privacy-Preserving Computation", zh: "后量子密码与隐私计算" },
+    columns: { colTime: { en: "Attack cost", zh: "攻击代价" } },
+  },
 ];
 
 /**
@@ -109,6 +116,18 @@ window.YISHAN_ALGORITHMS = [
       en: "Multidimensional linear key recovery with spectral puncturing on full-round PRESENT.",
       zh: "基于谱打孔的多维线性密钥恢复，面向全轮 PRESENT。",
     },
+  },
+  {
+    id: "uov",
+    category: "multivariate",
+    name: "UOV",
+    shortName: "UOV",
+    tone: "blue",
+    variants: "uov-Ip",
+    description: {
+      en: "F4 matrix-cost estimates for the multivariate quadratic systems of UOV.",
+      zh: "面向 UOV 多变量二次方程组的 F4 矩阵复杂度估计。",
+    },
   }
 ];
 
@@ -136,6 +155,10 @@ window.YISHAN_REFERENCES = {
   ZHL24: {
     url: "https://eprint.iacr.org/2024/1136",
     title: "Zhang, Hou and Liu. Probabilistic Linearization: Internal Differential Collisions in up to 6 Rounds of SHA-3. CRYPTO 2024",
+  },
+  UOV: {
+    url: "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf",
+    title: "The UOV team. UOV: Unbalanced Oil and Vinegar. Specification Document, Round 3, version 3.0, 2026",
   },
   LLLQS25: {
     url: "https://doi.org/10.46586/tosc.v2025.i3.577-632",
@@ -717,10 +740,106 @@ window.YISHAN_RESULTS = [
   // modeled success probability 52%, time in full 31-round encryptions). No report page yet,
   // so `noReport` keeps these rows unlinked and out of the report sidebar.
   {
+    id: "uov-ip-f4",
+    algorithm: "uov",
+    primitive: "uov-Ip",
+    witnessCount: 0,
+    theoretical: true,
+    // Files of this result live in the CipherMind site repository (pqc/uov-ip-f4/).
+    repo: { url: "https://github.com/SDUciphermind/CipherMind", branch: "main" },
+
+    title: {
+      en: "F4 Matrix Complexity for uov-Ip: Learning and Replay",
+      zh: "uov-Ip 的 F4 矩阵复杂度：学习与重放",
+    },
+    parameters: {
+      en: "UOV v3.0 · uov-Ip · 45 quadratic equations in 119 variables over GF(256)",
+      zh: "UOV v3.0 · uov-Ip · GF(256) 上 119 个变量的 45 个二次方程",
+    },
+    model: {
+      en: "Classical Algebraic Attack",
+      zh: "经典代数攻击",
+    },
+    shortTitle: {
+      en: "uov-Ip · F4 matrix complexity",
+      zh: "uov-Ip · F4 矩阵复杂度",
+    },
+    overview: {
+      name: { en: "F4 algebraic attack cost for UOV (uov-Ip)", zh: "UOV（uov-Ip）F4 代数攻击复杂度" },
+      time: "2^{136.05}",
+      sota: { value: "2^{146}", cite: "UOV" },
+      gain: { en: "9.95 bits lower", zh: "降低 9.95 比特" },
+    },
+    summary: {
+      en: "Refined F4 matrix-cost estimates for multivariate quadratic systems, applied to uov-Ip. Homogeneous learning followed by affine replay lowers the matrix work from 2^{133.46} to 2^{128.96} field operations, or 2^{136.05} gate equivalents, 9.95 bits below the 2^{146} direct PWXL estimate of the UOV specification [UOV].",
+      zh: "细化多变量二次方程组的 F4 矩阵复杂度估计，并用于 uov-Ip。先做齐次学习、再做仿射重放，把矩阵运算量由 2^{133.46} 降至 2^{128.96} 次域运算，即 2^{136.05} 门等价，比 UOV 规范 [UOV] 给出的直接 PWXL 估计 2^{146} 低 9.95 比特。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Matrix cost for the uov-Ip square core (ω = 2.81)", zh: "uov-Ip 方核的矩阵代价（ω = 2.81）" },
+        columns: [
+          { en: "Route", zh: "路线" },
+          { en: "Matrix work (field ops)", zh: "矩阵运算量（域运算）", align: "right" },
+          { en: "Peak storage (coefficient bits)", zh: "峰值存储（系数比特）", align: "right" },
+        ],
+        rows: [
+          { cells: [{ en: "Direct affine F4", zh: "直接仿射 F4" }, "2^{133.46}", "2^{96.57}"] },
+          { cells: [{ en: "One guess, separate runs", zh: "猜 1 个变量，分别求解" }, "2^{134.73}", "2^{92.70}"] },
+          { ours: true, cells: [{ en: "Ours · homogeneous learning + affine replay", zh: "我们 · 齐次学习 + 仿射重放" }, "2^{128.96}", "2^{93.25}"] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Attack cost (gate equivalents)", zh: "攻击代价（门等价）" },
+        before: 146,
+        after: 136.05,
+        beforeLabel: { en: "Direct PWXL [UOV]", zh: "直接 PWXL [UOV]" },
+        afterLabel: { en: "Ours (F4 learning + replay)", zh: "我们（F4 学习 + 重放）" },
+      },
+      {
+        metric: { en: "Matrix work (field operations)", zh: "矩阵运算量（域运算）" },
+        before: 133.46,
+        after: 128.96,
+        beforeLabel: { en: "Direct affine F4", zh: "直接仿射 F4" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Attack cost", zh: "攻击代价" }, value: "2^{136.05}", note: { en: "gate equivalents; direct PWXL 2^{146} [UOV], 9.95 bits lower", zh: "门等价；直接 PWXL 为 2^{146} [UOV]，降低 9.95 比特" } },
+      { label: { en: "Matrix work", zh: "矩阵运算量" }, value: "2^{128.96}", note: { en: "field operations; direct affine F4 2^{133.46}, 4.50 bits lower", zh: "域运算；直接仿射 F4 为 2^{133.46}，降低 4.50 比特" } },
+      { label: { en: "Peak storage", zh: "峰值存储" }, value: "2^{93.25}", note: { en: "coefficient bits; direct affine F4 2^{96.57}", zh: "系数比特；直接仿射 F4 为 2^{96.57}" } },
+      { label: { en: "Experiments", zh: "实验验证" }, value: { en: "1,024 systems", zh: "1,024 个方程组" }, note: { en: "per dimension, 3 to 10 variables", zh: "每个维度，3 到 10 个变量" } },
+    ],
+
+    reportPath: "pqc/uov-ip-f4/abstract_uov_ip_f4_matrix_complexity.md",
+    routePath: "pqc/uov-ip-f4/figures/fig1_uov_f4_learning_replay.png",
+    verifyPath: "pqc/uov-ip-f4/verify/verify_all.py",
+    verifyCommand: "python3 -B pqc/uov-ip-f4/verify/verify_all.py",
+    figure: {
+      src: "reports/uov-ip-f4/figures/fig1_uov_f4_learning_replay.png",
+      width: 1800,
+      height: 619,
+      alt: {
+        en: "A transverse slice reduces uov-Ip to a square affine system; a homogeneous F4 run learns rows and reducers, and its recorded trace guides the affine replay.",
+        zh: "横向切片把 uov-Ip 化为方形仿射方程组；齐次 F4 运行学习行与约化子，记录下的轨迹指导仿射重放。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "pqc/uov-ip-f4/abstract_uov_ip_f4_matrix_complexity.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "pqc/uov-ip-f4/figures/fig1_uov_f4_learning_replay.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "pqc/uov-ip-f4/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "pqc/uov-ip-f4/tables", isDir: true },
+      { label: { en: "Verification", zh: "一致性验证" }, path: "pqc/uov-ip-f4/verify", isDir: true },
+    ],
+  },
+  {
     id: "present-128-31r",
     algorithm: "present",
     primitive: "PRESENT-128",
     noReport: true,
+    url: "https://eprint.iacr.org/2026/3128",
     title: { en: "Key Recovery on Full-Round PRESENT-128", zh: "全轮 PRESENT-128 密钥恢复" },
     overview: {
       name: { en: "Key recovery on full-round (31-round) PRESENT-128", zh: "全轮（31 轮）PRESENT-128 密钥恢复" },
@@ -732,6 +851,7 @@ window.YISHAN_RESULTS = [
     algorithm: "present",
     primitive: "PRESENT-80",
     noReport: true,
+    url: "https://eprint.iacr.org/2026/3128",
     title: { en: "Key Recovery on Full-Round PRESENT-80", zh: "全轮 PRESENT-80 密钥恢复" },
     overview: {
       name: { en: "Key recovery on full-round (31-round) PRESENT-80", zh: "全轮（31 轮）PRESENT-80 密钥恢复" },
