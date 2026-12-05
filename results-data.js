@@ -106,6 +106,18 @@ window.YISHAN_ALGORITHMS = [
     },
   },
   {
+    id: "ripemd",
+    category: "hash",
+    name: "RIPEMD",
+    shortName: "RIPEMD",
+    tone: "blue",
+    variants: "RIPEMD-128",
+    description: {
+      en: "First practical semi-free-start collision on the full-round RIPEMD-128 compression function.",
+      zh: "面向全轮 RIPEMD-128 压缩函数的首个实际半自由起始碰撞。",
+    },
+  },
+  {
     id: "present",
     category: "block",
     name: "PRESENT",
@@ -155,6 +167,10 @@ window.YISHAN_REFERENCES = {
   ZHL24: {
     url: "https://eprint.iacr.org/2024/1136",
     title: "Zhang, Hou and Liu. Probabilistic Linearization: Internal Differential Collisions in up to 6 Rounds of SHA-3. CRYPTO 2024",
+  },
+  LP13: {
+    url: "https://doi.org/10.1007/978-3-642-38348-9_14",
+    title: "Landelle and Peyrin. Cryptanalysis of Full RIPEMD-128. EUROCRYPT 2013",
   },
   UOV: {
     url: "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf",
@@ -739,6 +755,102 @@ window.YISHAN_RESULTS = [
   // ---- Block ciphers: PRESENT (Results/BlockCipher/2026-3128.pdf, Table 1; full codebook,
   // modeled success probability 52%, time in full 31-round encryptions). No report page yet,
   // so `noReport` keeps these rows unlinked and out of the report sidebar.
+  {
+    id: "ripemd128-64s-sfs",
+    algorithm: "ripemd",
+    primitive: "RIPEMD-128",
+    witnessCount: 2,
+    // Files of this result live in the CipherMind site repository (ripemd/ripemd128-64s-sfs/).
+    repo: { url: "https://github.com/SDUciphermind/CipherMind", branch: "main" },
+
+    title: {
+      en: "First Practical Semi-Free-Start Collision on Full-Round RIPEMD-128",
+      zh: "全轮 RIPEMD-128 首个实际半自由起始碰撞",
+    },
+    parameters: {
+      en: "RIPEMD-128 · full round · one 512-bit block · 128-bit output",
+      zh: "RIPEMD-128 · 全轮 · 单块 512 比特消息 · 完整 128 比特输出",
+    },
+    model: {
+      en: "Semi-Free-Start (SFS) Collision",
+      zh: "半自由起始（SFS）碰撞",
+    },
+    shortTitle: {
+      en: "Full-round RIPEMD-128 · semi-free-start collision",
+      zh: "全轮 RIPEMD-128 · 半自由起始碰撞",
+    },
+    overview: {
+      name: { en: "First practical full-round RIPEMD-128 SFS collision", zh: "首次全轮 RIPEMD-128 实际半自由起始碰撞" },
+      time: "2^{49.54}",
+      sota: { value: "2^{61.88}", cite: "LP13" },
+      gain: { en: "12.34 bits lower", zh: "降低 12.34 比特" },
+    },
+    summary: {
+      en: "First practical semi-free-start (SFS) collision on the full-round RIPEMD-128 compression function. Building on the double-branch framework of [LP13], the expected complexity drops from 2^{61.88} to 2^{49.54} compression equivalents; a complete colliding pair was found in 2.68 hours on an 8-node CPU cluster.",
+      zh: "首次给出全轮 RIPEMD-128 压缩函数的实际半自由起始（SFS）碰撞。在 [LP13] 双分支框架的基础上，把期望复杂度由 2^{61.88} 降至 2^{49.54} 次压缩函数计算；在 8 节点 CPU 集群上用 2.68 小时找到一组完整碰撞对。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Collision attacks on the RIPEMD-128 compression function (total work in compression equivalents)", zh: "RIPEMD-128 压缩函数碰撞攻击对比（总工作量以压缩函数计算为单位）" },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Steps", zh: "步数", align: "right" },
+          { en: "Total work", zh: "总工作量", align: "right" },
+          { en: "Practical result", zh: "实际结果" },
+        ],
+        rows: [
+          { cells: [{ en: "Landelle–Peyrin [LP13], EUROCRYPT 2013 · SFS", zh: "Landelle–Peyrin [LP13]，EUROCRYPT 2013 · SFS" }, "60", "2^{57.88}", { en: "Theoretical", zh: "理论" }] },
+          { cells: [{ en: "Landelle–Peyrin [LP13], EUROCRYPT 2013 · SFS", zh: "Landelle–Peyrin [LP13]，EUROCRYPT 2013 · SFS" }, "64", "2^{61.88}", { en: "Theoretical", zh: "理论" }] },
+          { ours: true, cells: [{ en: "Ours · SFS", zh: "我们 · SFS" }, "60", "2^{45.33}", { en: "1 pair in 43.3 min", zh: "43.3 分钟得到 1 对" }] },
+          { ours: true, cells: [{ en: "Ours · SFS", zh: "我们 · SFS" }, "64", "2^{49.54}", { en: "1 pair in 2.68 h", zh: "2.68 小时得到 1 对" }] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Time complexity, 64 steps (compression equivalents)", zh: "时间复杂度，64 步（压缩函数计算）" },
+        before: 61.88,
+        after: 49.54,
+        beforeLabel: { en: "Previous best [LP13]", zh: "此前最优 [LP13]" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+      {
+        metric: { en: "Time complexity, 60 steps (compression equivalents)", zh: "时间复杂度，60 步（压缩函数计算）" },
+        before: 57.88,
+        after: 45.33,
+        beforeLabel: { en: "Previous best [LP13]", zh: "此前最优 [LP13]" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "2^{49.54}", note: { en: "previous best 2^{61.88} [LP13], 12.34 bits lower", zh: "此前最优 2^{61.88} [LP13]，降低 12.34 比特" } },
+      { label: { en: "Runtime, 64-step pair", zh: "64 步碰撞对耗时" }, value: "2.68 h", note: { en: "8-node CPU cluster, 438 threads", zh: "8 节点 CPU 集群，438 线程" } },
+      { label: { en: "60-step pair", zh: "60 步碰撞对" }, value: "43.3 min", note: { en: "2^{45.33}; previous best 2^{57.88} [LP13]", zh: "2^{45.33}；此前最优 2^{57.88} [LP13]" } },
+      { label: { en: "Memory", zh: "存储" }, value: "O(1)", note: { en: "256 KiB shared table, 17.8 KiB per thread", zh: "256 KiB 共享查找表，每线程 17.8 KiB" } },
+    ],
+
+    reportPath: "ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md",
+    routePath: "ripemd/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png",
+    verifyPath: "ripemd/ripemd128-64s-sfs/verification/verify_collisions.py",
+    verifyCommand: "python3 -B ripemd/ripemd128-64s-sfs/verification/verify_collisions.py --markdown ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md",
+    figure: {
+      src: "reports/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png",
+      width: 2080,
+      height: 864,
+      alt: {
+        en: "Dual-branch geometry of the semi-free-start collision attack on 64-step RIPEMD-128: a probability-1 backward merge from O(1) starting states, M_1-aligned middle-round constraints, filtered forward tails, and Round-4 differences cancelling in the feed-forward.",
+        zh: "64 步 RIPEMD-128 半自由起始碰撞攻击的双分支结构：从 O(1) 起始状态出发的概率 1 后向合并、按 M_1 对齐的中间轮约束、经过筛选的前向差分尾部，以及在前馈中相互抵消的第 4 轮差分。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "ripemd/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "ripemd/ripemd128-64s-sfs/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ripemd/ripemd128-64s-sfs/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ripemd/ripemd128-64s-sfs/verification", isDir: true },
+    ],
+  },
   {
     id: "uov-ip-f4",
     algorithm: "uov",

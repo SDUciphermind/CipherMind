@@ -364,7 +364,11 @@
         const meta = pick(n.tag) || pick(n.date);
         if (meta) li.append(el(n.tag ? "span" : "time", n.tag ? "news-tag" : "news-date", meta));
         const title = pick(n.title);
-        if (n.href) {
+        if (n.report || n.page) {
+          const a = el("a", "news-title", title);
+          a.href = n.report ? S.reportHref(n.report) : S.pageHref(n.page, n.hash);
+          li.append(a);
+        } else if (n.href) {
           const a = el("a", "news-title", title);
           a.href = n.href;
           if (/^https?:/i.test(n.href) || /\.(jpe?g|png|webp|pdf)$/i.test(n.href)) {

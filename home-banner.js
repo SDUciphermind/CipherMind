@@ -6,31 +6,14 @@
  *   caption  text over the bottom of the slide; leave both languages "" for no caption
  *   href     optional link opened when the slide is clicked
  *
- * The current entries are plain white placeholders (Chris, 2026-12-04), to be replaced with real posters.
+ * One slide for now: the lab group photo (Chris, 2026-12-05). With a single slide the arrows
+ * and dots are hidden and nothing auto-advances.
  */
 window.CM_BANNER = [
   {
-    image: "",
+    image: "assets/news/lab-group.jpg",
     color: "#ffffff",
-    caption: { en: "Poster 1", zh: "海报 1" },
-    href: "",
-  },
-  {
-    image: "",
-    color: "#ffffff",
-    caption: { en: "Poster 2", zh: "海报 2" },
-    href: "",
-  },
-  {
-    image: "",
-    color: "#ffffff",
-    caption: { en: "Poster 3", zh: "海报 3" },
-    href: "",
-  },
-  {
-    image: "",
-    color: "#ffffff",
-    caption: { en: "Poster 4", zh: "海报 4" },
+    caption: { en: "The CipherMind Family", zh: "团队大家庭" },
     href: "",
   },
 ];
