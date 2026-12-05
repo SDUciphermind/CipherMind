@@ -1,0 +1,1555 @@
+/* ==========================================================================
+   CipherMind — group site layer (loaded after styles.css)
+   Adds the research mega-menu, home research cards, poster carousel and area-page
+   headers. Colours come from the original CipherMind theme in styles.css
+   (navy hero, sky → blue → indigo accents); this file does not redefine the palette.
+   ========================================================================== */
+
+/* ---------- Top bar: layout for the mega-menu (colours from styles.css) ---------- */
+.topbar-inner {
+  position: static;
+  align-items: stretch;
+}
+.brand {
+  align-self: center;
+}
+.topbar-actions {
+  align-self: center;
+}
+
+.topnav {
+  align-items: stretch;
+  gap: 1.75rem;
+  margin-inline-end: 1rem;
+}
+.topnav a:hover,
+.topnav a.is-active {
+  background: transparent;
+  box-shadow: none;
+}
+.nav-item {
+  display: flex;
+  align-items: stretch;
+}
+.nav-trigger,
+.topnav .nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.nav-trigger:hover,
+.topnav .nav-link:hover,
+.nav-item.is-open .nav-trigger,
+.nav-item.is-current .nav-trigger,
+.topnav .nav-link.is-active {
+  color: #ffffff;
+  background: transparent;
+  text-decoration: none;
+}
+/* Underline under the open item, on the bar's bottom edge, in the theme's accent gradient */
+.nav-trigger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--sky), var(--accent), #818cf8);
+  transform: scaleX(0);
+  transition: transform 0.18s var(--ease);
+}
+.nav-item.is-open .nav-trigger::after {
+  transform: scaleX(1);
+}
+.nav-caret {
+  width: 0.7rem;
+  height: 0.7rem;
+  transition: transform 0.2s var(--ease);
+}
+.nav-item.is-open .nav-caret {
+  transform: rotate(180deg);
+}
+
+/* ---------- Research mega-menu: full-width panel under the bar ---------- */
+.mega-heading {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--hero-ink);
+}
+:lang(zh-Hans) .mega-heading {
+  letter-spacing: 0;
+}
+.mega-lead {
+  margin-top: 0.7rem;
+  max-width: 17rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--hero-muted);
+}
+.mega-grid {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.topnav .mega-link {
+  display: inline-block;
+  padding: 0.4rem 0;
+  color: #e2e8f0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.topnav .mega-link:hover,
+.topnav .mega-link[aria-current="page"] {
+  color: #7dd3fc;
+  text-decoration: none;
+}
+
+@media (min-width: 901px) {
+  .mega-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background:
+      radial-gradient(46rem 20rem at 85% -30%, rgba(56, 189, 248, 0.12), transparent 62%),
+      radial-gradient(40rem 22rem at -6% 130%, rgba(79, 70, 229, 0.18), transparent 62%),
+      linear-gradient(180deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
+    border-bottom: 1px solid var(--hero-border);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.16s ease, visibility 0s linear 0.16s;
+  }
+  .nav-item.is-open .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.16s ease, visibility 0s;
+  }
+  .mega-inner {
+    display: grid;
+    grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+    gap: 3rem;
+    padding-block: 2.25rem 2.75rem;
+  }
+  .mega-grid {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    grid-template-columns: repeat(2, minmax(0, 22rem));
+    gap: 0.35rem 3rem;
+    align-content: start;
+  }
+  @media (hover: hover) {
+    .nav-item:hover .mega-menu {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.16s ease 0.05s, visibility 0s 0.05s;
+    }
+    .nav-item:hover .nav-caret {
+      transform: rotate(180deg);
+    }
+    .nav-item:hover .nav-trigger {
+      color: #ffffff;
+    }
+    .nav-item:hover .nav-trigger::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* ---------- Home poster carousel (full width, below the hero) ---------- */
+.banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  isolation: isolate;
+}
+/* The slides fill the banner's height, so the poster matches the news panel beside it;
+   on its own (narrow screens) a slide falls back to 2:1. */
+.banner-viewport {
+  display: flex;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.banner-track {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+  transition: transform 0.6s var(--ease);
+  touch-action: pan-y;
+}
+.banner-slide {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: 0 0 100%;
+  min-width: 0;
+  aspect-ratio: 2 / 1;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  text-decoration: none;
+}
+.banner-slide:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+/* Plain placeholder slides (no image) are white, so their caption is dark */
+.banner-slide:not(.has-image),
+.banner-slide:not(.has-image):hover {
+  color: #000000;
+}
+/* A soft scrim keeps captions readable on photos */
+.banner-slide.has-image::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgba(6, 11, 24, 0.55));
+  pointer-events: none;
+}
+.banner-caption-wrap {
+  position: relative;
+  padding: 0 clamp(1.25rem, 3vw, 2.25rem) clamp(2.6rem, 4.5vw, 3.4rem);
+}
+.banner-caption {
+  max-width: 40rem;
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+:lang(zh-Hans) .banner-caption {
+  letter-spacing: 0.02em;
+}
+
+.banner-dots {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 2vw, 1.4rem);
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(6, 11, 24, 0.28); /* keeps the white dots visible on white slides and photos */
+  transform: translateX(-50%);
+}
+.banner-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.25s var(--ease), background-color 0.2s ease;
+}
+.banner-dot:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+.banner-dot[aria-current="true"] {
+  width: 1.6rem;
+  background: #ffffff;
+}
+
+.banner-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  background: rgba(6, 11, 24, 0.45);
+  color: #ffffff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+.banner-arrow svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.banner-prev {
+  left: clamp(0.75rem, 2vw, 1.5rem);
+}
+.banner-next {
+  right: clamp(0.75rem, 2vw, 1.5rem);
+}
+.banner:hover .banner-arrow,
+.banner-arrow:focus-visible {
+  opacity: 1;
+}
+.banner-arrow:hover {
+  background: rgba(6, 11, 24, 0.7);
+}
+.banner.is-single .banner-arrow,
+.banner.is-single .banner-dots {
+  display: none;
+}
+@media (hover: none) {
+  .banner-arrow {
+    display: none;
+  }
+}
+
+/* ---------- Sections ---------- */
+.section-alt {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.section-lead {
+  margin-top: 0.6rem;
+  padding-left: 1rem;
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+}
+
+/* Empty placeholders (team, area pages) */
+.team-placeholder,
+.area-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 14rem;
+  padding: 2rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  text-align: center;
+}
+.area-body {
+  min-height: 40vh;
+}
+
+/* ---------- Area page header: same band as the original report header ---------- */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--hero-ink);
+  background:
+    radial-gradient(50rem 22rem at 85% -20%, rgba(56, 189, 248, 0.16), transparent 62%),
+    radial-gradient(40rem 26rem at -6% 120%, rgba(79, 70, 229, 0.22), transparent 62%),
+    linear-gradient(180deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
+  padding-block: clamp(2.25rem, 5vw, 3.4rem) clamp(2.75rem, 5.5vw, 4rem);
+  border-bottom: 1px solid var(--hero-border);
+}
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+  mask-image: linear-gradient(180deg, #000, transparent);
+}
+.page-hero-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+.page-hero-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(56, 189, 248, 0.1);
+  color: #7dd3fc;
+}
+.page-hero-icon svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+.page-hero h1 {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+:lang(zh-Hans) .page-hero h1 {
+  letter-spacing: 0;
+}
+.page-hero-desc {
+  margin-top: 0.85rem;
+  max-width: 54rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #aab8cc;
+}
+.page-hero .doc-actions {
+  margin-top: 1.6rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .topbar-inner {
+    align-items: center;
+  }
+  .topnav {
+    gap: 0;
+    margin: 0;
+  }
+  .nav-item {
+    display: block;
+  }
+  .nav-trigger,
+  .mega-lead {
+    display: none;
+  }
+  .mega-inner {
+    width: auto;
+    padding: 0;
+  }
+  .mega-heading {
+    padding: 0.75rem 0.9rem 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--hero-muted);
+  }
+  .topnav .mega-link {
+    display: block;
+    padding: 0.7rem 0.9rem;
+  }
+  .topnav .nav-link {
+    align-self: stretch;
+    margin-top: 0.4rem;
+    padding: 0.85rem 0.9rem;
+    border-top: 1px solid var(--hero-border);
+  }
+}
+
+
+/* ==========================================================================
+   Typography: Apple-style system stack, semibold (600) headings, regular (400) text
+   ========================================================================== */
+:root {
+  --cm-red: #8c1725; /* team-site university red */
+  --cm-red-deep: #65101a;
+  --cm-gold: #d7a857;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro Icons", "Helvetica Neue",
+    Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+html {
+  font-family: var(--sans);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+:lang(zh-Hans) body {
+  letter-spacing: 0;
+}
+.hero h1 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+/* Home hero: a shorter band (title + button only) */
+.hero {
+  padding-block: clamp(3.4rem, 6vw, 5.2rem) clamp(2.4rem, 4.5vw, 3.7rem);
+}
+.hero .hero-actions {
+  margin-top: clamp(1.6rem, 3vw, 2.2rem);
+}
+.section-header h2,
+.page-hero h1,
+.doc-hero h1,
+.mega-heading {
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+.brand,
+.footer-brand {
+  font-weight: 600;
+}
+.btn,
+.filter-btn {
+  font-weight: 500;
+}
+:lang(zh-Hans) .section-header h2,
+:lang(zh-Hans) .page-hero h1,
+:lang(zh-Hans) .doc-hero h1 {
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   Home: posters on the left, lab news on the right
+   ========================================================================== */
+.feature-band {
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 2vw, 1.5rem);
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.4fr); /* poster 20% narrower than the old 2:1 split */
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.news-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.6rem 1.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.news-head h2 {
+  position: relative;
+  padding-left: 0.85rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.news-head h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.18em;
+  bottom: 0.18em;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--sky), var(--accent));
+}
+.news-list {
+  flex: 1;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.news-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border);
+}
+.news-row:first-child {
+  border-top: 0;
+}
+.news-date,
+.news-tag {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.news-tag {
+  align-self: flex-start;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+.news-title {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+a.news-title:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Home: research directions (left half) and lab honours (right half)
+   ========================================================================== */
+.duo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: stretch;
+}
+.duo-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.duo-col > .section-header {
+  margin-bottom: 1.5rem;
+}
+
+/* Research: one white rounded board; six name rows on the left, a tinted intro box on the right.
+   Each team has a hue (--h): rows carry a light tint, the intro box the active team's tint. */
+.team-board {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1rem;
+  padding: clamp(1rem, 1.8vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+/* Taller board (Chris, 2026-12-03: +30% over the natural height of 418px zh / 642px en at
+   1440px wide); the six rows and the intro box stretch to fill it, and the members panel
+   next to it follows the row height. */
+.team-board {
+  min-height: 34rem;
+}
+:lang(en) .team-board {
+  min-height: 52rem;
+}
+/* Chinese names stay on one line: the name column takes the longest name's width */
+:lang(zh-Hans) .team-board {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+.team-tabs {
+  --row: 3.3rem; /* minimum height of a name row */
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+:lang(en) .team-tabs {
+  --row: 5rem;
+}
+/* Name rows share the member tabs' look: white by default, a little bigger on hover,
+   light red with a red left edge for the selected direction. Hover only scales the row,
+   so nothing around it moves. */
+.team-tab {
+  position: relative;
+  display: flex;
+  flex: 1 1 var(--row);
+  align-items: center;
+  min-height: var(--row);
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: #000000;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+.team-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--cm-red);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.team-tab.is-active {
+  border-color: rgba(140, 23, 37, 0.22);
+  background: #f7f0ef;
+  color: var(--cm-red);
+}
+.team-tab.is-active::before {
+  opacity: 1;
+}
+.team-tab:hover,
+.member-tab:hover {
+  z-index: 1;
+  transform: scale(1.04);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 12px 24px -12px rgba(15, 23, 42, 0.35);
+}
+.team-tab:focus-visible {
+  outline: 2px solid var(--cm-red);
+  outline-offset: 2px;
+}
+.team-tab-name {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+:lang(en) .team-tab-name {
+  font-size: 0.88rem;
+  letter-spacing: 0;
+}
+
+/* Intro box: all intros share one grid cell, so the box keeps the height of the longest
+   and nothing moves when the hovered team changes. */
+.team-intro {
+  --h: 205;
+  display: grid;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  border: 1px solid #e3e5e8;
+  border-radius: 22px;
+  background: #f5f5f7;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 26px -14px rgba(15, 23, 42, 0.28);
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.team-intro-item {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+/* The old intro disappears at once and the new one fades in, so the two never overlap */
+.team-intro-item.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+.team-intro-title {
+  color: #000000;
+  font-size: clamp(1.35rem, 1.8vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.team-intro-text {
+  margin: 0;
+  color: #000000;
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+:lang(en) .team-intro-title {
+  font-size: 1.25rem;
+}
+:lang(zh-Hans) .team-intro-text {
+  letter-spacing: 0.02em;
+}
+.team-intro-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: hsl(var(--h) 55% 36%);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.team-intro-link:hover {
+  color: hsl(var(--h) 60% 28%);
+  text-decoration: none;
+}
+.team-intro-link svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  transition: transform 0.2s var(--ease);
+}
+.team-intro-link:hover svg {
+  transform: translateX(2px);
+}
+
+/* Honours: white rounded panel; the list scrolls inside it so the panel matches the
+   research board's height. */
+.honors-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: clamp(0.5rem, 1vw, 0.75rem) clamp(1.1rem, 2vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.honors-list {
+  flex: 1 1 auto;
+  height: 0; /* contributes no height of its own: the research board sets the row height */
+  min-height: 0;
+  margin: 0;
+  padding: 0 0.5rem 1.75rem 0;
+  overflow-y: auto;
+  /* soft fade at the bottom edge hints that the list scrolls */
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 2.75rem), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 2.75rem), transparent);
+  list-style: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.honors-list:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.honor-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--border);
+}
+.honor-row:first-child {
+  border-top: 0;
+}
+.honor-date {
+  padding-top: 0.15rem;
+  color: #000000;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.honor-body {
+  min-width: 0;
+}
+.honor-title {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.honor-award {
+  margin: 0.3rem 0 0;
+  color: var(--cm-red);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.honor-meta {
+  margin: 0.35rem 0 0;
+  color: #000000;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.honor-link {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: #000000;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Home: publications (full width), grouped by year; cards carry a red left edge
+   ========================================================================== */
+.publications-band {
+  padding-top: 0;
+}
+.pub-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: none;
+  margin-bottom: 1.5rem;
+}
+.pub-bibtex {
+  flex: none;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.pub-bibtex:hover {
+  border-color: var(--cm-red);
+  color: var(--cm-red);
+  text-decoration: none;
+}
+.pub-panel {
+  padding: 0.25rem clamp(1rem, 2.2vw, 1.75rem) 0;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.pub-list {
+  max-height: 40rem;
+  padding: 0 0.6rem 1.75rem 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 2.75rem), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 2.75rem), transparent);
+}
+.pub-list:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.pub-year {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 1.1rem 0 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+.pub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 1.1rem 1.25rem 1.15rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cm-red);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 18px -14px rgba(15, 23, 42, 0.28);
+}
+.pub-title {
+  color: #000000;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+.pub-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.pub-title a:hover {
+  color: var(--cm-red);
+  text-decoration: none;
+}
+.pub-authors,
+.pub-venue {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.45rem;
+}
+.pub-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--cm-red);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.pub-btn:hover {
+  border-color: var(--cm-red);
+  background: #fbf1f2;
+  color: var(--cm-red);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Home: members (right of research) - groups on the left, a card carousel on the right.
+   Modelled on the team site's member showcase, with our rounded corners.
+   ========================================================================== */
+.members-panel {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 0;
+  padding: clamp(1rem, 1.6vw, 1.25rem);
+  border-radius: 28px;
+  box-shadow: var(--shadow-sm);
+}
+:lang(en) .members-panel {
+  grid-template-columns: 11rem minmax(0, 1fr);
+}
+.member-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.member-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 3.3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: #000;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease, border-color 0.2s ease;
+}
+.member-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--cm-red);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.member-tab.is-active {
+  border-color: rgba(140, 23, 37, 0.22);
+  background: #f7f0ef;
+  color: var(--cm-red);
+}
+.member-tab.is-active::before {
+  opacity: 1;
+}
+.member-tab:focus-visible {
+  outline: 2px solid var(--cm-red);
+  outline-offset: 2px;
+}
+.member-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.member-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.member-stage-title {
+  margin: 0;
+  color: #000;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.member-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.member-ctrl,
+.member-counter {
+  display: inline-grid;
+  place-items: center;
+  height: 2.1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: #000;
+}
+.member-ctrl {
+  width: 2.1rem;
+  border-radius: 50%;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.member-ctrl:hover {
+  border-color: var(--cm-red);
+  background: var(--cm-red);
+  color: #fff;
+}
+.member-counter {
+  min-width: 3.4rem;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.member-viewport {
+  flex: 1 1 auto;
+  height: 0; /* the research board sets the row height; the card fills what is left */
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.member-viewport[hidden] {
+  display: none;
+}
+.member-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.52s ease;
+}
+/* The whole card scrolls: photo and text move together */
+.member-card {
+  display: block;
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.member-card:focus-visible {
+  outline: 2px solid var(--cm-red);
+  outline-offset: -2px;
+}
+.member-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  max-height: 18rem;
+  overflow: hidden;
+  background: #f3f4f5 center / 100% 100%;
+}
+.member-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.member-photo.is-pending {
+  background: #edf0f2;
+  color: #48535e;
+}
+.member-initials {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.member-photo em {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.7rem;
+  font-size: 0.8rem;
+  font-style: normal;
+}
+.member-body {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem 1.1rem;
+}
+.member-heading {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.member-name {
+  color: #000;
+  text-decoration: none;
+}
+a.member-name:hover {
+  color: var(--cm-red);
+  text-decoration: none;
+}
+.member-meta {
+  margin: 0;
+  color: #000;
+  font-size: 0.85rem;
+}
+.member-topic {
+  justify-self: start;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(140, 23, 37, 0.22);
+  border-radius: 8px;
+  background: #f7f0ef;
+  color: var(--cm-red);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.member-bio {
+  margin: 0;
+  color: #000;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.member-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.member-contact a {
+  color: var(--cm-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Results row: publications (left half) and lab honours (right half) */
+.papers-band {
+  padding-top: 0;
+}
+
+/* Big white boxes carry a burgundy cap along the top edge (like the red edge on the
+   publication cards). Three background layers: white inside, the cap strip, grey for the
+   other sides of the border. */
+.news-panel,
+.team-board,
+.members-panel,
+.honors-panel,
+.pub-panel {
+  border: 1px solid transparent;
+  border-top-width: 4px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(90deg, var(--cm-red-deep), var(--cm-red)) top / 100% 4px no-repeat border-box,
+    linear-gradient(var(--border), var(--border)) border-box;
+}
+
+/* Citation dialog */
+.cite-dialog {
+  width: min(40rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+}
+.cite-dialog::backdrop {
+  background: rgba(6, 11, 24, 0.55);
+}
+.cite-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cite-head h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.cite-close {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-hover);
+  color: var(--ink);
+  cursor: pointer;
+}
+.cite-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+.cite-paper {
+  margin: 0.35rem 0 1rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.cite-text {
+  display: block;
+  width: 100%;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+.cite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.cite-status {
+  margin-right: auto;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+.cite-btn {
+  padding: 0.5rem 1.05rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cite-btn:hover {
+  text-decoration: none;
+  border-color: var(--ink-muted);
+}
+.cite-btn-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: #ffffff;
+}
+.cite-btn-primary:hover {
+  border-color: transparent;
+  background: var(--accent-dark);
+}
+
+/* ---------- Home responsive ---------- */
+@media (max-width: 1200px) {
+  .duo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .honors-list {
+    height: auto;
+    max-height: 30rem;
+  }
+  .members-panel {
+    min-height: 42rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .team-board,
+  .members-panel,
+  .honors-panel,
+  .pub-panel {
+    border-radius: 24px;
+  }
+  .members-panel,
+  :lang(en) .members-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 38rem;
+  }
+  .member-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .member-tab {
+    justify-content: center;
+    height: 2.8rem;
+    padding: 0 0.5rem;
+    font-size: 0.92rem;
+  }
+  .team-board,
+  :lang(zh-Hans) .team-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .team-board,
+  :lang(en) .team-board {
+    min-height: 0;
+  }
+  .honor-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+  .pub-list {
+    max-height: 34rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-tab,
+  .team-tab::before,
+  .member-tab,
+  .team-intro,
+  .team-intro-item,
+  .member-track {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Team-site colours (Chris, 2026-12-03): burgundy top bar and research menu,
+   warm paper-toned home hero with the same state-array pattern in red/gold.
+   ========================================================================== */
+.topbar {
+  background: linear-gradient(90deg, rgba(101, 16, 26, 0.97), rgba(140, 23, 37, 0.95));
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+.topbar.is-scrolled {
+  background: linear-gradient(90deg, rgba(101, 16, 26, 0.99), rgba(140, 23, 37, 0.98));
+  box-shadow: 0 10px 30px -18px rgba(60, 8, 14, 0.8);
+}
+.brand-mark {
+  background: #ffffff;
+  color: var(--cm-red);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4) inset, 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+}
+.nav-trigger,
+.topnav .nav-link {
+  color: rgba(255, 255, 255, 0.86);
+}
+.nav-trigger::after,
+.scroll-progress span {
+  background: linear-gradient(90deg, var(--cm-gold), #f0cf8a);
+}
+.lang-toggle {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+}
+.lang-toggle a {
+  color: rgba(255, 255, 255, 0.86);
+}
+.lang-toggle a[aria-current="true"] {
+  background: #ffffff;
+  color: var(--cm-red);
+  box-shadow: none;
+}
+.lang-toggle a:hover:not([aria-current="true"]) {
+  background: rgba(255, 255, 255, 0.12);
+}
+.menu-toggle {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+.mega-lead,
+.mega-heading {
+  color: rgba(255, 255, 255, 0.92);
+}
+.mega-lead {
+  color: rgba(255, 255, 255, 0.72);
+}
+.topnav .mega-link {
+  color: rgba(255, 255, 255, 0.9);
+}
+.topnav .mega-link:hover,
+.topnav .mega-link[aria-current="page"] {
+  color: #f0cf8a;
+}
+@media (min-width: 901px) {
+  .mega-menu {
+    background:
+      radial-gradient(46rem 20rem at 85% -30%, rgba(215, 168, 87, 0.12), transparent 62%),
+      linear-gradient(90deg, #5c0e17 0%, #7d1421 100%);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+}
+@media (max-width: 900px) {
+  .topnav {
+    background: rgba(92, 14, 23, 0.98);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+  .mega-heading {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .topnav .nav-link {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* Home hero subtitle: one smaller white line under the title */
+.hero .hero-subtitle {
+  margin: clamp(1.4rem, 2.4vw, 2rem) auto 0;
+  max-width: none;
+  font-size: clamp(1.25rem, 2.3vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #ffffff;
+}
+
+/* Top bar: Shandong University emblem (vector, white) in place of the CM mark */
+.brand-emblem {
+  display: block;
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+/* Top bar: a little taller; nav labels white, bold and larger */
+:root {
+  --topbar-h: 4.6rem;
+}
+.nav-trigger,
+.topnav .nav-link {
+  color: #ffffff;
+  font-weight: 600;
+}
+@media (min-width: 901px) {
+  .nav-trigger,
+  .topnav .nav-link {
+    font-size: 1.06rem;
+  }
+}
+
+/* Symmetric page: results split into categories, each with its own heading and table */
+.result-groups {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+}
+.result-group-title {
+  margin: 0 0 1.1rem;
+  color: #000;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 700;
+}
+.ov-row.is-static {
+  cursor: default;
+}
+.ov-text {
+  color: var(--ink);
+  font-size: 1.06rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+/* Same column widths in every category's table */
+.result-group .overview-table {
+  table-layout: fixed;
+}
+.result-group .overview-table thead th:nth-child(2) { width: 14%; }
+.result-group .overview-table thead th:nth-child(3) { width: 21%; }
+.result-group .overview-table thead th:nth-child(4) { width: 17%; }
+@media (max-width: 900px) {
+  .result-group .overview-table {
+    table-layout: auto;
+  }
+}
