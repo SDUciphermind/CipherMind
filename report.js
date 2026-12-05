@@ -55,7 +55,7 @@
   );
   document.getElementById("doc-meta").textContent = pick(item.parameters);
   const ghLink = document.getElementById("doc-github");
-  ghLink.href = githubPathUrl(item.reportPath, false);
+  ghLink.href = githubPathUrl(item.reportPath, false, item.repo);
 
   // ---------- Link and image resolution (relative to the report's folder in the repo) ----------
   const baseDir = item.reportPath.split("/").slice(0, -1);
@@ -78,7 +78,7 @@
     const other = results.find((r) => r.reportPath === full);
     if (other) return { href: S.reportHref(other.id, hash ? `#${hash}` : "") };
     const isDir = !/\.[A-Za-z0-9]+$/.test(full);
-    return { href: githubPathUrl(full, isDir) + (hash ? `#${hash}` : ""), external: true };
+    return { href: githubPathUrl(full, isDir, item.repo) + (hash ? `#${hash}` : ""), external: true };
   }
 
   function resolveImage(src) {

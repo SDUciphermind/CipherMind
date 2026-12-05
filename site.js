@@ -22,11 +22,14 @@
     return node;
   }
 
-  function githubPathUrl(relPath, isDir) {
-    if (!relPath) return cfg.repoUrl;
+  /** `repo` ({ url, branch }) overrides the default repository, for results whose files live elsewhere. */
+  function githubPathUrl(relPath, isDir, repo) {
+    const url = (repo && repo.url) || cfg.repoUrl;
+    const branch = (repo && repo.branch) || cfg.branch;
+    if (!relPath) return url;
     if (/^https?:\/\//i.test(relPath)) return relPath;
     const clean = relPath.replace(/^\/+/, "");
-    return `${cfg.repoUrl}/${isDir ? "tree" : "blob"}/${cfg.branch}/${clean}`;
+    return `${url}/${isDir ? "tree" : "blob"}/${branch}/${clean}`;
   }
 
   const references = window.YISHAN_REFERENCES || {};
