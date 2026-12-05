@@ -383,8 +383,6 @@ window.YISHAN_RESULTS = [
     primitive: "SHA3-224",
     witnessCount: 0,
     theoretical: true,
-    // Files of this result live in the CipherMind site repository (sha3/sha3-224-6r/).
-    repo: { url: "https://github.com/SDUciphermind/CipherMind", branch: "main" },
 
     title: {
       en: "Classical Single-Block Collision Attacks on 6-Round SHA3-224",
@@ -760,8 +758,6 @@ window.YISHAN_RESULTS = [
     algorithm: "ripemd",
     primitive: "RIPEMD-128",
     witnessCount: 2,
-    // Files of this result live in the CipherMind site repository (ripemd/ripemd128-64s-sfs/).
-    repo: { url: "https://github.com/SDUciphermind/CipherMind", branch: "main" },
 
     title: {
       en: "First Practical Semi-Free-Start Collision on Full-Round RIPEMD-128",
