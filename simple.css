@@ -775,6 +775,11 @@ a {
 }
 .honors-panel .honors-list:not(.honors-full) {
   height: auto;
+  /* group.css keeps max-height:30rem on narrow screens; without this the
+     home honours summary is clipped to 480px while its content is ~588px,
+     so the last "官方报道" link overflows onto the footer emblem on iOS
+     Safari. Kai, 2026-12-06: "手机上有重叠". */
+  max-height: none;
   overflow: visible;
   -webkit-mask-image: none;
   mask-image: none;
