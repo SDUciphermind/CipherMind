@@ -96,6 +96,7 @@
       colSota: "Previous best (SOTA)",
       colGain: "Improvement",
       openReportHint: "Open the full report",
+      openPaperHint: "Open the paper on IACR ePrint",
 
       figureZoom: "Click to enlarge",
       imageEnlarge: "Enlarge figure",
@@ -207,6 +208,7 @@
       colSota: "此前最优（SOTA）",
       colGain: "改进内容",
       openReportHint: "打开完整报告",
+      openPaperHint: "在 IACR ePrint 打开论文",
 
       figureZoom: "点击放大",
       imageEnlarge: "放大图片",

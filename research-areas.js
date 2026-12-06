@@ -32,7 +32,7 @@ window.CM_AREAS = [
     id: "post-quantum",
     href: "post-quantum.html",
     hue: 356,
-    title: { zh: "后量子密码实现与隐私计算", en: "Post-Quantum Cryptography Implementation and Privacy-Preserving Computation" },
+    title: { zh: "后量子密码与隐私计算", en: "Post-Quantum Cryptography and Privacy-Preserving Computation" },
     desc: {
       zh: "围绕后量子密码的高效实现与隐私计算两个方向开展研究。面向核心运算与协议实现，探索算法优化和软硬件协同方法，评估计算、存储与通信开销。",
       en: "Pursues two research directions: efficient implementations of post-quantum cryptography and privacy-preserving computation. Explores algorithm optimization and hardware-software co-design for core operations and protocol implementations, evaluating computation, storage, and communication costs.",

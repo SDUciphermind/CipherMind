@@ -1578,3 +1578,12 @@ a.member-name:hover {
   color: rgba(226,232,240,.94);
   text-shadow: 0 2px 18px rgba(6,11,24,.9);
 }
+
+/* --------------------------------------------------------------------------
+   Kept from origin/main (Chris / 陈浩佳, 2026-12-06) while resolving the
+   2026-12-06 merge. The redesign's simple.css already forces the page
+   background, so only the two component rules are carried over here.
+   -------------------------------------------------------------------------- */
+.footer-emblem { width: 2.2rem; height: 2.2rem; }
+.ov-sota-line { display: block; }
+.ov-sota-line + .ov-sota-line { margin-top: 0.2rem; }

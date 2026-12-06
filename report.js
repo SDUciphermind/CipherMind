@@ -12,10 +12,27 @@
   const results = (window.YISHAN_RESULTS || []).filter((r) => !r.noReport);
   const algorithms = window.YISHAN_ALGORITHMS || [];
   const algMap = new Map(algorithms.map((a) => [a.id, a]));
+  const catMap = new Map((window.YISHAN_CATEGORIES || []).map((c) => [c.id, c]));
+
+  /** Research area a result belongs to, via its algorithm's category (symmetric by default). */
+  function areaOf(r) {
+    const alg = algMap.get(r.algorithm);
+    const cat = catMap.get((alg && alg.category) || "hash");
+    return (cat && cat.area) || "symmetric";
+  }
 
   const id = new URLSearchParams(window.location.search).get("id");
   const item = results.find((r) => r.id === id);
   const body = document.getElementById("doc-body");
+
+  // ---------- Breadcrumb and "back" link point to the result's research-area page ----------
+  const area = (S.AREAS || []).find((a) => a.id === (item ? areaOf(item) : "symmetric"));
+  if (area) {
+    const crumb = document.getElementById("crumb-area");
+    crumb.textContent = pick(area.title);
+    crumb.href = S.pageHref(area.href);
+    document.getElementById("doc-back").href = S.pageHref(area.href, "#results");
+  }
 
   function showMessage(text) {
     body.replaceChildren(el("p", "doc-message", text));
@@ -25,7 +42,7 @@
   // ---------- Other results (sidebar) ----------
   const others = document.getElementById("doc-others");
   others.replaceChildren(
-    ...results.map((r) => {
+    ...results.filter((r) => !item || areaOf(r) === areaOf(item)).map((r) => {
       const li = el("li");
       const a = el("a", r.id === id ? "is-current" : null, pick(r.title));
       a.href = S.reportHref(r.id);
@@ -55,7 +72,7 @@
   );
   document.getElementById("doc-meta").textContent = pick(item.parameters);
   const ghLink = document.getElementById("doc-github");
-  ghLink.href = githubPathUrl(item.reportPath, false);
+  ghLink.href = githubPathUrl(item.reportPath, false, item.repo);
 
   // ---------- Link and image resolution (relative to the report's folder in the repo) ----------
   const baseDir = item.reportPath.split("/").slice(0, -1);
@@ -78,7 +95,7 @@
     const other = results.find((r) => r.reportPath === full);
     if (other) return { href: S.reportHref(other.id, hash ? `#${hash}` : "") };
     const isDir = !/\.[A-Za-z0-9]+$/.test(full);
-    return { href: githubPathUrl(full, isDir) + (hash ? `#${hash}` : ""), external: true };
+    return { href: githubPathUrl(full, isDir, item.repo) + (hash ? `#${hash}` : ""), external: true };
   }
 
   function resolveImage(src) {

@@ -58,12 +58,19 @@ window.YISHAN_CONFIG = {
 };
 
 /**
- * Result categories on the symmetric-cryptography page, in display order. Each algorithm
- * names its category; each category gets its own heading and table.
+ * Result categories, in display order. Each category belongs to a research-area page (`area`,
+ * an id from research-areas.js); each algorithm names its category; each category gets its own
+ * heading and table on that page.
  */
 window.YISHAN_CATEGORIES = [
-  { id: "hash", title: { en: "Hash Function Security Analysis", zh: "哈希函数安全性分析" } },
-  { id: "block", title: { en: "Block Cipher Security Analysis", zh: "分组密码安全性分析" } },
+  { id: "hash", area: "symmetric", title: { en: "Hash Function Security Analysis", zh: "哈希函数安全性分析" } },
+  { id: "block", area: "symmetric", title: { en: "Block Cipher Security Analysis", zh: "分组密码安全性分析" } },
+  {
+    id: "multivariate",
+    area: "post-quantum",
+    title: { en: "Post-Quantum Cryptography and Privacy-Preserving Computation", zh: "后量子密码与隐私计算" },
+    columns: { colTime: { en: "Attack cost", zh: "攻击代价" } },
+  },
 ];
 
 /**
@@ -78,10 +85,10 @@ window.YISHAN_ALGORITHMS = [
     tone: "indigo",
     dir: "sha3",
     verifyPath: "sha3/verify_results.py",
-    variants: "SHA3-384, SHAKE128",
+    variants: "SHA3-224, SHA3-384, SHAKE128",
     description: {
-      en: "Reduced-round collision cryptanalysis on SHA3-384 and SHAKE128 in the classical fixed-IV model.",
-      zh: "面向降轮 SHA3-384 与 SHAKE128 在经典固定 IV 模型下的碰撞密码分析。",
+      en: "Reduced-round collision cryptanalysis on SHA3-224, SHA3-384 and SHAKE128 in the classical fixed-IV model.",
+      zh: "面向降轮 SHA3-224、SHA3-384 与 SHAKE128 在经典固定 IV 模型下的碰撞密码分析。",
     },
   },
   {
@@ -99,6 +106,18 @@ window.YISHAN_ALGORITHMS = [
     },
   },
   {
+    id: "ripemd",
+    category: "hash",
+    name: "RIPEMD",
+    shortName: "RIPEMD",
+    tone: "blue",
+    variants: "RIPEMD-128",
+    description: {
+      en: "First practical semi-free-start collision on the full-round RIPEMD-128 compression function.",
+      zh: "面向全轮 RIPEMD-128 压缩函数的首个实际半自由起始碰撞。",
+    },
+  },
+  {
     id: "present",
     category: "block",
     name: "PRESENT",
@@ -108,6 +127,18 @@ window.YISHAN_ALGORITHMS = [
     description: {
       en: "Multidimensional linear key recovery with spectral puncturing on full-round PRESENT.",
       zh: "基于谱打孔的多维线性密钥恢复，面向全轮 PRESENT。",
+    },
+  },
+  {
+    id: "uov",
+    category: "multivariate",
+    name: "UOV",
+    shortName: "UOV",
+    tone: "blue",
+    variants: "uov-Ip",
+    description: {
+      en: "F4 matrix-cost estimates for the multivariate quadratic systems of UOV.",
+      zh: "面向 UOV 多变量二次方程组的 F4 矩阵复杂度估计。",
     },
   }
 ];
@@ -132,6 +163,22 @@ window.YISHAN_REFERENCES = {
   TSGWGX26: {
     url: "https://eprint.iacr.org/2026/2107",
     title: "Tu et al. Enhancing SAT Solving to Find (Near) Collisions in 6-Round SHA-3 Variants. IACR ePrint 2026/2107",
+  },
+  ZHL24: {
+    url: "https://eprint.iacr.org/2024/1136",
+    title: "Zhang, Hou and Liu. Probabilistic Linearization: Internal Differential Collisions in up to 6 Rounds of SHA-3. CRYPTO 2024",
+  },
+  "GLL+20": {
+    url: "https://doi.org/10.1007/s00145-019-09313-3",
+    title: "Guo et al. Practical Collision Attacks against Round-Reduced SHA-3. Journal of Cryptology 33(1), 2020",
+  },
+  LP13: {
+    url: "https://doi.org/10.1007/978-3-642-38348-9_14",
+    title: "Landelle and Peyrin. Cryptanalysis of Full RIPEMD-128. EUROCRYPT 2013",
+  },
+  UOV: {
+    url: "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf",
+    title: "The UOV team. UOV: Unbalanced Oil and Vinegar. Specification Document, Round 3, version 3.0, 2026",
   },
   LLLQS25: {
     url: "https://doi.org/10.46586/tosc.v2025.i3.577-632",
@@ -332,6 +379,95 @@ window.YISHAN_RESULTS = [
       { label: { en: "Figures", zh: "全部图表" }, path: "sha3/shake128-6r/figures", isDir: true },
       { label: { en: "Tables", zh: "对比与复杂度表" }, path: "sha3/shake128-6r/tables", isDir: true },
       { label: { en: "Verification", zh: "早停幸存对与验证" }, path: "sha3/shake128-6r/verification", isDir: true },
+    ],
+  },
+  {
+    id: "sha3-224-6r",
+    algorithm: "sha3",
+    primitive: "SHA3-224",
+    witnessCount: 0,
+    theoretical: true,
+
+    title: {
+      en: "6-Round SHA3-224 Theoretical Collision Attack",
+      zh: "6 轮 SHA3-224 理论碰撞攻击",
+    },
+    parameters: {
+      en: "SHA3-224 · 6 rounds · one 143-byte block · 224-bit digest",
+      zh: "SHA3-224 · 6 轮 · 单块 143 字节消息 · 完整 224 比特摘要",
+    },
+    model: {
+      en: "Classical Collision",
+      zh: "经典碰撞",
+    },
+    shortTitle: {
+      en: "6-round SHA3-224 · theoretical collision attack",
+      zh: "6 轮 SHA3-224 · 理论碰撞攻击",
+    },
+    overview: {
+      name: { en: "6-round SHA3-224 theoretical collision attack", zh: "6 轮 SHA3-224 理论碰撞攻击" },
+      time: "2^{86.23}",
+      sota: { value: { en: "5 rounds, practical", zh: "5 轮实际碰撞" }, cite: "GLL+20" },
+      gain: { en: "+1 round", zh: "+1 轮" },
+    },
+    summary: {
+      en: "First classical full 224-bit collision attack on 6-round SHA3-224. Previous classical full collisions reached 5 rounds (practical [GLL+20]), and for 6 rounds only a 4-bit near-collision (2^{90.02} [TSGWGX26]) and quantum attacks [GLST22] were known. Within the internal-differential framework of [ZHL24], the expected nominal cost is 2^{86.23} 6-round evaluations at 39.35% success; including every connector step, the total work is 2^{94.09} in the bit-operation model of [GLST22] and 2^{96.57} on one CPU core, all below the generic birthday bound 2^{112}.",
+      zh: "首次给出 6 轮 SHA3-224 的经典完整 224 比特碰撞攻击。此前经典完整碰撞只到 5 轮（实际碰撞 [GLL+20]），6 轮只有 4 比特近碰撞（2^{90.02} [TSGWGX26]）和量子攻击 [GLST22]。在 [ZHL24] 的内部差分框架下，39.35% 成功率时期望名义代价为 2^{86.23} 次 6 轮计算；计入全部连接器步骤后，总工作量在 [GLST22] 的比特运算模型下为 2^{94.09}，单个 CPU 核上为 2^{96.57}，均低于通用生日界 2^{112}。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Classical single-block full-collision attacks on 6-round SHA3-224 (total work in 6-round evaluations)", zh: "6 轮 SHA3-224 经典单块完整碰撞攻击对比（总工作量以 6 轮计算为单位）" },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Success", zh: "成功率", align: "right" },
+          { en: "Total work", zh: "总工作量", align: "right" },
+          { en: "Table storage (entries)", zh: "表存储（条目数）", align: "right" },
+        ],
+        rows: [
+          { cells: [{ en: "Generic birthday bound", zh: "通用生日界" }, "39.35% / 63.21%", "2^{112.00} / 2^{112.50}", "2^{112.00} / 2^{112.50}"] },
+          { ours: true, cells: [{ en: "Ours · [ZHL24]-exact, cross-bucket", zh: "我们 · [ZHL24] 精确公式，跨桶匹配" }, "39.35%", "2^{86.23}", "2^{82.23}"] },
+          { ours: true, cells: [{ en: "Ours · strict zero early abort (Model C)", zh: "我们 · 严格无早停（Model C）" }, "63.21%", "2^{86.73}", "2^{82.73}"] },
+          { ours: true, cells: [{ en: "Ours · all steps, bit-operation Model A [GLST22]", zh: "我们 · 计入全部步骤，比特运算 Model A [GLST22]" }, "63.21%", "2^{94.09}", "2^{82.73}"] },
+          { ours: true, cells: [{ en: "Ours · all steps, one CPU core (Model B)", zh: "我们 · 计入全部步骤，单 CPU 核（Model B）" }, "63.21%", "2^{96.57}", "2^{82.73}"] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Expected nominal cost (6-round evaluations, 39.35% success)", zh: "期望名义代价（6 轮计算，39.35% 成功率）" },
+        before: 112.0,
+        after: 86.23,
+        beforeLabel: { en: "Generic birthday bound", zh: "通用生日界" },
+        afterLabel: { en: "Ours ([ZHL24]-exact)", zh: "我们（[ZHL24] 精确公式）" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "2^{86.23}", note: { en: "39.35% success; generic birthday bound 2^{112}", zh: "39.35% 成功率；通用生日界 2^{112}" } },
+      { label: { en: "All steps included", zh: "计入全部步骤" }, value: "2^{94.09}", note: { en: "bit-operation Model A [GLST22]; 2^{96.57} on one CPU core", zh: "比特运算 Model A [GLST22]；单 CPU 核为 2^{96.57}" } },
+      { label: { en: "Table storage", zh: "表存储" }, value: "2^{82.73}", note: { en: "48-byte entries (2^{88.31} bytes), 63.21% success", zh: "48 字节条目（2^{88.31} 字节），63.21% 成功率" } },
+      { label: { en: "Witness data", zh: "见证数据" }, value: { en: "49,617 messages", zh: "49,617 条消息" }, note: { en: "verified 143-byte round-3 messages, not full collisions", zh: "经验证的第 3 轮 143 字节消息，并非完整碰撞" } },
+    ],
+
+    reportPath: "sha3/sha3-224-6r/abstract_sha3_224_6r_full_collision.md",
+    routePath: "sha3/sha3-224-6r/figures/fig1_sha3_224_6r_attack_overview.png",
+    verifyPath: "sha3/sha3-224-6r/verify/verify_all.py",
+    verifyCommand: "python3 -B sha3/sha3-224-6r/verify/verify_all.py",
+    figure: {
+      src: "reports/sha3-224-6r/figures/fig1_sha3_224_6r_attack_overview.png",
+      width: 2250,
+      height: 1000,
+      alt: {
+        en: "Attack overview: a 3-round symbolic connector (R0–R2) absorbs all 19 round-2 conditions, the round-3 transition (p_3 = 2^-4) and round-4 expansion reach a 24-dimensional bucket space, and a round-5 flat-table cross-bucket match yields a zero 224-bit digest difference.",
+        zh: "攻击概览：3 轮符号连接器（R0–R2）吸收全部 19 个第 2 轮条件，第 3 轮转移（p_3 = 2^-4）与第 4 轮扩展进入 24 维桶空间，第 5 轮通过平表跨桶匹配使 224 比特摘要差分为零。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "sha3/sha3-224-6r/abstract_sha3_224_6r_full_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "sha3/sha3-224-6r/figures/fig1_sha3_224_6r_attack_overview.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "sha3/sha3-224-6r/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "sha3/sha3-224-6r/tables", isDir: true },
+      { label: { en: "Verification", zh: "见证与验证" }, path: "sha3/sha3-224-6r/verify", isDir: true },
     ],
   },
   {
@@ -613,10 +749,200 @@ window.YISHAN_RESULTS = [
   // modeled success probability 52%, time in full 31-round encryptions). No report page yet,
   // so `noReport` keeps these rows unlinked and out of the report sidebar.
   {
+    id: "ripemd128-64s-sfs",
+    algorithm: "ripemd",
+    primitive: "RIPEMD-128",
+    witnessCount: 2,
+
+    title: {
+      en: "First Practical Semi-Free-Start Collision on Full-Round RIPEMD-128",
+      zh: "全轮 RIPEMD-128 首个实际半自由起始碰撞",
+    },
+    parameters: {
+      en: "RIPEMD-128 · full round · one 512-bit block · 128-bit output",
+      zh: "RIPEMD-128 · 全轮 · 单块 512 比特消息 · 完整 128 比特输出",
+    },
+    model: {
+      en: "Semi-Free-Start (SFS) Collision",
+      zh: "半自由起始（SFS）碰撞",
+    },
+    shortTitle: {
+      en: "Full-round RIPEMD-128 · semi-free-start collision",
+      zh: "全轮 RIPEMD-128 · 半自由起始碰撞",
+    },
+    overview: {
+      name: { en: "First practical full-round RIPEMD-128 SFS collision", zh: "首次全轮 RIPEMD-128 实际半自由起始碰撞" },
+      time: "2^{49.54}",
+      sota: { value: "2^{61.88}", cite: "LP13" },
+      gain: { en: "12.34 bits lower", zh: "降低 12.34 比特" },
+    },
+    summary: {
+      en: "First practical semi-free-start (SFS) collision on the full-round RIPEMD-128 compression function. Building on the double-branch framework of [LP13], the expected complexity drops from 2^{61.88} to 2^{49.54} compression equivalents; a complete colliding pair was found in 2.68 hours on an 8-node CPU cluster.",
+      zh: "首次给出全轮 RIPEMD-128 压缩函数的实际半自由起始（SFS）碰撞。在 [LP13] 双分支框架的基础上，把期望复杂度由 2^{61.88} 降至 2^{49.54} 次压缩函数计算；在 8 节点 CPU 集群上用 2.68 小时找到一组完整碰撞对。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Collision attacks on the RIPEMD-128 compression function (total work in compression equivalents)", zh: "RIPEMD-128 压缩函数碰撞攻击对比（总工作量以压缩函数计算为单位）" },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Steps", zh: "步数", align: "right" },
+          { en: "Total work", zh: "总工作量", align: "right" },
+          { en: "Practical result", zh: "实际结果" },
+        ],
+        rows: [
+          { cells: [{ en: "Landelle–Peyrin [LP13], EUROCRYPT 2013 · SFS", zh: "Landelle–Peyrin [LP13]，EUROCRYPT 2013 · SFS" }, "60", "2^{57.88}", { en: "Theoretical", zh: "理论" }] },
+          { cells: [{ en: "Landelle–Peyrin [LP13], EUROCRYPT 2013 · SFS", zh: "Landelle–Peyrin [LP13]，EUROCRYPT 2013 · SFS" }, "64", "2^{61.88}", { en: "Theoretical", zh: "理论" }] },
+          { ours: true, cells: [{ en: "Ours · SFS", zh: "我们 · SFS" }, "60", "2^{45.33}", { en: "1 pair in 43.3 min", zh: "43.3 分钟得到 1 对" }] },
+          { ours: true, cells: [{ en: "Ours · SFS", zh: "我们 · SFS" }, "64", "2^{49.54}", { en: "1 pair in 2.68 h", zh: "2.68 小时得到 1 对" }] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Time complexity, 64 steps (compression equivalents)", zh: "时间复杂度，64 步（压缩函数计算）" },
+        before: 61.88,
+        after: 49.54,
+        beforeLabel: { en: "Previous best [LP13]", zh: "此前最优 [LP13]" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+      {
+        metric: { en: "Time complexity, 60 steps (compression equivalents)", zh: "时间复杂度，60 步（压缩函数计算）" },
+        before: 57.88,
+        after: 45.33,
+        beforeLabel: { en: "Previous best [LP13]", zh: "此前最优 [LP13]" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "2^{49.54}", note: { en: "previous best 2^{61.88} [LP13], 12.34 bits lower", zh: "此前最优 2^{61.88} [LP13]，降低 12.34 比特" } },
+      { label: { en: "Runtime, 64-step pair", zh: "64 步碰撞对耗时" }, value: "2.68 h", note: { en: "8-node CPU cluster, 438 threads", zh: "8 节点 CPU 集群，438 线程" } },
+      { label: { en: "60-step pair", zh: "60 步碰撞对" }, value: "43.3 min", note: { en: "2^{45.33}; previous best 2^{57.88} [LP13]", zh: "2^{45.33}；此前最优 2^{57.88} [LP13]" } },
+      { label: { en: "Memory", zh: "存储" }, value: "O(1)", note: { en: "256 KiB shared table, 17.8 KiB per thread", zh: "256 KiB 共享查找表，每线程 17.8 KiB" } },
+    ],
+
+    reportPath: "ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md",
+    routePath: "ripemd/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png",
+    verifyPath: "ripemd/ripemd128-64s-sfs/verification/verify_collisions.py",
+    verifyCommand: "python3 -B ripemd/ripemd128-64s-sfs/verification/verify_collisions.py --markdown ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md",
+    figure: {
+      src: "reports/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png",
+      width: 2080,
+      height: 864,
+      alt: {
+        en: "Dual-branch geometry of the semi-free-start collision attack on 64-step RIPEMD-128: a probability-1 backward merge from O(1) starting states, M_1-aligned middle-round constraints, filtered forward tails, and Round-4 differences cancelling in the feed-forward.",
+        zh: "64 步 RIPEMD-128 半自由起始碰撞攻击的双分支结构：从 O(1) 起始状态出发的概率 1 后向合并、按 M_1 对齐的中间轮约束、经过筛选的前向差分尾部，以及在前馈中相互抵消的第 4 轮差分。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "ripemd/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "ripemd/ripemd128-64s-sfs/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ripemd/ripemd128-64s-sfs/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ripemd/ripemd128-64s-sfs/verification", isDir: true },
+    ],
+  },
+  {
+    id: "uov-ip-f4",
+    algorithm: "uov",
+    primitive: "uov-Ip",
+    witnessCount: 0,
+    theoretical: true,
+    // Files of this result live in the CipherMind site repository (pqc/uov-ip-f4/).
+    repo: { url: "https://github.com/SDUciphermind/CipherMind", branch: "main" },
+
+    title: {
+      en: "F4 Matrix Complexity for uov-Ip: Learning and Replay",
+      zh: "uov-Ip 的 F4 矩阵复杂度：学习与重放",
+    },
+    parameters: {
+      en: "UOV v3.0 · uov-Ip · 45 quadratic equations in 119 variables over GF(256)",
+      zh: "UOV v3.0 · uov-Ip · GF(256) 上 119 个变量的 45 个二次方程",
+    },
+    model: {
+      en: "Classical Algebraic Attack",
+      zh: "经典代数攻击",
+    },
+    shortTitle: {
+      en: "uov-Ip · F4 matrix complexity",
+      zh: "uov-Ip · F4 矩阵复杂度",
+    },
+    overview: {
+      name: { en: "F4 algebraic attack cost for UOV (uov-Ip)", zh: "UOV（uov-Ip）F4 代数攻击复杂度" },
+      time: "2^{136.05}",
+      sota: { value: "2^{146}", cite: "UOV" },
+      gain: { en: "9.95 bits lower", zh: "降低 9.95 比特" },
+    },
+    summary: {
+      en: "Refined F4 matrix-cost estimates for multivariate quadratic systems, applied to uov-Ip. Homogeneous learning followed by affine replay lowers the matrix work from 2^{133.46} to 2^{128.96} field operations, or 2^{136.05} gate equivalents, 9.95 bits below the 2^{146} direct PWXL estimate of the UOV specification [UOV].",
+      zh: "细化多变量二次方程组的 F4 矩阵复杂度估计，并用于 uov-Ip。先做齐次学习、再做仿射重放，把矩阵运算量由 2^{133.46} 降至 2^{128.96} 次域运算，即 2^{136.05} 门等价，比 UOV 规范 [UOV] 给出的直接 PWXL 估计 2^{146} 低 9.95 比特。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Matrix cost for the uov-Ip square core (ω = 2.81)", zh: "uov-Ip 方核的矩阵代价（ω = 2.81）" },
+        columns: [
+          { en: "Route", zh: "路线" },
+          { en: "Matrix work (field ops)", zh: "矩阵运算量（域运算）", align: "right" },
+          { en: "Peak storage (coefficient bits)", zh: "峰值存储（系数比特）", align: "right" },
+        ],
+        rows: [
+          { cells: [{ en: "Direct affine F4", zh: "直接仿射 F4" }, "2^{133.46}", "2^{96.57}"] },
+          { cells: [{ en: "One guess, separate runs", zh: "猜 1 个变量，分别求解" }, "2^{134.73}", "2^{92.70}"] },
+          { ours: true, cells: [{ en: "Ours · homogeneous learning + affine replay", zh: "我们 · 齐次学习 + 仿射重放" }, "2^{128.96}", "2^{93.25}"] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Attack cost (gate equivalents)", zh: "攻击代价（门等价）" },
+        before: 146,
+        after: 136.05,
+        beforeLabel: { en: "Direct PWXL [UOV]", zh: "直接 PWXL [UOV]" },
+        afterLabel: { en: "Ours (F4 learning + replay)", zh: "我们（F4 学习 + 重放）" },
+      },
+      {
+        metric: { en: "Matrix work (field operations)", zh: "矩阵运算量（域运算）" },
+        before: 133.46,
+        after: 128.96,
+        beforeLabel: { en: "Direct affine F4", zh: "直接仿射 F4" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Attack cost", zh: "攻击代价" }, value: "2^{136.05}", note: { en: "gate equivalents; direct PWXL 2^{146} [UOV], 9.95 bits lower", zh: "门等价；直接 PWXL 为 2^{146} [UOV]，降低 9.95 比特" } },
+      { label: { en: "Matrix work", zh: "矩阵运算量" }, value: "2^{128.96}", note: { en: "field operations; direct affine F4 2^{133.46}, 4.50 bits lower", zh: "域运算；直接仿射 F4 为 2^{133.46}，降低 4.50 比特" } },
+      { label: { en: "Peak storage", zh: "峰值存储" }, value: "2^{93.25}", note: { en: "coefficient bits; direct affine F4 2^{96.57}", zh: "系数比特；直接仿射 F4 为 2^{96.57}" } },
+      { label: { en: "Experiments", zh: "实验验证" }, value: { en: "1,024 systems", zh: "1,024 个方程组" }, note: { en: "per dimension, 3 to 10 variables", zh: "每个维度，3 到 10 个变量" } },
+    ],
+
+    reportPath: "pqc/uov-ip-f4/abstract_uov_ip_f4_matrix_complexity.md",
+    routePath: "pqc/uov-ip-f4/figures/fig1_uov_f4_learning_replay.png",
+    verifyPath: "pqc/uov-ip-f4/verify/verify_all.py",
+    verifyCommand: "python3 -B pqc/uov-ip-f4/verify/verify_all.py",
+    figure: {
+      src: "reports/uov-ip-f4/figures/fig1_uov_f4_learning_replay.png",
+      width: 1800,
+      height: 619,
+      alt: {
+        en: "A transverse slice reduces uov-Ip to a square affine system; a homogeneous F4 run learns rows and reducers, and its recorded trace guides the affine replay.",
+        zh: "横向切片把 uov-Ip 化为方形仿射方程组；齐次 F4 运行学习行与约化子，记录下的轨迹指导仿射重放。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "pqc/uov-ip-f4/abstract_uov_ip_f4_matrix_complexity.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "pqc/uov-ip-f4/figures/fig1_uov_f4_learning_replay.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "pqc/uov-ip-f4/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "pqc/uov-ip-f4/tables", isDir: true },
+      { label: { en: "Verification", zh: "一致性验证" }, path: "pqc/uov-ip-f4/verify", isDir: true },
+    ],
+  },
+  {
     id: "present-128-31r",
     algorithm: "present",
     primitive: "PRESENT-128",
     noReport: true,
+    url: "https://eprint.iacr.org/2026/3128",
     title: { en: "Key Recovery on Full-Round PRESENT-128", zh: "全轮 PRESENT-128 密钥恢复" },
     overview: {
       name: { en: "Key recovery on full-round (31-round) PRESENT-128", zh: "全轮（31 轮）PRESENT-128 密钥恢复" },
@@ -628,6 +954,7 @@ window.YISHAN_RESULTS = [
     algorithm: "present",
     primitive: "PRESENT-80",
     noReport: true,
+    url: "https://eprint.iacr.org/2026/3128",
     title: { en: "Key Recovery on Full-Round PRESENT-80", zh: "全轮 PRESENT-80 密钥恢复" },
     overview: {
       name: { en: "Key recovery on full-round (31-round) PRESENT-80", zh: "全轮（31 轮）PRESENT-80 密钥恢复" },
