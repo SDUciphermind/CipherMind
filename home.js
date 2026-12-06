@@ -271,6 +271,13 @@
     R.renderNews(list, { limit: 5 });
   })();
 
+  // ---------- Research briefs: the four latest results, right of lab news ----------
+  (function setupBriefs() {
+    const list = document.getElementById("briefs-list");
+    if (!list || !R) return;
+    R.renderResearch(list);
+  })();
+
   // ---------- Poster carousel (slides from home-banner.js) ----------
   (function setupBanner() {
     const root = document.getElementById("banner");

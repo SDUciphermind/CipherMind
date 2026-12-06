@@ -127,10 +127,15 @@
     const meta = pick(n.tag) || pick(n.date);
     if (meta) li.append(el(n.tag ? "span" : "time", n.tag ? "news-tag" : "news-date", meta));
     const title = pick(n.title);
-    if (n.href) {
+    // Research briefs may link to an in-site report, an in-site page anchor or
+    // an external URL; lab news uses a plain href. (2026-12-06 merge)
+    const href = n.report ? S.reportHref(n.report)
+      : n.page ? S.pageHref(n.page, n.hash)
+      : n.href || "";
+    if (href) {
       const a = el("a", "news-title", title);
-      a.href = n.href;
-      if (/^https?:/i.test(n.href) || /\.(jpe?g|png|webp|pdf)$/i.test(n.href)) {
+      a.href = href;
+      if (/^https?:/i.test(href) || /\.(jpe?g|png|webp|pdf)$/i.test(href)) {
         a.target = "_blank";
         a.rel = "noopener noreferrer";
       }
@@ -257,6 +262,15 @@
     container.replaceChildren(...shown.map((n) => newsItem(n, opts)));
     return { total: items.length, shown: shown.length };
   }
+  // ---------- Research briefs (home-news.js): results beside lab news ----------
+  // Same row renderer, but a separate data source. Items can link to an
+  // in-site report, an in-site page anchor or an external URL.
+  function renderResearch(container, opts = {}) {
+    const items = window.CM_RESEARCH || [];
+    const shown = opts.limit ? items.slice(0, opts.limit) : items;
+    container.replaceChildren(...shown.map((n) => newsItem(n, opts)));
+    return { total: items.length, shown: shown.length };
+  }
   // ---------- Members (home-members.js): faculty, postdocs, PhD students, master's students ----------
   function memberGroups() {
     const data = window.CM_MEMBERS || {};
@@ -358,6 +372,7 @@
     initCiteDialog,
     renderHeadlines,
     renderNews,
+    renderResearch,
     memberGroups,
     memberCard,
     renderMembersGrid,

@@ -1167,3 +1167,19 @@ a.banner-slide:focus-visible {
 @media (max-width: 900px) {
   .feature-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+/* ==========================================================================
+   19. First home row is now three columns: poster / lab news / research
+   briefs (Kai, 2026-12-06: "把原先的实验室动态变成科研速递，放在右边").
+   .feature-grid is only used on index.html, so the two-column research and
+   papers rows below keep their aligned 1fr/1fr split.
+   ========================================================================== */
+.feature-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+}
+@media (max-width: 1200px) {
+  .feature-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+}
+@media (max-width: 900px) {
+  .feature-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
