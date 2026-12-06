@@ -1,36 +1,28 @@
 /**
- * CipherMind — home page poster carousel. One entry per slide, shown in this order.
+ * CipherMind — home page poster area.
  *
- *   image    path to the poster, e.g. "banners/poster-1.jpg" (leave "" to show the solid colour)
- *   color    background colour shown when there is no image (and while an image loads)
- *   caption  text over the bottom of the slide; leave both languages "" for no caption
- *   href     optional link opened when the slide is clicked
+ * Each entry is one slide of the banner next to the news list. Fields:
  *
- * The current entries are plain white placeholders (Chris, 2026-12-04), to be replaced with real posters.
+ *   image    path to the image (webp preferred, smaller)
+ *   color    background colour shown before the image loads
+ *   caption  short text over the bottom of the slide; "" for none
+ *            (plain caption slides, for announcements)
+ *   overlay  optional { title, lead, cta } — i18n keys; turns the slide into
+ *            an entry card with a heading, one lead sentence and a call to action
+ *   href     optional link for the whole slide
+ *   pageLink true when href is a site page, so ?lang=en is kept on the link
+ *
+ * 2026-12-05: the single slide is the lab group photo acting as the "About us"
+ * entry — click the photo to open about.html. Add more entries to bring the
+ * carousel back (arrows and dots appear automatically with 2+ slides).
  */
 window.CM_BANNER = [
   {
-    image: "",
-    color: "#ffffff",
-    caption: { en: "Poster 1", zh: "海报 1" },
-    href: "",
-  },
-  {
-    image: "",
-    color: "#ffffff",
-    caption: { en: "Poster 2", zh: "海报 2" },
-    href: "",
-  },
-  {
-    image: "",
-    color: "#ffffff",
-    caption: { en: "Poster 3", zh: "海报 3" },
-    href: "",
-  },
-  {
-    image: "",
-    color: "#ffffff",
-    caption: { en: "Poster 4", zh: "海报 4" },
-    href: "",
+    image: "assets/news/lab-group.webp",
+    color: "#2b0d10",
+    caption: { en: "", zh: "" },
+    href: "about.html",
+    pageLink: true,
+    overlay: { title: "introTitle", lead: "introLead", cta: "moreIntro" },
   },
 ];

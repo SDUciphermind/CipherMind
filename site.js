@@ -117,7 +117,7 @@
   };
 
   function langSuffix(sep) {
-    return i18n.isZh ? `${sep}lang=zh` : "";
+    return i18n.isZh ? "" : `${sep}lang=en`;
   }
   function reportHref(id, hash) {
     return `report.html?id=${encodeURIComponent(id)}${langSuffix("&")}${hash || ""}`;
@@ -194,8 +194,10 @@
     panel.append(inner);
     item.append(trigger, panel);
 
+    // "Team" is now its own page (team.html) instead of an anchor on the home page.
     const team = el("a", "nav-link", t("navTeam"));
-    team.href = currentPage === "index.html" || currentPage === "" ? "#team" : pageHref("index.html", "#team");
+    team.href = pageHref("team.html");
+    if (currentPage === "team.html") team.setAttribute("aria-current", "page");
     nav.replaceChildren(item, team);
 
     // Hover opens on pointer devices (CSS); click and keyboard toggle for touch and keyboard users.
@@ -268,6 +270,11 @@
   for (const node of document.querySelectorAll("[data-page-link]")) {
     const [file, hash] = node.dataset.pageLink.split("#");
     node.href = pageHref(file, hash ? `#${hash}` : "");
+  }
+  // External "AI for Crypto" project: the page defaults to English and uses
+  // ?lang=zh for Chinese, so hand the reader the language they are reading in.
+  for (const node of document.querySelectorAll("[data-ai-link]")) {
+    node.href = `https://sduciphermind.github.io/CiphermindCryptanalysis/index.html${i18n.isZh ? "?lang=zh" : ""}#results`;
   }
 
   // ---------- 2. Image viewer ----------

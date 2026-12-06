@@ -1,21 +1,43 @@
 /**
- * Bilingual EN / ZH UI dictionary and URL ?lang=zh controller.
+ * Bilingual EN / ZH UI dictionary. Chinese is the default; ?lang=en switches to English.
  * Site brand in both languages: CipherMind.
  */
 (function () {
   const params = new URLSearchParams(window.location.search);
-  const lang = params.get("lang") === "zh" ? "zh" : "en";
+  const lang = params.get("lang") === "en" ? "en" : "zh";
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
 
   const MESSAGES = {
     en: {
       pageTitle: "CipherMind",
+      panelNavLabel: "Sections",
+      panelIntro: "About",
+      panelMembers: "Members",
+      panelResearch: "Research",
+      panelNews: "News",
+      panelPapers: "Publications",
+      panelHonors: "Honors",
       navResearch: "Research",
       navTeam: "Team",
       researchMenuLabel: "Research",
       researchMenuLead: "Explore the research areas of CipherMind.",
       homeTitle: "CipherMind",
       homeSubtitle: "Symmetric Cryptography Lab, School of Cyber Science and Technology, Shandong University",
+      introTitle: "About us",
+      introLead: "CipherMind is a symmetric-key cryptography research group at the School of Cyber Science and Technology, Shandong University (Qingdao).",
+      introBody: "We work on the design and cryptanalysis of symmetric primitives — block ciphers, hash functions and authenticated encryption — with an emphasis on automated cryptanalysis, security in quantum and post-quantum settings, hardware implementations and side-channel resistance, and the intersection of AI and cryptography.",
+      // "view all" links on the home summaries → the standalone section pages
+      moreIntro: "About the lab",
+      moreMembers: "All members",
+      moreResearch: "All research areas",
+      moreNews: "All news",
+      morePublications: "All publications",
+      moreHonors: "All honours",
+      memberGroupHeading: (label, n) => `${label} (${n})`,
+      researchLead: "Six directions, from the design and analysis of symmetric primitives to quantum and post-quantum security, hardware and side channels, and the security of AI models. Each direction has its own page with results and code.",
+      aboutContactHeading: "Contact",
+      aboutContactAddr: "School of Cyber Science and Technology, Shandong University (Qingdao), No. 72 Binhai Road, Jimo District, Qingdao, Shandong, China",
+      aboutContactEmail: "Email: to be added",
       homeExplore: "Explore research",
       researchTitle: "Research",
       learnMore: "Learn more",
@@ -99,12 +121,34 @@
     },
     zh: {
       pageTitle: "CipherMind",
+      panelNavLabel: "栏目导航",
+      panelIntro: "介绍",
+      panelMembers: "成员",
+      panelResearch: "研究方向",
+      panelNews: "新闻",
+      panelPapers: "论文",
+      panelHonors: "实验室荣誉",
       navResearch: "研究方向",
       navTeam: "团队",
       researchMenuLabel: "研究方向",
       researchMenuLead: "了解 CipherMind 的各个研究方向。",
       homeTitle: "CipherMind",
       homeSubtitle: "山大网安对称密码实验室",
+      introTitle: "关于我们",
+      introLead: "CipherMind 是山东大学网络空间安全学院（青岛）的对称密码研究团队，聚焦对称密码算法的设计与安全性分析。",
+      introBody: "我们以分组密码、哈希函数与认证加密为主要对象，研究自动化密码分析方法、量子与后量子环境下的对称性安全、密码硬件实现与侧信道防护，并探索人工智能与密码学的交叉方向。",
+      // 首页各摘要区块的「全部」链接 → 独立页面
+      moreIntro: "了解实验室",
+      moreMembers: "全部成员",
+      moreResearch: "全部研究方向",
+      moreNews: "更多动态",
+      morePublications: "全部论文",
+      moreHonors: "全部荣誉",
+      memberGroupHeading: (label, n) => `${label}（${n}）`,
+      researchLead: "六个研究方向，从对称密码原语的设计与分析，到量子与后量子安全、硬件与侧信道，以及人工智能模型安全。每个方向都有独立页面，介绍研究内容与成果。",
+      aboutContactHeading: "联系我们",
+      aboutContactAddr: "山东省青岛市即墨区滨海路 72 号 山东大学（青岛）网络空间安全学院",
+      aboutContactEmail: "邮箱：待补充",
       homeExplore: "了解研究方向",
       researchTitle: "研究方向",
       learnMore: "了解更多",
@@ -202,7 +246,7 @@
     },
     localizedHref(targetLang) {
       const u = new URL(window.location.href);
-      if (targetLang === "zh") u.searchParams.set("lang", "zh");
+      if (targetLang === "en") u.searchParams.set("lang", "en");
       else u.searchParams.delete("lang");
       return u.href;
     },

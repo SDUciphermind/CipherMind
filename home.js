@@ -1,11 +1,14 @@
 /**
  * CipherMind — home page: poster carousel, lab news, research directions, members, publications, lab honours.
+ * Every list except the poster is a SUMMARY of its standalone page; the "view all"
+ * link in each section header leads to the full list (see render.js / page.js).
  */
 (function () {
   "use strict";
 
   const S = window.YISHAN_SITE;
   const { t, pick, el, svgFromMarkup } = S;
+  const R = window.CM_RENDER;
   document.title = t("pageTitle");
 
   // ---------- Research: six rows of names on the left, the selected one's intro in a box on the right ----------
@@ -83,93 +86,24 @@
     activate(0); // 对称密码设计与分析 shown by default
   })();
 
-  // ---------- Lab honours (from home-honors.js) ----------
+  // ---------- Lab honours: the three most recent (full list on honors.html) ----------
   (function setupHonors() {
     const list = document.getElementById("honors-list");
-    const items = window.CM_HONORS || [];
-    if (!list) return;
-    list.replaceChildren(
-      ...items.map((h) => {
-        const li = el("li", "honor-row");
-        li.append(el("time", "honor-date", h.date));
-        const body = el("div", "honor-body");
-        body.append(el("h3", "honor-title", pick(h.title)), el("p", "honor-award", pick(h.award)));
-        const meta = pick(h.meta);
-        if (meta) body.append(el("p", "honor-meta", meta));
-        if (h.href) {
-          const a = el("a", "honor-link", t("honorReport"));
-          a.href = h.href;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          body.append(a);
-        }
-        li.append(body);
-        return li;
-      })
-    );
+    if (!list || !R) return;
+    R.renderHonors(list, { limit: 3 });
   })();
 
-  // ---------- Members (from home-members.js): four groups on the left (students split by degree), a card carousel on the right ----------
+  // ---------- Members: ONE shuffled playlist across ALL members (Kai, 2026-12-06).
+  // Auto-play used to be locked to the faculty group; now every teacher,
+  // postdoc, PhD and master's student appears in a random order. The left tabs
+  // jump to the next member of that category, and highlight the group the
+  // currently shown person belongs to. Full grid is on team.html. ----------
   (function setupMembers() {
     const root = document.getElementById("members-panel");
-    const data = window.CM_MEMBERS;
-    if (!root || !data) return;
+    if (!root || !R) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const groups = [
-      { key: "faculty", label: t("memberFaculty"), people: data.faculty || [] },
-      { key: "postdocs", label: t("memberPostdocs"), people: data.postdocs || [] },
-      { key: "phd", label: t("memberPhd"), people: (data.students || []).filter((m) => m.degree === "phd") },
-      { key: "masters", label: t("memberMasters"), people: (data.students || []).filter((m) => m.degree !== "phd") },
-    ].filter((g) => g.people.length);
-
-    const extLink = (cls, href, text) => {
-      const a = el("a", cls, text);
-      a.href = href;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      return a;
-    };
-
-    function card(m, role) {
-      const article = el("article", "member-card");
-      const photo = m.homepage ? extLink("member-photo", m.homepage) : el("div", "member-photo");
-      if (m.homepage) photo.tabIndex = -1;
-      if (m.photo) {
-        if (m.photoBackdrop) photo.style.backgroundImage = `url("${m.photoBackdrop}")`;
-        const img = el("img");
-        img.src = m.photoDisplay || m.photo;
-        img.alt = pick(m.name);
-        img.width = m.photoDisplayWidth || m.photoWidth || 1200;
-        img.height = m.photoDisplayHeight || m.photoHeight || 720;
-        img.loading = "lazy";
-        img.decoding = "async";
-        photo.append(img);
-      } else {
-        photo.classList.add("is-pending");
-        photo.append(el("span", "member-initials", pick(m.name)), el("em", null, t("memberPhotoPending")));
-      }
-      const body = el("div", "member-body");
-      article.tabIndex = 0; // the card scrolls; focusable so the keyboard can scroll it
-      const name = m.homepage ? extLink("member-name", m.homepage, pick(m.name)) : el("span", "member-name", pick(m.name));
-      const head = el("h3", "member-heading");
-      head.append(name);
-      const meta = role === "phd" || role === "masters" ? t("memberStudentMeta", m.degree, m.enrollmentYear) : pick(m.position);
-      body.append(head);
-      if (meta) body.append(el("p", "member-meta", meta));
-      if (m.keywords) body.append(el("p", "member-topic", pick(m.keywords)));
-      if (m.bio) body.append(el("p", "member-bio", pick(m.bio)));
-      const contact = el("div", "member-contact");
-      if (m.email) {
-        const mail = el("a", null, m.email);
-        mail.href = `mailto:${m.email}`;
-        contact.append(mail);
-      }
-      if (m.homepage) contact.append(extLink(null, m.homepage, t("memberHomepage")));
-      (m.links || []).forEach((l) => contact.append(extLink(null, l.url, pick(l.label))));
-      if (contact.childElementCount) body.append(contact);
-      article.append(photo, body);
-      return article;
-    }
+    const groups = R.memberGroups();
+    if (!groups.length) return;
 
     const tabs = el("div", "member-tabs");
     tabs.setAttribute("role", "tablist");
@@ -196,21 +130,38 @@
       tab.id = `member-tab-${g.key}`;
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", `member-panel-${g.key}`);
-      tab.addEventListener("click", () => setGroup(i));
+      tab.addEventListener("click", () => selectGroup(i));
       tabs.append(tab);
       const panel = el("div", "member-viewport");
       panel.id = `member-panel-${g.key}`;
       panel.setAttribute("role", "tabpanel");
       panel.setAttribute("aria-labelledby", tab.id);
       const track = el("div", "member-track");
-      track.append(...g.people.map((m) => card(m, g.key)));
+      track.append(...g.people.map((m) => R.memberCard(m, g.key)));
       panel.append(track);
       stage.append(panel);
       Object.assign(g, { tab, panel, track, index: 0 });
     });
     root.append(tabs, stage);
 
+    // Flatten all groups into one playlist. Walking a shuffled queue (instead
+    // of picking a random member each tick) guarantees everyone appears once
+    // before anyone repeats, and the counter reflects the real headcount.
+    const all = [];
+    groups.forEach((g, gi) => g.people.forEach((_, pi) => all.push({ gi, pi })));
+    const total = all.length;
+    function shuffled(src) {
+      const a = src.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+    let queue = shuffled(all);
+    let qpos = 0;
     let current = 0;
+
     function setSlide(n) {
       const g = groups[current];
       const count = g.people.length;
@@ -220,9 +171,8 @@
         c.setAttribute("aria-hidden", String(k !== g.index));
         c.inert = k !== g.index;
       });
-      counter.textContent = `${g.index + 1} / ${count}`;
     }
-    function setGroup(i, focus) {
+    function showGroup(i) {
       current = i;
       groups.forEach((g, k) => {
         const on = k === i;
@@ -231,12 +181,44 @@
         g.tab.tabIndex = on ? 0 : -1;
         g.panel.hidden = !on;
       });
-      setSlide(groups[i].index);
+    }
+    function playAt(k) {
+      const item = queue[k];
+      showGroup(item.gi);
+      setSlide(item.pi);
+      counter.textContent = `${k + 1} / ${total}`;
+    }
+    function advance(step) {
+      let k = qpos + step;
+      if (k >= total) {
+        // New round: reshuffle, but never show the same person twice in a row.
+        const last = queue[total - 1];
+        queue = shuffled(all);
+        if (total > 1 && queue[0].gi === last.gi && queue[0].pi === last.pi) {
+          const tmp = queue[0]; queue[0] = queue[1]; queue[1] = tmp;
+        }
+        k = 0;
+      } else if (k < 0) {
+        k = total - 1;
+      }
+      qpos = k;
+      playAt(k);
+    }
+    // Clicking a category jumps to that group's next person in the shuffled
+    // queue; auto-play keeps running through the full playlist afterwards.
+    function selectGroup(i, focus) {
+      let k = qpos;
+      for (let s = 1; s <= total; s++) {
+        const idx = (qpos + s) % total;
+        if (queue[idx].gi === i) { k = idx; break; }
+      }
+      qpos = k;
+      playAt(k);
       if (focus) groups[i].tab.focus();
       restart();
     }
-    prev.addEventListener("click", () => { setSlide(groups[current].index - 1); restart(); });
-    next.addEventListener("click", () => { setSlide(groups[current].index + 1); restart(); });
+    prev.addEventListener("click", () => { advance(-1); restart(); });
+    next.addEventListener("click", () => { advance(1); restart(); });
     tabs.addEventListener("keydown", (e) => {
       const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
       let i = null;
@@ -245,17 +227,17 @@
       else if (e.key === "End") i = groups.length - 1;
       if (i === null) return;
       e.preventDefault();
-      setGroup(i, true);
+      selectGroup(i, true);
     });
 
-    // Auto-advance like the team site; pauses on hover/focus, off with reduced motion.
+    // Auto-advance through everyone; pauses on hover/focus, off with reduced motion.
     let timer = null;
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function restart() {
       stop();
       if (reduceMotion.matches || document.hidden || root.matches(":hover, :focus-within")) return;
-      if (groups[current].people.length < 2) return;
-      timer = setInterval(() => setSlide(groups[current].index + 1), 4600);
+      if (total < 2) return;
+      timer = setInterval(() => advance(1), 4600);
     }
     root.addEventListener("mouseenter", stop);
     root.addEventListener("mouseleave", restart);
@@ -263,121 +245,30 @@
     root.addEventListener("focusout", () => setTimeout(restart, 0));
     document.addEventListener("visibilitychange", restart);
 
-    setGroup(0);
+    playAt(0);
+    restart();
   })();
 
-  // ---------- Publications (from home-publications.js), grouped by year, with a BibTeX dialog ----------
+  // ---------- Publications: the three most recent, plus the citation dialog (full list on publications.html) ----------
   (function setupPublications() {
     const list = document.getElementById("pub-list");
-    const papers = window.CM_PUBLICATIONS || [];
-    if (!list) return;
-
-    const extLink = (cls, href, text) => {
-      const a = el("a", cls, text);
-      a.href = href;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      return a;
-    };
-
-    const groups = [];
-    papers.forEach((p) => {
-      const last = groups[groups.length - 1];
-      if (last && last.year === p.year) last.papers.push(p);
-      else groups.push({ year: p.year, papers: [p] });
-    });
-
-    list.replaceChildren(
-      ...groups.flatMap((g) => {
-        const grid = el("div", "pub-grid");
-        grid.append(
-          ...g.papers.map((p) => {
-            const card = el("article", "pub-card");
-            card.id = `pub-${p.id}`;
-            const title = el("h4", "pub-title");
-            const href = p.doi || p.url;
-            title.append(href ? extLink(null, href, p.title) : document.createTextNode(p.title));
-            let venue = [p.venue, p.pages].filter(Boolean).join(" · ");
-            if (p.publicationYear && p.publicationYear !== p.year) venue += ` · ${t("publishedIn", p.publicationYear)}`;
-            const links = el("div", "pub-links");
-            if (p.pdf) links.append(extLink("pub-btn", p.pdf, "PDF"));
-            if (p.doi) links.append(extLink("pub-btn", p.doi, "DOI"));
-            if (p.bibtex) {
-              const cite = el("button", "pub-btn", t("citeLabel"));
-              cite.type = "button";
-              cite.setAttribute("aria-label", t("citeAria", p.title));
-              cite.addEventListener("click", () => openCite(p, cite));
-              links.append(cite);
-            }
-            card.append(title, el("p", "pub-authors", (p.authors || []).join(", ")), el("p", "pub-venue", venue), links);
-            return card;
-          })
-        );
-        return [el("h3", "pub-year", String(g.year)), grid];
-      })
-    );
-
-    // Citation dialog
-    const dialog = document.getElementById("cite-dialog");
-    if (!dialog || typeof dialog.showModal !== "function") return;
-    const paperEl = dialog.querySelector("[data-cite-paper]");
-    const text = dialog.querySelector("[data-cite-text]");
-    const status = dialog.querySelector("[data-cite-status]");
-    const download = dialog.querySelector("[data-cite-download]");
-    let trigger = null;
-
-    function openCite(p, btn) {
-      trigger = btn;
-      paperEl.textContent = p.title;
-      text.value = p.bibtex;
-      download.href = p.bibFile || "assets/publications/ciphermind.bib";
-      download.hidden = !p.bibFile;
-      status.textContent = "";
-      dialog.showModal();
-      dialog.querySelector("[data-cite-copy]").focus();
-    }
-    dialog.querySelector("[data-cite-close]").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (e) => {
-      if (e.target === dialog) dialog.close(); // click on the backdrop
-    });
-    dialog.addEventListener("close", () => trigger && trigger.focus());
-    dialog.querySelector("[data-cite-copy]").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(text.value);
-        status.textContent = t("citeCopied");
-      } catch {
-        text.focus();
-        text.select();
-        status.textContent = t("citeSelect");
-      }
-    });
+    if (!list || !R) return;
+    R.renderPublications(list, { limit: 3 });
+    R.initCiteDialog();
   })();
 
-  // ---------- Lab news list (from home-news.js) ----------
+  // ---------- Two rotating hero headlines (ASIACRYPT 2026 + Prof. Wang's award) ----------
+  (function setupHeadlines() {
+    const root = document.getElementById("news-headlines");
+    if (!root || !R) return;
+    R.renderHeadlines(root);
+  })();
+
+  // ---------- Lab news: the five most recent, chronological (full list on news.html) ----------
   (function setupNews() {
     const list = document.getElementById("news-list");
-    const items = window.CM_NEWS || [];
-    if (!list) return;
-    list.replaceChildren(
-      ...items.map((n) => {
-        const li = el("li", "news-row");
-        const meta = pick(n.tag) || pick(n.date);
-        if (meta) li.append(el(n.tag ? "span" : "time", n.tag ? "news-tag" : "news-date", meta));
-        const title = pick(n.title);
-        if (n.href) {
-          const a = el("a", "news-title", title);
-          a.href = n.href;
-          if (/^https?:/i.test(n.href) || /\.(jpe?g|png|webp|pdf)$/i.test(n.href)) {
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-          }
-          li.append(a);
-        } else {
-          li.append(el("span", "news-title", title));
-        }
-        return li;
-      })
-    );
+    if (!list || !R) return;
+    R.renderNews(list, { limit: 5 });
   })();
 
   // ---------- Poster carousel (slides from home-banner.js) ----------
@@ -399,18 +290,37 @@
 
     const slideEls = slides.map((s, i) => {
       const slide = el(s.href ? "a" : "div", "banner-slide");
-      if (s.href) slide.href = s.href;
+      if (s.href) slide.href = s.pageLink ? S.pageHref(s.href) : s.href;
       slide.setAttribute("role", "group");
       slide.setAttribute("aria-roledescription", "slide");
-      slide.setAttribute("aria-label", t("bannerGoTo", i + 1, total));
+      // An overlay card is named by its heading; plain slides by their position.
+      const title = s.overlay && s.overlay.title ? t(s.overlay.title) : "";
+      slide.setAttribute("aria-label", title || t("bannerGoTo", i + 1, total));
       slide.style.backgroundColor = s.color || "#0b1430";
-      if (s.image) slide.style.backgroundImage = `url("${encodeURI(s.image)}")`;
-      const caption = pick(s.caption);
-      if (caption) {
-        const wrap = el("div", "banner-caption-wrap");
-        wrap.append(el("p", "banner-caption", caption));
+      if (s.image) {
+        slide.style.setProperty("--slide-image", `url("${encodeURI(s.image)}")`);
+        slide.classList.add("has-image");
+      }
+      if (title) {
+        const wrap = el("div", "banner-overlay");
+        wrap.append(el("p", "banner-overlay-title", title));
+        if (s.overlay.lead) wrap.append(el("p", "banner-overlay-lead", t(s.overlay.lead)));
+        if (s.overlay.cta) {
+          const cta = el("span", "banner-overlay-cta");
+          cta.append(
+            el("span", null, t(s.overlay.cta)),
+            svgFromMarkup('<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 4 6 6-6 6"/></svg>')
+          );
+          wrap.append(cta);
+        }
         slide.append(wrap);
-        if (s.image) slide.classList.add("has-image");
+      } else {
+        const caption = pick(s.caption);
+        if (caption) {
+          const wrap = el("div", "banner-caption-wrap");
+          wrap.append(el("p", "banner-caption", caption));
+          slide.append(wrap);
+        }
       }
       return slide;
     });
