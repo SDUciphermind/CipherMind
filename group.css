@@ -560,9 +560,12 @@ html {
 .news-row:first-child {
   border-top: 0;
 }
+/* Merged from origin/main (Chris / 陈浩佳, 2026-12-05): slightly larger,
+   bolder news headlines — applies to both 实验室动态 and 科研速递. */
 .news-date,
 .news-tag {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--ink-muted);
 }
 .news-tag {
@@ -575,8 +578,8 @@ html {
 }
 .news-title {
   color: var(--ink);
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 1.12rem;
+  font-weight: 600;
   line-height: 1.45;
 }
 a.news-title:hover {
@@ -1584,6 +1587,16 @@ a.member-name:hover {
    2026-12-06 merge. The redesign's simple.css already forces the page
    background, so only the two component rules are carried over here.
    -------------------------------------------------------------------------- */
-.footer-emblem { width: 2.2rem; height: 2.2rem; }
+/* The emblem SVG is pure white (it was drawn for the vermilion top bar). The
+   redesign footer is on rice-paper white, so a bare white emblem is invisible.
+   Give it a vermilion roundel to echo the top bar's red + white wordmark. */
+.footer-emblem {
+  width: 2.2rem;
+  height: 2.2rem;
+  box-sizing: border-box;
+  padding: 0.2rem;
+  border-radius: 50%;
+  background: #a52026;
+}
 .ov-sota-line { display: block; }
 .ov-sota-line + .ov-sota-line { margin-top: 0.2rem; }
