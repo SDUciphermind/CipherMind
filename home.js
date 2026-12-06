@@ -93,11 +93,11 @@
     R.renderHonors(list, { limit: 3 });
   })();
 
-  // ---------- Members: ONE shuffled playlist across ALL members (Kai, 2026-12-06).
-  // Auto-play used to be locked to the faculty group; now every teacher,
-  // postdoc, PhD and master's student appears in a random order. The left tabs
-  // jump to the next member of that category, and highlight the group the
-  // currently shown person belongs to. Full grid is on team.html. ----------
+  // ---------- Members: one playlist across ALL members, in category order (Chris, 2026-12-06).
+  // Auto-play walks every teacher, postdoc, PhD and master's student in the old
+  // team-site order (home-members.js), category by category; the counter counts
+  // within the current category (e.g. 1 / 4 for faculty). The left tabs jump to
+  // the first member of that category. Full grid is on team.html. ----------
   (function setupMembers() {
     const root = document.getElementById("members-panel");
     if (!root || !R) return;
@@ -144,21 +144,10 @@
     });
     root.append(tabs, stage);
 
-    // Flatten all groups into one playlist. Walking a shuffled queue (instead
-    // of picking a random member each tick) guarantees everyone appears once
-    // before anyone repeats, and the counter reflects the real headcount.
+    // One ordered playlist: faculty first, then postdocs, PhD and master's students.
     const all = [];
     groups.forEach((g, gi) => g.people.forEach((_, pi) => all.push({ gi, pi })));
     const total = all.length;
-    function shuffled(src) {
-      const a = src.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
-      }
-      return a;
-    }
-    let queue = shuffled(all);
     let qpos = 0;
     let current = 0;
 
@@ -171,6 +160,7 @@
         c.setAttribute("aria-hidden", String(k !== g.index));
         c.inert = k !== g.index;
       });
+      counter.textContent = `${g.index + 1} / ${count}`;
     }
     function showGroup(i) {
       current = i;
@@ -183,37 +173,18 @@
       });
     }
     function playAt(k) {
-      const item = queue[k];
+      const item = all[k];
       showGroup(item.gi);
       setSlide(item.pi);
-      counter.textContent = `${k + 1} / ${total}`;
     }
     function advance(step) {
-      let k = qpos + step;
-      if (k >= total) {
-        // New round: reshuffle, but never show the same person twice in a row.
-        const last = queue[total - 1];
-        queue = shuffled(all);
-        if (total > 1 && queue[0].gi === last.gi && queue[0].pi === last.pi) {
-          const tmp = queue[0]; queue[0] = queue[1]; queue[1] = tmp;
-        }
-        k = 0;
-      } else if (k < 0) {
-        k = total - 1;
-      }
-      qpos = k;
-      playAt(k);
+      qpos = (qpos + step + total) % total;
+      playAt(qpos);
     }
-    // Clicking a category jumps to that group's next person in the shuffled
-    // queue; auto-play keeps running through the full playlist afterwards.
+    // Clicking a category starts that category from its first member.
     function selectGroup(i, focus) {
-      let k = qpos;
-      for (let s = 1; s <= total; s++) {
-        const idx = (qpos + s) % total;
-        if (queue[idx].gi === i) { k = idx; break; }
-      }
-      qpos = k;
-      playAt(k);
+      qpos = all.findIndex((item) => item.gi === i);
+      playAt(qpos);
       if (focus) groups[i].tab.focus();
       restart();
     }

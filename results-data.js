@@ -176,6 +176,14 @@ window.YISHAN_REFERENCES = {
     url: "https://doi.org/10.1007/978-3-642-38348-9_14",
     title: "Landelle and Peyrin. Cryptanalysis of Full RIPEMD-128. EUROCRYPT 2013",
   },
+  HWL26: {
+    url: "https://doi.org/10.46586/tosc.v2026.i1.318-344",
+    title: "Hou, Wang and Liu. Walsh Spectrum Puncturing Revisited. IACR ToSC 2026(1)",
+  },
+  WLW24: {
+    url: "https://doi.org/10.1109/TIT.2024.3474701",
+    title: "Wu, Li and Wang. Improved Linear Key Recovery Attacks on PRESENT. IEEE Transactions on Information Theory 70(12), 2024",
+  },
   UOV: {
     url: "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf",
     title: "The UOV team. UOV: Unbalanced Oil and Vinegar. Specification Document, Round 3, version 3.0, 2026",
@@ -408,7 +416,7 @@ window.YISHAN_RESULTS = [
       name: { en: "6-round SHA3-224 theoretical collision attack", zh: "6 轮 SHA3-224 理论碰撞攻击" },
       time: "2^{86.23}",
       sota: { value: { en: "5 rounds, practical", zh: "5 轮实际碰撞" }, cite: "GLL+20" },
-      gain: { en: "+1 round", zh: "+1 轮" },
+      gain: { en: "First 6-round classical collision attack", zh: "首个 6 轮经典碰撞攻击" },
     },
     summary: {
       en: "First classical full 224-bit collision attack on 6-round SHA3-224. Previous classical full collisions reached 5 rounds (practical [GLL+20]), and for 6 rounds only a 4-bit near-collision (2^{90.02} [TSGWGX26]) and quantum attacks [GLST22] were known. Within the internal-differential framework of [ZHL24], the expected nominal cost is 2^{86.23} 6-round evaluations at 39.35% success; including every connector step, the total work is 2^{94.09} in the bit-operation model of [GLST22] and 2^{96.57} on one CPU core, all below the generic birthday bound 2^{112}.",
@@ -947,6 +955,8 @@ window.YISHAN_RESULTS = [
     overview: {
       name: { en: "Key recovery on full-round (31-round) PRESENT-128", zh: "全轮（31 轮）PRESENT-128 密钥恢复" },
       time: "2^{126.93}",
+      sota: { value: { en: "30 rounds", zh: "30 轮" }, cite: "HWL26" },
+      gain: { en: "+1 round", zh: "+1 轮" },
     },
   },
   {
@@ -959,6 +969,8 @@ window.YISHAN_RESULTS = [
     overview: {
       name: { en: "Key recovery on full-round (31-round) PRESENT-80", zh: "全轮（31 轮）PRESENT-80 密钥恢复" },
       time: "2^{79.04}",
+      sota: { value: { en: "29 rounds", zh: "29 轮" }, cite: "WLW24" },
+      gain: { en: "+2 rounds", zh: "+2 轮" },
     },
   },
 ];
