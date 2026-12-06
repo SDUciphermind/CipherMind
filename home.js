@@ -278,6 +278,64 @@
     R.renderResearch(list);
   })();
 
+  // ---------- News switcher: 实验室动态 / 科研速递 alternate like the hero cards ----------
+  // Two panels share one column so the row stays a roomy two-column split.
+  // Same behaviour as renderHeadlines(): 7s auto-advance, dots only (no
+  // arrows), keyboard Left/Right, pause on hover/focus, off with reduced
+  // motion or a hidden tab. Off-screen panel is inert and aria-hidden.
+  (function setupNewsSwitcher() {
+    const root = document.getElementById("news-switcher");
+    const track = document.getElementById("news-switcher-track");
+    const dotsEl = document.getElementById("news-switcher-dots");
+    if (!root || !track || !dotsEl) return;
+    const slides = [...track.children];
+    if (slides.length < 2) return;
+
+    const dots = slides.map((s, i) => {
+      const d = el("button", "news-switcher-dot");
+      d.type = "button";
+      const heading = s.querySelector("h2");
+      d.setAttribute("aria-label", heading ? heading.textContent.trim() : `${t("newsSwitcherLabel")} ${i + 1}`);
+      d.addEventListener("click", () => { go(i); restart(); });
+      return d;
+    });
+    dotsEl.replaceChildren(...dots);
+
+    let index = 0;
+    let timer = null;
+    let paused = false;
+    function go(k) {
+      index = (k + slides.length) % slides.length;
+      track.style.transform = `translateX(${-100 * index}%)`;
+      slides.forEach((s, i) => {
+        const on = i === index;
+        s.setAttribute("aria-hidden", String(!on));
+        s.inert = !on;
+        s.querySelectorAll("a").forEach((a) => { a.tabIndex = on ? 0 : -1; });
+      });
+      dots.forEach((d, i) => d.setAttribute("aria-current", i === index ? "true" : "false"));
+    }
+    function stop() { window.clearInterval(timer); timer = null; }
+    function restart() {
+      stop();
+      if (S.reduceMotion || paused || document.hidden) return;
+      timer = window.setInterval(() => go(index + 1), 7000);
+    }
+    root.addEventListener("mouseenter", () => { paused = true; restart(); });
+    root.addEventListener("mouseleave", () => { paused = false; restart(); });
+    root.addEventListener("focusin", () => { paused = true; restart(); });
+    root.addEventListener("focusout", (e) => {
+      if (!root.contains(e.relatedTarget)) { paused = false; restart(); }
+    });
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { go(index - 1); restart(); }
+      else if (e.key === "ArrowRight") { go(index + 1); restart(); }
+    });
+    document.addEventListener("visibilitychange", restart);
+    go(0);
+    restart();
+  })();
+
   // ---------- Poster carousel (slides from home-banner.js) ----------
   (function setupBanner() {
     const root = document.getElementById("banner");

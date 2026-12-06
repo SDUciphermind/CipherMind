@@ -10,10 +10,10 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="group.css?v=72">
-  <link rel="stylesheet" href="simple.css?v=99">
+  <link rel="stylesheet" href="simple.css?v=100">
   <script src="results-data.js?v=68" defer></script>
   <script src="research-areas.js?v=68" defer></script>
-  <script src="i18n.js?v=71" defer></script>
+  <script src="i18n.js?v=72" defer></script>
   <script src="site.js?v=70" defer></script>
   <script src="render.js?v=77" defer></script>
   <script src="home-banner.js?v=70" defer></script>
@@ -21,7 +21,7 @@
   <script src="home-honors.js?v=67" defer></script>
   <script src="home-publications.js?v=67" defer></script>
   <script src="home-members.js?v=67" defer></script>
-  <script src="home.js?v=76" defer></script>
+  <script src="home.js?v=77" defer></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -107,22 +107,31 @@
           <div id="banner-dots" class="banner-dots" role="group" data-i18n="bannerDots" data-i18n-attr="aria-label" aria-label="Choose a poster"></div>
         </section>
 
-        <section id="news" class="news-panel" aria-labelledby="news-title">
-          <div class="news-head">
-            <h2 id="news-title" data-i18n="newsTitle">News</h2>
-            <a class="section-more" href="news.html" data-page-link="news.html" data-i18n="moreNews">更多动态</a>
-          </div>
-          <!-- Newest 4–5 items; full list with abstracts on news.html -->
-          <ul id="news-list" class="news-list"></ul>
-        </section>
+        <!-- Two news panels alternate in this one column, like the hero cards:
+             dots only (no arrows), 7s auto-advance. Kai, 2026-12-06. -->
+        <div class="news-switcher" id="news-switcher" aria-roledescription="carousel" data-i18n="newsSwitcherLabel" data-i18n-attr="aria-label" aria-label="News panels">
+          <div class="news-switcher-viewport">
+            <div class="news-switcher-track" id="news-switcher-track">
+              <section id="news" class="news-panel news-switcher-slide" aria-labelledby="news-title">
+                <div class="news-head">
+                  <h2 id="news-title" data-i18n="newsTitle">News</h2>
+                  <a class="section-more" href="news.html" data-page-link="news.html" data-i18n="moreNews">更多动态</a>
+                </div>
+                <!-- Newest 4–5 items; full list with abstracts on news.html -->
+                <ul id="news-list" class="news-list"></ul>
+              </section>
 
-        <section id="research-briefs" class="news-panel" aria-labelledby="briefs-title">
-          <div class="news-head">
-            <h2 id="briefs-title" data-i18n="briefsTitle">科研速递</h2>
+              <section id="research-briefs" class="news-panel news-switcher-slide" aria-labelledby="briefs-title">
+                <div class="news-head">
+                  <h2 id="briefs-title" data-i18n="briefsTitle">科研速递</h2>
+                </div>
+                <!-- Latest cryptanalysis results; full list on the AI for Crypto page -->
+                <ul id="briefs-list" class="news-list"></ul>
+              </section>
+            </div>
           </div>
-          <!-- Latest cryptanalysis results; full list on the AI for Crypto page -->
-          <ul id="briefs-list" class="news-list"></ul>
-        </section>
+          <div id="news-switcher-dots" class="news-switcher-dots" role="group" data-i18n="newsSwitcherDots" data-i18n-attr="aria-label" aria-label="Choose a news panel"></div>
+        </div>
       </div>
     </section>
 

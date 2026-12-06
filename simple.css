@@ -1169,17 +1169,49 @@ a.banner-slide:focus-visible {
 }
 
 /* ==========================================================================
-   19. First home row is now three columns: poster / lab news / research
-   briefs (Kai, 2026-12-06: "把原先的实验室动态变成科研速递，放在右边").
-   .feature-grid is only used on index.html, so the two-column research and
-   papers rows below keep their aligned 1fr/1fr split.
+   19. First home row is two columns again (Kai, 2026-12-06: "第一行三列卡片
+   太窄啦"). Section 18's 1fr/1fr split now applies to all three rows, so the
+   column dividers line up again. The right column holds a two-card switcher:
+   实验室动态 / 科研速递 alternate like the hero headlines — dots only, no
+   arrow buttons, 7s auto-advance.
    ========================================================================== */
-.feature-grid {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+.news-switcher { position: relative; min-width: 0; }
+.news-switcher-viewport { overflow: hidden; }
+.news-switcher-track {
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.6s var(--ease);
 }
-@media (max-width: 1200px) {
-  .feature-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+.news-switcher-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.news-switcher-dots {
+  position: absolute;
+  right: 0.2rem;
+  bottom: 0.35rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.45rem;
+}
+.news-switcher-dot {
+  width: 0.62rem;
+  height: 0.62rem;
+  padding: 0;
+  border: 1px solid var(--cm-line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.news-switcher-dot[aria-current="true"] {
+  background: #a52026;
+  border-color: #a52026;
+}
+.news-switcher-dot:focus-visible {
+  outline: 2px solid #a52026;
+  outline-offset: 2px;
 }
 @media (max-width: 900px) {
-  .feature-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .news-switcher-dots { right: 0.5rem; bottom: 0.2rem; }
 }
