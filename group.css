@@ -1600,3 +1600,8 @@ a.member-name:hover {
 }
 .ov-sota-line { display: block; }
 .ov-sota-line + .ov-sota-line { margin-top: 0.2rem; }
+
+/* Keep each previous-best entry (value + [citation]) on one line. */
+.ov-sota { white-space: nowrap; }
+/* The improvement may wrap on narrow screens instead of pushing the table sideways. */
+.ov-gain-value { white-space: normal; }
