@@ -135,7 +135,12 @@
     time.append(setFormattedText(el("strong"), pick(ov.time) || "—"));
 
     const sota = dataCell("ov-sota", "colSota");
-    if (ov.sota) {
+    if (ov.sota && Array.isArray(ov.sota.lines)) {
+      // Several prior results, one per line (each line may carry its own [KEY] citation).
+      for (const line of ov.sota.lines) {
+        sota.append(setFormattedText(el("span", "ov-sota-value ov-sota-line"), pick(line)));
+      }
+    } else if (ov.sota) {
       sota.append(setFormattedText(el("span", "ov-sota-value"), pick(ov.sota.value)));
       if (ov.sota.cite) sota.append(" ", setFormattedText(el("span", "ov-cite"), `[${ov.sota.cite}]`));
     } else {

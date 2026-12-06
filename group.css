@@ -1563,3 +1563,9 @@ a.member-name:hover {
 .results-band {
   background: var(--bg);
 }
+
+/* Footer brand uses the SDU emblem, same as the top bar (Chris, 2026-12-06). */
+.footer-emblem { width: 2.2rem; height: 2.2rem; }
+/* A SOTA cell that lists several prior results puts each on its own line. */
+.ov-sota-line { display: block; }
+.ov-sota-line + .ov-sota-line { margin-top: 0.2rem; }

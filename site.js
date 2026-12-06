@@ -238,7 +238,7 @@
   const brandName = pick(cfg.projectName);
   const brandMark = pick(cfg.brandMark);
 
-  for (const id of ["brand-mark", "footer-mark"]) {
+  for (const id of ["brand-mark"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = brandMark;
   }
