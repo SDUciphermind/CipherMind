@@ -1,5 +1,5 @@
 /**
- * CipherMind — standalone section pages: about / team / research / news /
+ * CipherMind Lab — standalone section pages: about / team / research / news /
  * publications / honors. <body data-page="..."> selects the page; the content
  * itself is rendered through window.CM_RENDER so it matches the home summaries.
  */
@@ -19,7 +19,7 @@
     publications: "publicationsTitle",
     honors: "honorsTitle",
   };
-  if (TITLE_KEYS[page]) document.title = `${t(TITLE_KEYS[page])} · CipherMind`;
+  if (TITLE_KEYS[page]) document.title = `${t(TITLE_KEYS[page])} · CipherMind Lab`;
 
   const mount = (id, render) => {
     const node = document.getElementById(id);

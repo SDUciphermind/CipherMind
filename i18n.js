@@ -1,6 +1,6 @@
 /**
  * Bilingual EN / ZH UI dictionary. Chinese is the default; ?lang=en switches to English.
- * Site brand in both languages: CipherMind.
+ * Site brand in both languages: CipherMind Lab.
  */
 (function () {
   const params = new URLSearchParams(window.location.search);
@@ -9,7 +9,7 @@
 
   const MESSAGES = {
     en: {
-      pageTitle: "CipherMind",
+      pageTitle: "CipherMind Lab",
       panelNavLabel: "Sections",
       panelIntro: "About",
       panelMembers: "Members",
@@ -20,11 +20,11 @@
       navResearch: "Research",
       navTeam: "Team",
       researchMenuLabel: "Research",
-      researchMenuLead: "Explore the research areas of CipherMind.",
-      homeTitle: "CipherMind",
+      researchMenuLead: "Explore the research areas of CipherMind Lab.",
+      homeTitle: "CipherMind Lab",
       homeSubtitle: "Symmetric Cryptography Lab, School of Cyber Science and Technology, Shandong University",
       introTitle: "About us",
-      introLead: "CipherMind is a symmetric-key cryptography research group at the School of Cyber Science and Technology, Shandong University (Qingdao).",
+      introLead: "CipherMind Lab is a symmetric-key cryptography research group at the School of Cyber Science and Technology, Shandong University (Qingdao).",
       introBody: "We work on the design and cryptanalysis of symmetric primitives — block ciphers, hash functions and authenticated encryption — with an emphasis on automated cryptanalysis, security in quantum and post-quantum settings, hardware implementations and side-channel resistance, and the intersection of AI and cryptography.",
       // "view all" links on the home summaries → the standalone section pages
       moreIntro: "About the lab",
@@ -107,7 +107,7 @@
       copyBtn: "Copy",
       copiedBtn: "Copied",
 
-      reportPageTitle: (title) => `${title} · CipherMind`,
+      reportPageTitle: (title) => `${title} · CipherMind Lab`,
       crumbResults: "Symmetric Cryptography Design and Analysis",
       viewOnGithub: "View source on GitHub",
       backToResults: "Back to results",
@@ -124,7 +124,7 @@
       footerNavLabel: "Footer navigation",
     },
     zh: {
-      pageTitle: "CipherMind",
+      pageTitle: "CipherMind Lab",
       panelNavLabel: "栏目导航",
       panelIntro: "介绍",
       panelMembers: "成员",
@@ -135,11 +135,11 @@
       navResearch: "研究方向",
       navTeam: "团队",
       researchMenuLabel: "研究方向",
-      researchMenuLead: "了解 CipherMind 的各个研究方向。",
-      homeTitle: "CipherMind",
+      researchMenuLead: "了解 CipherMind Lab 的各个研究方向。",
+      homeTitle: "CipherMind Lab",
       homeSubtitle: "山大网安对称密码实验室",
       introTitle: "关于我们",
-      introLead: "CipherMind 是山东大学网络空间安全学院（青岛）的对称密码研究团队，聚焦对称密码算法的设计与安全性分析。",
+      introLead: "CipherMind Lab 是山东大学网络空间安全学院（青岛）的对称密码研究团队，聚焦对称密码算法的设计与安全性分析。",
       introBody: "我们以分组密码、哈希函数与认证加密为主要对象，研究自动化密码分析方法、量子与后量子环境下的对称性安全、密码硬件实现与侧信道防护，并探索人工智能与密码学的交叉方向。",
       // 首页各摘要区块的「全部」链接 → 独立页面
       moreIntro: "了解实验室",
@@ -222,7 +222,7 @@
       copyBtn: "复制",
       copiedBtn: "已复制",
 
-      reportPageTitle: (title) => `${title} · CipherMind`,
+      reportPageTitle: (title) => `${title} · CipherMind Lab`,
       crumbResults: "对称密码设计与分析",
       viewOnGithub: "在 GitHub 查看原文",
       backToResults: "返回结果列表",
