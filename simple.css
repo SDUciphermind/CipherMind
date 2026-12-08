@@ -80,17 +80,22 @@
   height: 1.3rem;
   background: rgba(255, 255, 255, 0.45);
 }
-/* Lab mark: the C from the identity, white on the vermilion band */
+/* Lab lockup: the C mark and the wordmark read as one unit */
 .brand-cmark {
   display: block;
   width: auto;
-  height: 1.7rem;
+  height: 1.45rem;
   flex: none;
+  margin-inline-end: -0.1rem;
+  margin-inline-start: 0.14rem;
+  /* 把标志的光学中心对准文字的大写高度 */
+  transform: translateY(0.5px);
 }
 .brand-title {
   color: #ffffff;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 600;
+  letter-spacing: -0.012em;
 }
 /* Narrow screens: keep the wordmark, drop the lab subtitle so the nav fits. */
 @media (max-width: 900px) {
