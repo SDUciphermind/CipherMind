@@ -80,6 +80,13 @@
   height: 1.3rem;
   background: rgba(255, 255, 255, 0.45);
 }
+/* Lab mark: the C from the identity, white on the vermilion band */
+.brand-cmark {
+  display: block;
+  width: auto;
+  height: 1.7rem;
+  flex: none;
+}
 .brand-title {
   color: #ffffff;
   font-size: 1rem;
@@ -88,7 +95,7 @@
 /* Narrow screens: keep the wordmark, drop the lab subtitle so the nav fits. */
 @media (max-width: 900px) {
   .brand-logo { height: 1.95rem; }
-  .brand-sep, .brand-title { display: none; }
+  .brand-sep, .brand-title, .brand-cmark { display: none; }
 }
 .nav-trigger,
 .topnav .nav-link {
