@@ -36,8 +36,8 @@ window.YISHAN_CONFIG = {
   },
 
   projectName: {
-    en: "CipherMind",
-    zh: "CipherMind",
+    en: "CipherMind Lab",
+    zh: "CipherMind Lab",
   },
 
   brandMark: {
