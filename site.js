@@ -35,6 +35,17 @@
   const references = window.YISHAN_REFERENCES || {};
   const CITE_RE = /\[([A-Z][A-Za-z0-9+]*(?:,\s*[A-Z][A-Za-z0-9+]*)*)\]/g;
 
+  function citationLink(key) {
+    const reference = references[key];
+    if (!reference?.url) return null;
+    const link = el("a", "cite-link", key);
+    link.href = reference.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    if (reference.title) link.title = reference.title;
+    return link;
+  }
+
   /** Append plain text; known citation keys such as [CHCW26] become links to the paper. */
   function appendWithCitations(node, str) {
     let last = 0;
@@ -48,12 +59,7 @@
       cite.append("[");
       keys.forEach((k, i) => {
         if (i) cite.append(", ");
-        const a = el("a", "cite-link", k);
-        a.href = references[k].url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        if (references[k].title) a.title = references[k].title;
-        cite.append(a);
+        cite.append(citationLink(k));
       });
       cite.append("]");
       node.append(cite);
@@ -413,6 +419,7 @@
     el,
     githubPathUrl,
     setFormattedText,
+    citationLink,
     plainText,
     svgFromMarkup,
     ICONS,

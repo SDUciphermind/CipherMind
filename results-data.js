@@ -74,7 +74,7 @@ window.YISHAN_CATEGORIES = [
 ];
 
 /**
- * Target Hash Algorithms (SHA-3 and ASCON only).
+ * Algorithm families used in the research result tables.
  */
 window.YISHAN_ALGORITHMS = [
   {
@@ -85,10 +85,10 @@ window.YISHAN_ALGORITHMS = [
     tone: "indigo",
     dir: "sha3",
     verifyPath: "sha3/verify_results.py",
-    variants: "SHA3-224, SHA3-384, SHAKE128",
+    variants: "SHA3-224, SHA3-256, SHA3-384, SHAKE128",
     description: {
-      en: "Reduced-round collision cryptanalysis on SHA3-224, SHA3-384 and SHAKE128 in the classical fixed-IV model.",
-      zh: "面向降轮 SHA3-224、SHA3-384 与 SHAKE128 在经典固定 IV 模型下的碰撞密码分析。",
+      en: "Reduced-round classical fixed-IV collisions on SHA3-224, SHA3-256, SHA3-384 and SHAKE128.",
+      zh: "SHA3-224、SHA3-256、SHA3-384 与 SHAKE128 的缩减轮经典固定 IV 碰撞。",
     },
   },
   {
@@ -111,10 +111,10 @@ window.YISHAN_ALGORITHMS = [
     name: "RIPEMD",
     shortName: "RIPEMD",
     tone: "blue",
-    variants: "RIPEMD-128",
+    variants: "RIPEMD-128, RIPEMD-160",
     description: {
-      en: "First practical semi-free-start collision on the full-round RIPEMD-128 compression function.",
-      zh: "面向全轮 RIPEMD-128 压缩函数的首个实际半自由起始碰撞。",
+      en: "Practical semi-free-start collision on all 64 steps of RIPEMD-128 and practical free-start collision on the first 56 steps of RIPEMD-160.",
+      zh: "RIPEMD-128 完整 64 步实际半自由起始碰撞，以及 RIPEMD-160 前 56 步实际自由起始碰撞。",
     },
   },
   {
@@ -148,6 +148,18 @@ window.YISHAN_ALGORITHMS = [
  * (same references as the reports' References sections).
  */
 window.YISHAN_REFERENCES = {
+  DDS13: {
+    url: "https://doi.org/10.1007/978-3-662-43933-3_12",
+    title: "Dinur, Dunkelman and Shamir. Collision Attacks on Up to 5 Rounds of SHA-3 Using Generalized Internal Differentials. FSE 2013",
+  },
+  LYLY25: {
+    url: "https://doi.org/10.46586/tosc.v2025.i2.16-33",
+    title: "Lu et al. Collision Attacks on Reduced RIPEMD-128. IACR ToSC 2025(2), Table 13",
+  },
+  "ZLW+25": {
+    url: "https://eprint.iacr.org/2025/1531",
+    title: "Zhang et al. Improved Semi-Free-Start Collision Attacks on RIPEMD-160. ASIACRYPT 2025",
+  },
   HBDM22: {
     url: "https://doi.org/10.46586/tosc.v2022.i3.239-270",
     title: "Huang et al. Finding Collisions against 4-Round SHA-3-384 in Practical Time. IACR ToSC 2022(3); FSE 2023",
@@ -232,8 +244,8 @@ window.YISHAN_RESULTS = [
     overview: {
       name: { en: "First practical 4-round SHA3-384 collision", zh: "首次 4 轮 SHA3-384 实际碰撞" },
       time: "≈ 2^{39.9}",
-      sota: { value: "2^{56.11}", cite: "CHCW26" },
-      gain: { en: "16.2 bits lower", zh: "降低 16.2 比特" },
+      sota: { rounds: 3, value: { en: "3 rounds, practical collision", zh: "3 轮实际碰撞" }, cite: "DDS13" },
+      gain: { en: "+1 round", zh: "增加 1 轮" },
     },
     summary: {
       en: "First practical full 384-bit collisions on 4-round SHA3-384 under the standard fixed IV, domain separation and padding. Jointly selecting the differential trail and the connector, and retaining two disjoint 2-round continuations, reduces the time complexity to ≈ 2^{39.9} 4-round permutation calls, versus 2^{56.11} for the previous best attack [CHCW26].",
@@ -327,7 +339,7 @@ window.YISHAN_RESULTS = [
     overview: {
       name: { en: "6-round SHAKE128 theoretical collision attack", zh: "6 轮 SHAKE128 理论碰撞攻击" },
       time: "2^{79.70}",
-      sota: { value: "2^{121}", cite: "TSGWGX26" },
+      sota: { rounds: 6, value: { en: "6 rounds, theoretical complexity 2^{121}", zh: "6 轮理论复杂度 2^{121}" }, cite: "TSGWGX26" },
       gain: { en: "41.3 bits lower", zh: "降低 41.3 比特" },
     },
     summary: {
@@ -395,88 +407,39 @@ window.YISHAN_RESULTS = [
     primitive: "SHA3-224",
     witnessCount: 0,
     theoretical: true,
-
-    title: {
-      en: "6-Round SHA3-224 Theoretical Collision Attack",
-      zh: "6 轮 SHA3-224 理论碰撞攻击",
-    },
+    title: { en: "6-Round SHA3-224 Theoretical Collision Attack", zh: "6 轮 SHA3-224 理论碰撞攻击" },
+    shortTitle: { en: "6-round SHA3-224", zh: "6 轮 SHA3-224" },
     parameters: {
-      en: "SHA3-224 · 6 rounds · one 143-byte block · 224-bit digest",
-      zh: "SHA3-224 · 6 轮 · 单块 143 字节消息 · 完整 224 比特摘要",
+      en: "SHA3-224 · 6 rounds · one 143-byte message block · 224-bit digest",
+      zh: "SHA3-224 · 6 轮 · 单块 143 字节消息 · 224 比特摘要",
     },
-    model: {
-      en: "Classical Collision",
-      zh: "经典碰撞",
-    },
-    shortTitle: {
-      en: "6-round SHA3-224 · theoretical collision attack",
-      zh: "6 轮 SHA3-224 · 理论碰撞攻击",
-    },
+    model: { en: "Classical fixed-IV collision", zh: "经典固定 IV 碰撞" },
     overview: {
       name: { en: "6-round SHA3-224 theoretical collision attack", zh: "6 轮 SHA3-224 理论碰撞攻击" },
-      time: "2^{86.23}",
-      sota: { value: { en: "5 rounds, practical", zh: "5 轮实际碰撞" }, cite: "GLL+20" },
-      gain: { en: "First 6-round classical collision attack", zh: "首个 6 轮经典碰撞攻击" },
+      time: "2^{108.57}",
+      sota: { rounds: 5, value: { en: "5 rounds, practical collision", zh: "5 轮实际碰撞" }, cite: "GLL+20" },
+      gain: { en: "+1 round (theoretical)", zh: "增加 1 轮（理论）" },
     },
-    summary: {
-      en: "First classical full 224-bit collision attack on 6-round SHA3-224. Previous classical full collisions reached 5 rounds (practical [GLL+20]), and for 6 rounds only a 4-bit near-collision (2^{90.02} [TSGWGX26]) and quantum attacks [GLST22] were known. Within the internal-differential framework of [ZHL24], the expected nominal cost is 2^{86.23} 6-round evaluations at 39.35% success; including every connector step, the total work is 2^{94.09} in the bit-operation model of [GLST22] and 2^{96.57} on one CPU core, all below the generic birthday bound 2^{112}.",
-      zh: "首次给出 6 轮 SHA3-224 的经典完整 224 比特碰撞攻击。此前经典完整碰撞只到 5 轮（实际碰撞 [GLL+20]），6 轮只有 4 比特近碰撞（2^{90.02} [TSGWGX26]）和量子攻击 [GLST22]。在 [ZHL24] 的内部差分框架下，39.35% 成功率时期望名义代价为 2^{86.23} 次 6 轮计算；计入全部连接器步骤后，总工作量在 [GLST22] 的比特运算模型下为 2^{94.09}，单个 CPU 核上为 2^{96.57}，均低于通用生日界 2^{112}。",
+  },
+  {
+    id: "sha3-256-6r",
+    algorithm: "sha3",
+    primitive: "SHA3-256",
+    witnessCount: 0,
+    theoretical: true,
+    title: { en: "6-Round SHA3-256 Theoretical Collision Attack", zh: "6 轮 SHA3-256 理论碰撞攻击" },
+    shortTitle: { en: "6-round SHA3-256", zh: "6 轮 SHA3-256" },
+    parameters: {
+      en: "SHA3-256 · 6 rounds · one 1084-bit message block · 256-bit digest",
+      zh: "SHA3-256 · 6 轮 · 单块 1084 比特消息 · 256 比特摘要",
     },
-    comparisons: [
-      {
-        caption: { en: "Classical single-block full-collision attacks on 6-round SHA3-224 (total work in 6-round evaluations)", zh: "6 轮 SHA3-224 经典单块完整碰撞攻击对比（总工作量以 6 轮计算为单位）" },
-        columns: [
-          { en: "Attack", zh: "攻击" },
-          { en: "Success", zh: "成功率", align: "right" },
-          { en: "Total work", zh: "总工作量", align: "right" },
-          { en: "Table storage (entries)", zh: "表存储（条目数）", align: "right" },
-        ],
-        rows: [
-          { cells: [{ en: "Generic birthday bound", zh: "通用生日界" }, "39.35% / 63.21%", "2^{112.00} / 2^{112.50}", "2^{112.00} / 2^{112.50}"] },
-          { ours: true, cells: [{ en: "Ours · [ZHL24]-exact, cross-bucket", zh: "我们 · [ZHL24] 精确公式，跨桶匹配" }, "39.35%", "2^{86.23}", "2^{82.23}"] },
-          { ours: true, cells: [{ en: "Ours · strict zero early abort (Model C)", zh: "我们 · 严格无早停（Model C）" }, "63.21%", "2^{86.73}", "2^{82.73}"] },
-          { ours: true, cells: [{ en: "Ours · all steps, bit-operation Model A [GLST22]", zh: "我们 · 计入全部步骤，比特运算 Model A [GLST22]" }, "63.21%", "2^{94.09}", "2^{82.73}"] },
-          { ours: true, cells: [{ en: "Ours · all steps, one CPU core (Model B)", zh: "我们 · 计入全部步骤，单 CPU 核（Model B）" }, "63.21%", "2^{96.57}", "2^{82.73}"] },
-        ],
-      },
-    ],
-    improvements: [
-      {
-        metric: { en: "Expected nominal cost (6-round evaluations, 39.35% success)", zh: "期望名义代价（6 轮计算，39.35% 成功率）" },
-        before: 112.0,
-        after: 86.23,
-        beforeLabel: { en: "Generic birthday bound", zh: "通用生日界" },
-        afterLabel: { en: "Ours ([ZHL24]-exact)", zh: "我们（[ZHL24] 精确公式）" },
-      },
-    ],
-    keyFigures: [
-      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "2^{86.23}", note: { en: "39.35% success; generic birthday bound 2^{112}", zh: "39.35% 成功率；通用生日界 2^{112}" } },
-      { label: { en: "All steps included", zh: "计入全部步骤" }, value: "2^{94.09}", note: { en: "bit-operation Model A [GLST22]; 2^{96.57} on one CPU core", zh: "比特运算 Model A [GLST22]；单 CPU 核为 2^{96.57}" } },
-      { label: { en: "Table storage", zh: "表存储" }, value: "2^{82.73}", note: { en: "48-byte entries (2^{88.31} bytes), 63.21% success", zh: "48 字节条目（2^{88.31} 字节），63.21% 成功率" } },
-      { label: { en: "Witness data", zh: "见证数据" }, value: { en: "49,617 messages", zh: "49,617 条消息" }, note: { en: "verified 143-byte round-3 messages, not full collisions", zh: "经验证的第 3 轮 143 字节消息，并非完整碰撞" } },
-    ],
-
-    reportPath: "sha3/sha3-224-6r/abstract_sha3_224_6r_full_collision.md",
-    routePath: "sha3/sha3-224-6r/figures/fig1_sha3_224_6r_attack_overview.png",
-    verifyPath: "sha3/sha3-224-6r/verify/verify_all.py",
-    verifyCommand: "python3 -B sha3/sha3-224-6r/verify/verify_all.py",
-    figure: {
-      src: "reports/sha3-224-6r/figures/fig1_sha3_224_6r_attack_overview.png",
-      width: 2250,
-      height: 1000,
-      alt: {
-        en: "Attack overview: a 3-round symbolic connector (R0–R2) absorbs all 19 round-2 conditions, the round-3 transition (p_3 = 2^-4) and round-4 expansion reach a 24-dimensional bucket space, and a round-5 flat-table cross-bucket match yields a zero 224-bit digest difference.",
-        zh: "攻击概览：3 轮符号连接器（R0–R2）吸收全部 19 个第 2 轮条件，第 3 轮转移（p_3 = 2^-4）与第 4 轮扩展进入 24 维桶空间，第 5 轮通过平表跨桶匹配使 224 比特摘要差分为零。",
-      },
+    model: { en: "Classical fixed-IV collision", zh: "经典固定 IV 碰撞" },
+    overview: {
+      name: { en: "6-round SHA3-256 theoretical collision attack", zh: "6 轮 SHA3-256 理论碰撞攻击" },
+      time: "2^{109.43}",
+      sota: { rounds: 5, value: { en: "5 rounds, practical collision", zh: "5 轮实际碰撞" }, cite: "GLL+20" },
+      gain: { en: "+1 round (theoretical)", zh: "增加 1 轮（理论）" },
     },
-
-    materials: [
-      { label: { en: "Full Report", zh: "完整报告" }, path: "sha3/sha3-224-6r/abstract_sha3_224_6r_full_collision.md", isDir: false },
-      { label: { en: "Technical Route", zh: "技术路线图" }, path: "sha3/sha3-224-6r/figures/fig1_sha3_224_6r_attack_overview.png", isDir: false },
-      { label: { en: "Figures", zh: "全部图表" }, path: "sha3/sha3-224-6r/figures", isDir: true },
-      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "sha3/sha3-224-6r/tables", isDir: true },
-      { label: { en: "Verification", zh: "见证与验证" }, path: "sha3/sha3-224-6r/verify", isDir: true },
-    ],
   },
   {
     id: "ascon-hash256-6r-sfs",
@@ -503,8 +466,8 @@ window.YISHAN_RESULTS = [
     overview: {
       name: { en: "First practical 6-round Ascon-Hash256 SFS collision", zh: "首次 6 轮 Ascon-Hash256 实际半自由起始碰撞" },
       time: "≈ 2^{43.15}",
-      sota: { value: { en: "up to 4 rounds", zh: "最多 4 轮" }, cite: "LLLQS25" },
-      gain: { en: "+2 rounds", zh: "+2 轮" },
+      sota: { rounds: 4, value: { en: "4 rounds, practical semi-free-start collision", zh: "4 轮实际半自由起始碰撞" }, cite: "LLLQS25" },
+      gain: { en: "+2 rounds", zh: "增加 2 轮" },
     },
     summary: {
       en: "First practical semi-free-start (SFS) collisions for 6-round Ascon-Hash256, extending the practical 3- and 4-round SFS collisions of Liu et al. [LLLQS25] by 2 rounds, with 6 collision witnesses (5 for the NIST Ascon-p[6] constants and 1 for the first 6 constants of Ascon-p[12]) that merge the full 320-bit state. A bitmask-tree solver reduces the yield-normalized online work from ≈ 2^{45.30} to ≈ 2^{43.15} p[6]-equivalents, and a separate run captured 3 new collisions in 480.49 s on 2 GPUs (mean 2^{43.96} p[6]-equivalents per collision).",
@@ -589,10 +552,11 @@ window.YISHAN_RESULTS = [
       zh: "5 轮 Ascon-Hash256 · 半自由起始碰撞",
     },
     overview: {
+      listed: false,
       name: { en: "First practical 5-round Ascon-Hash256 SFS collision", zh: "首次 5 轮 Ascon-Hash256 实际半自由起始碰撞" },
       time: "≈ 2^{37.25}",
-      sota: { value: { en: "up to 4 rounds", zh: "最多 4 轮" }, cite: "LLLQS25" },
-      gain: { en: "+1 round", zh: "+1 轮" },
+      sota: { rounds: 4, value: { en: "4 rounds, practical semi-free-start collision", zh: "4 轮实际半自由起始碰撞" }, cite: "LLLQS25" },
+      gain: { en: "+1 round", zh: "增加 1 轮" },
     },
     summary: {
       en: "First practical semi-free-start (SFS) collisions for 5-round Ascon-Hash256, extending the practical 3- and 4-round SFS collisions of Liu et al. [LLLQS25] to 5 rounds. Three new differential characteristics A, B and C yield seven complete collision pairs with a time complexity of ≈ 2^{37.25} 5-round permutation calls. Static guess-and-determine on Liu et al.'s weight-310 characteristic drops from 2^{85} to 2^{69}.",
@@ -692,8 +656,8 @@ window.YISHAN_RESULTS = [
     overview: {
       name: { en: "First practical 5-round Ascon-Hash256 FS collision", zh: "首次 5 轮 Ascon-Hash256 实际自由起始碰撞" },
       time: "2^{22}",
-      sota: { value: "2^{41}", cite: "FLYS25" },
-      gain: { en: "19 bits lower", zh: "降低 19 比特" },
+      sota: { rounds: 4, value: { en: "4 rounds, practical free-start collision", zh: "4 轮实际自由起始碰撞" }, cite: "FLYS25" },
+      gain: { en: "+1 round", zh: "增加 1 轮" },
     },
     summary: {
       en: "First practical free-start (FS) collisions for 5-round Ascon-Hash256 with a prescribed input difference and full 256-bit digests. Backward partial-word partition absorption (B3PA) and the W299 differential characteristic reduce the time complexity of Fu et al.'s attack [FLYS25] from 2^{41} to 2^{22}; the implementation finds 20 complete collision pairs in 0.181 s.",
@@ -753,40 +717,60 @@ window.YISHAN_RESULTS = [
       { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ascon/5r-ascon-hash256-fs/verification", isDir: true },
     ],
   },
-  // ---- Block ciphers: PRESENT (Results/BlockCipher/2026-3128.pdf, Table 1; full codebook,
-  // modeled success probability 52%, time in full 31-round encryptions). No report page yet,
-  // so `noReport` keeps these rows unlinked and out of the report sidebar.
+  {
+    id: "ripemd160-56s-fs",
+    algorithm: "ripemd",
+    primitive: "RIPEMD-160",
+    witnessCount: 1,
+    title: {
+      en: "First Practical Free-Start Collision on 56-Step RIPEMD-160",
+      zh: "56 步 RIPEMD-160 首次实际自由起始碰撞",
+    },
+    shortTitle: { en: "56-step RIPEMD-160 · free-start collision", zh: "56 步 RIPEMD-160 · 自由起始碰撞" },
+    parameters: {
+      en: "RIPEMD-160 · first 56 of 80 steps · one 512-bit block · 160-bit output",
+      zh: "RIPEMD-160 · 全部 80 步中的前 56 步 · 单块 512 比特消息 · 160 比特输出",
+    },
+    model: { en: "Free-Start (FS) Collision", zh: "自由起始（FS）碰撞" },
+    overview: {
+      name: { en: "First practical 56-step RIPEMD-160 FS collision", zh: "首次 56 步 RIPEMD-160 实际自由起始碰撞" },
+      time: "2^{37.62}",
+      sota: { steps: 42, value: { en: "42 steps, practical semi-free-start collision", zh: "42 步实际半自由起始碰撞" }, cite: "ZLW+25" },
+      gain: { en: "+14 steps", zh: "增加 14 步" },
+    },
+  },
   {
     id: "ripemd128-64s-sfs",
     algorithm: "ripemd",
     primitive: "RIPEMD-128",
+    fullRound: true,
     witnessCount: 2,
 
     title: {
-      en: "First Practical Semi-Free-Start Collision on Full-Round RIPEMD-128",
-      zh: "全轮 RIPEMD-128 首个实际半自由起始碰撞",
+      en: "First Practical Semi-Free-Start Collision on All 64 Steps of RIPEMD-128",
+      zh: "RIPEMD-128 完整 64 步的首个实际半自由起始碰撞",
     },
     parameters: {
-      en: "RIPEMD-128 · full round · one 512-bit block · 128-bit output",
-      zh: "RIPEMD-128 · 全轮 · 单块 512 比特消息 · 完整 128 比特输出",
+      en: "RIPEMD-128 · all 64 steps · one 512-bit block · 128-bit output",
+      zh: "RIPEMD-128 · 完整 64 步 · 单块 512 比特消息 · 完整 128 比特输出",
     },
     model: {
       en: "Semi-Free-Start (SFS) Collision",
       zh: "半自由起始（SFS）碰撞",
     },
     shortTitle: {
-      en: "Full-round RIPEMD-128 · semi-free-start collision",
-      zh: "全轮 RIPEMD-128 · 半自由起始碰撞",
+      en: "64-step RIPEMD-128 · semi-free-start collision",
+      zh: "64 步 RIPEMD-128 · 半自由起始碰撞",
     },
     overview: {
-      name: { en: "First practical full-round RIPEMD-128 SFS collision", zh: "首次全轮 RIPEMD-128 实际半自由起始碰撞" },
+      name: { en: "Practical SFS collision on all 64 steps of RIPEMD-128", zh: "全 64 步 RIPEMD-128 实际半自由起始碰撞" },
       time: "2^{49.54}",
-      sota: { value: "2^{61.88}", cite: "LP13" },
-      gain: { en: "12.34 bits lower", zh: "降低 12.34 比特" },
+      sota: { steps: 54, value: { en: "54 steps, practical collision", zh: "54 步实际碰撞" }, cite: "LYLY25" },
+      gain: { en: "+10 steps", zh: "增加 10 步" },
     },
     summary: {
-      en: "First practical semi-free-start (SFS) collision on the full-round RIPEMD-128 compression function. Building on the double-branch framework of [LP13], the expected complexity drops from 2^{61.88} to 2^{49.54} compression equivalents; a complete colliding pair was found in 2.68 hours on an 8-node CPU cluster.",
-      zh: "首次给出全轮 RIPEMD-128 压缩函数的实际半自由起始（SFS）碰撞。在 [LP13] 双分支框架的基础上，把期望复杂度由 2^{61.88} 降至 2^{49.54} 次压缩函数计算；在 8 节点 CPU 集群上用 2.68 小时找到一组完整碰撞对。",
+      en: "First practical semi-free-start (SFS) collision on all 64 steps of the RIPEMD-128 compression function. Building on the double-branch framework of [LP13], the expected complexity drops from 2^{61.88} to 2^{49.54} compression equivalents; a complete colliding pair was found in 2.68 hours on an 8-node CPU cluster.",
+      zh: "首次给出覆盖 RIPEMD-128 压缩函数全部 64 步的实际半自由起始（SFS）碰撞。在 [LP13] 双分支框架的基础上，把期望复杂度由 2^{61.88} 降至 2^{49.54} 次压缩函数计算；在 8 节点 CPU 集群上用 2.68 小时找到一组完整碰撞对。",
     },
     comparisons: [
       {
@@ -956,7 +940,7 @@ window.YISHAN_RESULTS = [
       name: { en: "Key recovery on full-round (31-round) PRESENT-128", zh: "全轮（31 轮）PRESENT-128 密钥恢复" },
       time: "2^{126.93}",
       sota: { value: { en: "30 rounds", zh: "30 轮" }, cite: "HWL26" },
-      gain: { en: "+1 round", zh: "+1 轮" },
+      gain: { en: "1 more round", zh: "增加 1 轮" },
     },
   },
   {
@@ -970,7 +954,7 @@ window.YISHAN_RESULTS = [
       name: { en: "Key recovery on full-round (31-round) PRESENT-80", zh: "全轮（31 轮）PRESENT-80 密钥恢复" },
       time: "2^{79.04}",
       sota: { value: { en: "29 rounds", zh: "29 轮" }, cite: "WLW24" },
-      gain: { en: "+2 rounds", zh: "+2 轮" },
+      gain: { en: "2 more rounds", zh: "增加 2 轮" },
     },
   },
 ];

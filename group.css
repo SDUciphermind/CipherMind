@@ -1536,6 +1536,13 @@ a.member-name:hover {
   font-size: clamp(1.3rem, 2vw, 1.6rem);
   font-weight: 700;
 }
+.result-subheading {
+  margin: 0 0 0.35rem;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
 .ov-row.is-static {
   cursor: default;
 }
@@ -1549,12 +1556,20 @@ a.member-name:hover {
 .result-group .overview-table {
   table-layout: fixed;
 }
-.result-group .overview-table thead th:nth-child(2) { width: 14%; }
-.result-group .overview-table thead th:nth-child(3) { width: 21%; }
-.result-group .overview-table thead th:nth-child(4) { width: 17%; }
+.result-group .overview-table thead th:nth-child(2) { width: 35%; }
+.result-group .overview-table thead th:nth-child(3) { width: 17%; }
 @media (max-width: 900px) {
   .result-group .overview-table {
     table-layout: auto;
+  }
+  .result-group .ov-sota,
+  .result-group .ov-sota-value {
+    white-space: normal;
+  }
+}
+@media (max-width: 520px) {
+  .result-group .overview-table tbody tr {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 }
 

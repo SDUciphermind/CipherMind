@@ -72,10 +72,11 @@
   );
   document.getElementById("doc-meta").textContent = pick(item.parameters);
   const ghLink = document.getElementById("doc-github");
-  ghLink.href = githubPathUrl(item.reportPath, false, item.repo);
+  if (item.reportPath) ghLink.href = githubPathUrl(item.reportPath, false, item.repo);
+  else ghLink.hidden = true;
 
   // ---------- Link and image resolution (relative to the report's folder in the repo) ----------
-  const baseDir = item.reportPath.split("/").slice(0, -1);
+  const baseDir = (item.reportPath || "").split("/").slice(0, -1);
 
   function resolvePath(rel) {
     const parts = baseDir.slice();
@@ -90,6 +91,7 @@
   function resolveLink(href) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return { href, external: /^https?:/i.test(href) };
     if (href.startsWith("#")) return { href };
+    if (!item.reportPath) return { href: resolveImage(href) };
     const [pathPart, hash] = href.split("#");
     const full = resolvePath(pathPart);
     const other = results.find((r) => r.reportPath === full);
@@ -106,7 +108,7 @@
   // ---------- Render ----------
   function render(doc) {
     const reserved = Array.from(document.querySelectorAll("[id]"), (n) => n.id);
-    const out = MD.render(doc.markdown, { skipTitle: true, resolveLink, resolveImage, reservedIds: reserved });
+    const out = MD.render(pick(doc.markdown), { skipTitle: true, resolveLink, resolveImage, reservedIds: reserved });
     body.innerHTML = out.html; // renderer escapes everything except its own markup
     body.setAttribute("aria-busy", "false");
 
@@ -175,7 +177,7 @@
     return;
   }
   const script = document.createElement("script");
-  script.src = `reports/${encodeURIComponent(item.id)}/content.js`;
+  script.src = `reports/${encodeURIComponent(item.id)}/content.js${new URL(document.currentScript.src).search}`;
   script.onload = () => {
     const doc = window.YISHAN_REPORT_CONTENT && window.YISHAN_REPORT_CONTENT[item.id];
     if (doc) render(doc);
