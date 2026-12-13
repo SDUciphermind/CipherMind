@@ -119,6 +119,32 @@ window.CM_MEMBERS = {
       "photoHeight": 298,
       "photoDisplayWidth": 1200,
       "photoDisplayHeight": 720
+    },
+    {
+      "id": "shiduo-zhang",
+      "name": {
+        "zh": "张世铎",
+        "en": "Shiduo Zhang"
+      },
+      "position": {
+        "zh": "副研究员",
+        "en": "Associate Researcher"
+      },
+      "keywords": {
+        "zh": "格密码算法高效设计，格密码体制归约与实际安全分析",
+        "en": "Efficient lattice-based algorithm design, security reductions and concrete security analysis of lattice-based cryptosystems"
+      },
+      "bio": {
+        "zh": "张世铎是山东大学网络空间安全学院副研究员，主要研究后量子密码格密码的算法设计与分析。",
+        "en": "Shiduo Zhang is an associate researcher at the School of Cyber Science and Technology, Shandong University. His research focuses on the design and analysis of lattice-based algorithms for post-quantum cryptography."
+      },
+      "email": null,
+      "homepage": null,
+      "links": [],
+      "photo": "assets/members/shiduo-zhang.jpg",
+      "photoBackground": "#f9f5f2",
+      "photoWidth": 1051,
+      "photoHeight": 1500
     }
   ],
   "postdocs": [

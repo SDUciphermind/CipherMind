@@ -1567,7 +1567,7 @@ a.member-name:hover {
     white-space: normal;
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   .result-group .overview-table tbody tr {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }

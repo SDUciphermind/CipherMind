@@ -1529,7 +1529,7 @@ sub {
 }
 
 /* Phones: each table row becomes a small card with labelled cells */
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   .overview-table thead {
     position: absolute;
     width: 1px;

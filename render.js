@@ -293,6 +293,7 @@
     const photo = m.homepage ? ext("member-photo", m.homepage) : el("div", "member-photo");
     if (m.homepage) photo.tabIndex = -1;
     if (m.photo) {
+      if (m.photoBackground) photo.style.backgroundColor = m.photoBackground;
       if (m.photoBackdrop) photo.style.backgroundImage = `url("${m.photoBackdrop}")`;
       const img = el("img");
       img.src = m.photoDisplay || m.photo;

@@ -148,7 +148,11 @@
     const all = [];
     groups.forEach((g, gi) => g.people.forEach((_, pi) => all.push({ gi, pi })));
     const total = all.length;
-    let qpos = 0;
+    // A direct link to a member keeps their card in view until the visitor navigates.
+    const requested = new URLSearchParams(location.search).get("member");
+    const start = requested ? all.findIndex(({ gi, pi }) => groups[gi].people[pi].id === requested) : -1;
+    let pinned = start >= 0;
+    let qpos = Math.max(0, start);
     let current = 0;
 
     function setSlide(n) {
@@ -178,11 +182,13 @@
       setSlide(item.pi);
     }
     function advance(step) {
+      pinned = false;
       qpos = (qpos + step + total) % total;
       playAt(qpos);
     }
     // Clicking a category starts that category from its first member.
     function selectGroup(i, focus) {
+      pinned = false;
       qpos = all.findIndex((item) => item.gi === i);
       playAt(qpos);
       if (focus) groups[i].tab.focus();
@@ -206,7 +212,7 @@
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function restart() {
       stop();
-      if (reduceMotion.matches || document.hidden || root.matches(":hover, :focus-within")) return;
+      if (pinned || reduceMotion.matches || document.hidden || root.matches(":hover, :focus-within")) return;
       if (total < 2) return;
       timer = setInterval(() => advance(1), 4600);
     }
@@ -216,7 +222,7 @@
     root.addEventListener("focusout", () => setTimeout(restart, 0));
     document.addEventListener("visibilitychange", restart);
 
-    playAt(0);
+    playAt(qpos);
     restart();
   })();
 
