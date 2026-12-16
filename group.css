@@ -1558,6 +1558,11 @@ a.member-name:hover {
 }
 .result-group .overview-table thead th:nth-child(2) { width: 35%; }
 .result-group .overview-table thead th:nth-child(3) { width: 17%; }
+/* Keep the theoretical qualifier together while the symmetric tables use fixed columns. */
+@media (min-width: 901px) and (max-width: 1220px) {
+  [data-area="symmetric"]:lang(zh) .result-group .overview-table thead th:nth-child(2) { width: auto; }
+  [data-area="symmetric"]:lang(zh) .result-group .overview-table thead th:nth-child(3) { width: 12.25rem; }
+}
 @media (max-width: 900px) {
   .result-group .overview-table {
     table-layout: auto;
