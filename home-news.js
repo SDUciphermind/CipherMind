@@ -9,10 +9,11 @@
  *   (org/conf/stat/papers/footerNote/mark/deepShade) are therefore no longer
  *   rendered; they are kept in place so the layer can be restored quickly.
  *
- * CM_NEWS: the 10 college news items from Kai, newest first. Fields:
+ * CM_NEWS: lab and college news, newest first. Fields:
  *   date    shown above the title; use "" for no date
  *   tag     optional short label shown instead of a date
  *   title   headline
+ *   page    local article (keeps the reader's language)
  *   href    link to the original article (opens in a new tab)
  *   summary one-line abstract condensed from the article body, shown on
  *           news.html only — the home page shows a plain list of the 5 newest
@@ -128,6 +129,18 @@ window.CM_HEADLINES = [
 ];
 
 window.CM_NEWS = [
+  {
+    date: { zh: "2026-12-11", en: "2026-12-11" },
+    title: {
+      zh: "CipherMind 实验室 5 名师生赴港参加亚密会并作学术报告",
+      en: "Five CipherMind Researchers Present at ASIACRYPT 2026 in Hong Kong",
+    },
+    summary: {
+      zh: "陈师尧、崔佳敏、索浩海、何家辉和李博韫分别在大会的 4 场对称密码分析分会上报告了实验室与合作者的 5 篇论文。",
+      en: "Shiyao Chen, Jiamin Cui, Haohai Suo, Jiahui He and Boyun Li presented five papers across all four sessions on symmetric-key cryptanalysis.",
+    },
+    page: "2026-12-11-asiacrypt.html",
+  },
   {
     date: { zh: "2026-10-29", en: "2026-10-29" },
     title: { zh: "网络空间安全学院举办第二期鳌山密码学国际研讨会", en: "The 2nd AoshanCrypt International Workshop Held at SDU" },
