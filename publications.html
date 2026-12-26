@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CipherMind Lab · 论文发表">
+  <meta name="description" content="CipherMind Lab · 论文数据库">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#a52026">
-  <title>论文发表 · CipherMind Lab</title>
+  <title>论文数据库 · CipherMind Lab</title>
   <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="group.css?v=74">
   <link rel="stylesheet" href="simple.css?v=102">
+  <link rel="stylesheet" href="publications.css?v=1">
   <script src="results-data.js?v=71" defer></script>
   <script src="research-areas.js?v=68" defer></script>
+  <script src="home-members.js?v=68" defer></script>
   <script src="home-publications.js?v=67" defer></script>
   <script src="i18n.js?v=73" defer></script>
   <script src="site.js?v=70" defer></script>
-  <script src="render.js?v=77" defer></script>
-  <script src="page.js?v=71" defer></script>
+  <script src="publications.js?v=1" defer></script>
 </head>
 <body class="page-section page-publications" data-page="publications">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -47,41 +48,68 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
+    <div class="container bibliography">
+      <header class="page-hero">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html" data-page-link="index.html" data-brand-name>CipherMind Lab</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="publicationsTitle">论文发表</span>
         </nav>
-        <div class="page-hero-title">
-          <h1 id="page-title" data-i18n="publicationsTitle">论文发表</h1>
+        <div class="db-heading">
+          <h1 id="page-title" data-en="Publications">论文数据库</h1>
+          <div class="db-bulk">
+            <button type="button" id="copy-results">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+              <span data-en="Copy citations">复制全部引用</span>
+            </button>
+            <button type="button" id="export-results">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+              <span data-en="Export BibTeX">导出 BibTeX</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="db-controls" aria-label="Filters">
+        <div class="db-filters">
+          <label class="db-query">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <span class="sr-only" data-en="Search publications">检索论文</span>
+            <input type="search" id="pub-query" autocomplete="off" placeholder="搜索题目、作者、会议、期刊或 DOI">
+          </label>
+          <div id="pub-filters"></div>
+        </div>
+        <div class="db-applied" id="applied" hidden></div>
+      </section>
+
+      <div class="db-toolbar">
+        <div role="group" class="db-groups" aria-label="Group by">
+          <button type="button" data-group="year" data-en="By year">按年份</button>
+          <button type="button" data-group="type" data-en="By category">按类别</button>
+          <button type="button" data-group="author" data-en="By author">按作者</button>
+        </div>
+        <div class="db-options">
+          <label hidden><input type="checkbox" id="lab-only"><span data-en="Lab members only">仅团队成员</span></label>
+          <label><input type="checkbox" id="pdf-only"><span data-en="With PDF">有 PDF</span></label>
+          <label><input type="checkbox" id="classic"><span data-en="Citation list">参考文献格式</span></label>
+          <span id="pub-count" role="status"></span>
         </div>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <!-- Every publication from home-publications.js, grouped by year, built by page.js -->
-        <div id="pub-full" class="pub-list pub-full" aria-labelledby="page-title"></div>
+      <div id="pub-results" aria-labelledby="page-title"></div>
+      <div id="pub-empty" hidden>
+        <p data-en="No publications match your search.">没有符合条件的论文</p>
+        <button type="button" data-clear data-en="Clear search and filters">清除搜索和筛选条件</button>
       </div>
-    </section>
-
-    <dialog id="cite-dialog" class="cite-dialog" aria-labelledby="cite-dialog-title">
-      <div class="cite-head">
-        <h2 id="cite-dialog-title" data-i18n="citeTitle">Cite this paper</h2>
-        <button type="button" class="cite-close" data-cite-close aria-label="Close" data-i18n="citeClose" data-i18n-attr="aria-label">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m5 5 10 10M15 5 5 15"/></svg>
-        </button>
-      </div>
-      <p class="cite-paper" data-cite-paper></p>
-      <textarea class="cite-text" data-cite-text readonly rows="9" aria-labelledby="cite-dialog-title"></textarea>
-      <div class="cite-actions">
-        <span class="cite-status" data-cite-status role="status"></span>
-        <a class="cite-btn" data-cite-download href="#" download data-i18n="citeDownload">Download .bib</a>
-        <button type="button" class="cite-btn cite-btn-primary" data-cite-copy data-i18n="citeCopy">Copy BibTeX</button>
-      </div>
-    </dialog>
+      <noscript>请启用 JavaScript，或直接下载 <a href="assets/publications/ciphermind.bib">BibTeX</a>。</noscript>
+      <div class="db-notice" role="status" id="copy-notice"></div>
+      <dialog class="cite-dialog" id="copy-manual" aria-labelledby="manual-title">
+        <div class="cite-head">
+          <h2 id="manual-title" data-en="Select and copy the text below">请选择并复制下方文字</h2>
+          <form method="dialog"><button class="cite-close" data-i18n="citeClose" data-i18n-attr="aria-label">×</button></form>
+        </div>
+        <textarea class="cite-text" readonly rows="10" aria-labelledby="manual-title"></textarea>
+      </dialog>
+    </div>
   </main>
 
   <footer class="footer">

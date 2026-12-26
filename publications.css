@@ -1,0 +1,230 @@
+/* The publications page uses the type and colours of the lab site. */
+.bibliography { padding-bottom: 3rem; }
+.bibliography button, .bibliography summary { cursor: pointer; }
+.bibliography button {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--cm-brand);
+  line-height: 1.45;
+}
+.bibliography button:disabled { opacity: .5; cursor: default; }
+.bibliography button:hover:not(:disabled) { color: var(--cm-brand-dark); }
+.bibliography input[type=checkbox] {
+  flex: none;
+  accent-color: var(--cm-brand);
+  margin: 0;
+  width: 1rem;
+  height: 1rem;
+}
+.bibliography svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bibliography summary { display: flex; align-items: center; list-style: none; }
+.bibliography summary::-webkit-details-marker { display: none; }
+.bibliography summary::after {
+  content: "";
+  width: .44rem;
+  height: .44rem;
+  flex: none;
+  margin: 0 .18rem .2rem auto;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(45deg);
+}
+.bibliography details[open] > summary::after { transform: rotate(225deg); margin-bottom: -.15rem; }
+.db-heading, .db-toolbar, .db-bulk, .db-groups, .db-options, .db-applied, .db-panel-actions,
+.db-source-head, .db-actions div, .db-bulk button, .db-options label, .db-query { display: flex; align-items: center; }
+.db-heading, .db-toolbar, .db-panel-actions { justify-content: space-between; }
+.db-heading { margin-top: 1.15rem; gap: 1rem; }
+.bibliography h1 { font-size: clamp(2.05rem, 3.4vw, 2.65rem); }
+.db-bulk { gap: .75rem; }
+.db-bulk button {
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.55rem;
+  padding: .5rem 1rem;
+  border: 1px solid var(--cm-line);
+  border-radius: 3px;
+  background: var(--surface);
+  font-size: .92rem;
+  font-weight: 500;
+}
+.db-bulk button:hover:not(:disabled) { background: var(--cm-brand-soft); }
+#export-results { color: white; background: var(--cm-brand); border-color: var(--cm-brand); }
+#export-results:hover:not(:disabled) { background: var(--cm-brand-dark); }
+
+/* The same native checkbox controls work with a keyboard and a touch screen. */
+.db-filters { display: flex; gap: .75rem; }
+#pub-filters { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .75rem; flex: 1.38; }
+.db-query, .db-filter summary, .db-panel input[type=search] {
+  border: 1px solid var(--cm-line);
+  background: var(--surface);
+  border-radius: 3px;
+  font-size: .96rem;
+  min-height: 3rem;
+  padding: .5rem 1rem;
+  gap: .8rem;
+}
+.db-query { flex: 1; min-width: 0; color: var(--cm-muted); }
+.db-query svg { width: 1.2rem; height: 1.2rem; }
+.db-query input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.db-query input::placeholder, .db-panel input::placeholder { color: var(--cm-muted); opacity: .85; }
+.db-query:focus-within, .db-filter[open] summary, .db-filter summary:hover, .db-filter .active {
+  border-color: var(--cm-brand);
+  color: var(--cm-brand);
+}
+.db-filter { position: relative; }
+.db-filter summary { gap: .35rem; }
+.db-panel {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + .3rem);
+  left: 0;
+  width: max(100%, 17rem);
+  padding: .7rem;
+  background: var(--surface);
+  border: 1px solid var(--cm-line);
+  border-radius: 3px;
+  box-shadow: 0 7px 22px rgba(56, 31, 12, .11);
+  font-size: .91rem;
+}
+.db-filter:nth-last-child(-n+2) .db-panel { left: auto; right: 0; }
+.db-panel input[type=search] { width: 100%; font-size: 1rem; min-height: 2.4rem; padding: .4rem .6rem; margin-bottom: .5rem; }
+.db-choices { max-height: min(18rem, 41vh); overflow-y: auto; overscroll-behavior: contain; }
+.db-choices label { display: flex; gap: .65rem; align-items: center; padding: .47rem .35rem; cursor: pointer; line-height: 1.42; }
+.db-choices label:hover { background: var(--cm-paper); }
+.db-choices label:has(:disabled) { color: var(--cm-muted); opacity: .65; cursor: default; }
+.db-n { margin-left: auto; color: var(--cm-muted); font-variant-numeric: tabular-nums; }
+.db-missing { padding: .65rem; display: block; }
+.db-panel-actions { border-top: 1px solid var(--cm-line); padding: .6rem .25rem .05rem; margin-top: .45rem; }
+.db-applied { gap: .5rem; flex-wrap: wrap; margin-top: .8rem; font-size: .9rem; }
+.db-applied .db-chip { padding: .25rem .55rem; background: var(--cm-brand-soft); overflow-wrap: anywhere; }
+.db-applied .db-clear { color: var(--cm-muted); text-decoration: underline; text-underline-offset: .2rem; }
+
+/* Group controls and the result count stay outside the tables. */
+.db-toolbar { margin-top: 1.35rem; border-bottom: 1px solid var(--cm-line); gap: .75rem; flex-wrap: wrap; }
+.db-groups { gap: 1.8rem; }
+.db-groups button {
+  padding: .65rem .1rem .8rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--cm-muted);
+  font-weight: 500;
+}
+.db-groups button[aria-pressed=true] { color: var(--cm-brand); border-color: currentColor; }
+.db-options { font-size: .9rem; gap: 1.35rem; flex-wrap: wrap; color: var(--ink-secondary); }
+.db-options label { gap: .45rem; cursor: pointer; }
+#pub-count { padding-left: 1.3rem; border-left: 1px solid var(--cm-line); font-variant-numeric: tabular-nums; }
+.db-group { border-bottom: 1px solid var(--cm-line); }
+.db-group > summary { padding: 1rem 0; gap: .9rem; color: var(--cm-muted); }
+.db-group > summary span { color: var(--cm-ink); font: 600 1.5rem/1.3 var(--cm-serif); }
+.db-group > summary:hover span { color: var(--cm-brand); }
+.db-group > summary small { font-size: .9rem; }
+.db-group + .db-group[open] > summary { padding-top: 1.4rem; }
+.db-table { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--surface); }
+.db-table th {
+  padding: .62rem .85rem;
+  background: var(--cm-paper);
+  font-size: .87rem;
+  color: var(--cm-muted);
+  font-weight: 500;
+  text-align: left;
+}
+.db-table th:first-child { width: 3.15rem; text-align: center; }
+.db-table:not(.db-classic) th:nth-child(3) { width: 25%; }
+.db-table:not(.db-classic) th:nth-child(4) { width: 21%; }
+.db-table th:last-child { width: 9.25rem; }
+.db-table td { padding: 1.05rem .85rem; vertical-align: top; overflow-wrap: anywhere; line-height: 1.55; font-size: .935rem; }
+.db-table tr + tr { border-top: 1px solid var(--cm-line); }
+.db-table .db-index { color: var(--cm-muted); font-size: .85rem; padding-top: 1.21rem; text-align: center; font-variant-numeric: tabular-nums; }
+.db-table .db-title { font-size: 1.01rem; font-weight: 600; line-height: 1.5; }
+.db-paper:hover { background: var(--surface-subtle); }
+.db-paper:target { background: var(--cm-brand-soft); }
+.db-title a, .db-authors a { color: inherit; }
+.db-title a:hover, .db-authors a:hover, .db-authors a.chosen { color: var(--cm-brand); }
+.db-authors, .db-citation { color: var(--ink-secondary); }
+.db-venue > span { font-weight: 500; }
+.db-venue small { display: block; margin-top: .3rem; color: var(--cm-muted); font-size: .835rem; }
+.db-actions div { gap: .82rem; font-size: .88rem; }
+.db-actions div + div { margin-top: .42rem; }
+.db-actions button:hover, .db-source button:hover, .db-actions button[aria-expanded=true] { text-decoration: underline; text-underline-offset: .22rem; }
+.db-actions .db-copy { display: flex; color: var(--cm-muted); padding: .1rem; }
+.db-source td { background: var(--surface-subtle); }
+.db-source-head { font-size: .9rem; gap: 1.2rem; }
+.db-source-head strong { margin-right: auto; }
+.db-source-head .db-close { font-size: 1.45rem; line-height: 1; }
+.db-source pre { white-space: pre-wrap; font: .84rem/1.6 var(--mono); padding: .65rem 0 .15rem; overflow-wrap: anywhere; }
+.db-notice:not(:empty) {
+  position: fixed;
+  z-index: 20;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--cm-ink);
+  color: white;
+  padding: .65rem 1.15rem;
+  text-align: center;
+}
+#pub-empty { text-align: center; padding: 4.5rem 0; }
+#pub-empty button { margin-top: 1rem; text-decoration: underline; }
+#copy-manual textarea { margin-top: 1rem; }
+
+@media (max-width: 1100px) {
+  .db-filters { display: grid; }
+  #pub-filters { position: relative; }
+  .db-table:not(.db-classic) th:nth-child(3) { width: 24%; }
+  .db-table th, .db-table td { padding-inline: .65rem; }
+}
+@media (max-width: 890px) {
+  .db-toolbar { align-items: flex-start; flex-direction: column; padding-bottom: .85rem; }
+  .db-options { width: 100%; gap: .7rem 1.1rem; }
+  #pub-count { margin-left: auto; border: 0; padding: 0; }
+  .db-groups button { padding-bottom: .48rem; }
+  .db-table, .db-table tbody, .db-table td { display: block; }
+  .db-table thead, .db-table .db-index { display: none; }
+  .db-paper { display: grid; grid-template-columns: minmax(0, 1fr); padding: 1.05rem; gap: .48rem; }
+  .db-table .db-paper td { padding: 0; }
+  .db-table .db-authors, .db-table .db-venue { font-size: .9rem; }
+  .db-venue small { display: inline; margin: 0 0 0 .55rem; }
+  .db-table .db-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1.2rem; }
+  .db-actions div, .db-actions div + div { gap: 1.1rem; margin: 0; }
+  .db-actions a, .db-actions button { padding-block: .35rem; }
+  .db-source { display: block; }
+  .db-source td { padding: 1rem; min-width: 0; }
+}
+@media (max-width: 640px) {
+  .db-heading { align-items: flex-start; flex-direction: column; }
+  .db-bulk { width: 100%; gap: .55rem; }
+  .db-bulk button { flex: 1; padding-inline: .38rem; gap: .35rem; font-size: .875rem; }
+  .db-filters { gap: .6rem; }
+  #pub-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: .55rem; }
+  .db-filter { position: static; }
+  .db-filter summary { padding: .65rem .78rem; min-height: 2.65rem; font-size: .92rem; }
+  .db-filter .db-panel { width: 100%; top: calc(100% + .35rem); }
+  .db-filter:nth-child(-n+2) .db-panel { top: calc(2.65rem + .3rem); }
+  .db-choices { max-height: min(13rem, 35vh); }
+  .db-choices label { min-height: 2.65rem; }
+  .db-groups { gap: 1.35rem; font-size: .94rem; }
+  .db-options { font-size: .85rem; }
+  .db-group > summary span { font-size: 1.32rem; }
+  .db-group > summary small { white-space: nowrap; }
+  .db-query { gap: .5rem; padding-inline: .75rem; }
+  .db-paper { padding: .9rem; }
+  .db-toolbar { margin-top: .8rem; gap: 1.1rem; }
+}
