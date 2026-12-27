@@ -9,6 +9,205 @@
  */
 window.CM_PUBLICATIONS = [
   {
+    "id": "10-3390-math0004590139",
+    "title": "PE-PSS: Policy-Embedded Post-Quantum Sanitizable Signature for Adaptive Authorization in Space–Ground Integrated Networks",
+    "authors": [
+      "Long Wang",
+      "Zhaoman Liu",
+      "Jing Fan",
+      "Chao Wang",
+      "Yanhong Fan"
+    ],
+    "venue": "Mathematics 15(1)",
+    "year": 2026,
+    "publicationYear": 2027,
+    "pages": "Article 39",
+    "doi": "https://doi.org/10.3390/math0004590139",
+    "bibFile": "assets/publications/10-3390-math0004590139.bib",
+    "bibtex": "@article{10-3390-math0004590139,\n  title = {{PE-PSS: Policy-Embedded Post-Quantum Sanitizable Signature for Adaptive Authorization in Space--Ground Integrated Networks}},\n  author = {Long Wang and Zhaoman Liu and Jing Fan and Chao Wang and Yanhong Fan},\n  journal = {Mathematics},\n  year = {2027},\n  volume = {15},\n  number = {1},\n  eid = {39},\n  publisher = {MDPI AG},\n  doi = {10.3390/math0004590139},\n  url = {https://doi.org/10.3390/math0004590139}\n}\n"
+  },
+  {
+    "id": "10-46586-tosc-a36ce0tanjtp",
+    "title": "Revisiting the Link Between Branch Numbers and Linear Structures in 4-Bit S-Boxes",
+    "authors": [
+      "Ling Sun"
+    ],
+    "venue": "IACR ToSC 2026(4)",
+    "year": 2026,
+    "publicationYear": 2026,
+    "pages": "",
+    "doi": "https://doi.org/10.46586/tosc.a36ce0tanjtp",
+    "pdf": "https://tosc.iacr.org/index.php/ToSC/en/article/download/13687/12936",
+    "bibFile": "assets/publications/10-46586-tosc-a36ce0tanjtp.bib",
+    "bibtex": "@article{10-46586-tosc-a36ce0tanjtp,\n  title = {{Revisiting the Link Between Branch Numbers and Linear Structures in 4-Bit S-Boxes}},\n  author = {Ling Sun},\n  journal = {IACR Transactions on Symmetric Cryptology},\n  year = {2026},\n  volume = {2026},\n  number = {4},\n  publisher = {Universitatsbibliothek der Ruhr-Universitat Bochum},\n  doi = {10.46586/tosc.a36ce0tanjtp},\n  url = {https://doi.org/10.46586/tosc.a36ce0tanjtp}\n}\n"
+  },
+  {
+    "id": "10-1007-978-3-032-45182-8-7",
+    "title": "Efficient Polynomial System Solving via Dixon Resultants: Applications to AO Primitives",
+    "authors": [
+      "Haohai Suo",
+      "Jiamin Cui"
+    ],
+    "venue": "ASIACRYPT 2026",
+    "year": 2026,
+    "publicationYear": 2027,
+    "pages": "188-221",
+    "doi": "https://doi.org/10.1007/978-3-032-45182-8_7",
+    "bibFile": "assets/publications/10-1007-978-3-032-45182-8-7.bib",
+    "bibtex": "@inproceedings{10-1007-978-3-032-45182-8-7,\n  title = {{Efficient Polynomial System Solving via Dixon Resultants: Applications to AO Primitives}},\n  author = {Haohai Suo and Jiamin Cui},\n  booktitle = {Advances in Cryptology -- ASIACRYPT 2026},\n  series = {Lecture Notes in Computer Science},\n  year = {2027},\n  pages = {188--221},\n  publisher = {Springer Nature Switzerland},\n  doi = {10.1007/978-3-032-45182-8_7},\n  url = {https://doi.org/10.1007/978-3-032-45182-8_7}\n}\n"
+  },
+  {
+    "id": "10-1007-978-3-032-45182-8-6",
+    "title": "Mind Small Integers in MDS Matrix: Collision Attacks on Round-Reduced Reinforced Concrete",
+    "authors": [
+      "Jiamin Cui",
+      "Fukang Liu",
+      "Jianqiang Ni",
+      "Willi Meier"
+    ],
+    "venue": "ASIACRYPT 2026",
+    "year": 2026,
+    "publicationYear": 2027,
+    "pages": "159-187",
+    "doi": "https://doi.org/10.1007/978-3-032-45182-8_6",
+    "bibFile": "assets/publications/10-1007-978-3-032-45182-8-6.bib",
+    "bibtex": "@inproceedings{10-1007-978-3-032-45182-8-6,\n  title = {{Mind Small Integers in MDS Matrix: Collision Attacks on Round-Reduced Reinforced Concrete}},\n  author = {Jiamin Cui and Fukang Liu and Jianqiang Ni and Willi Meier},\n  booktitle = {Advances in Cryptology -- ASIACRYPT 2026},\n  series = {Lecture Notes in Computer Science},\n  year = {2027},\n  pages = {159--187},\n  publisher = {Springer Nature Switzerland},\n  doi = {10.1007/978-3-032-45182-8_6},\n  url = {https://doi.org/10.1007/978-3-032-45182-8_6}\n}\n"
+  },
+  {
+    "id": "10-1007-978-981-92-7675-2-7",
+    "title": "On Optimal Long-Round Linear Approximations and Improved Multiple Linear Attacks on SM4",
+    "authors": [
+      "Jinpeng Liu",
+      "Ling Sun"
+    ],
+    "venue": "Inscrypt 2026",
+    "year": 2026,
+    "publicationYear": 2027,
+    "pages": "127-144",
+    "doi": "https://doi.org/10.1007/978-981-92-7675-2_7",
+    "bibFile": "assets/publications/10-1007-978-981-92-7675-2-7.bib",
+    "bibtex": "@inproceedings{10-1007-978-981-92-7675-2-7,\n  title = {{On Optimal Long-Round Linear Approximations and Improved Multiple Linear Attacks on SM4}},\n  author = {Jinpeng Liu and Ling Sun},\n  booktitle = {Information Security and Cryptology},\n  series = {Lecture Notes in Computer Science},\n  year = {2027},\n  pages = {127--144},\n  publisher = {Springer Nature Singapore},\n  doi = {10.1007/978-981-92-7675-2_7},\n  url = {https://doi.org/10.1007/978-981-92-7675-2_7}\n}\n"
+  },
+  {
+    "id": "10-1007-978-981-92-7675-2-15",
+    "title": "Weak-Key Quantum Periodic Distinguishers for Generalized Feistel Structures",
+    "authors": [
+      "Wenhao Liu",
+      "Boyun Li",
+      "Qun Liu"
+    ],
+    "venue": "Inscrypt 2026",
+    "year": 2026,
+    "publicationYear": 2027,
+    "pages": "298-320",
+    "doi": "https://doi.org/10.1007/978-981-92-7675-2_15",
+    "bibFile": "assets/publications/10-1007-978-981-92-7675-2-15.bib",
+    "bibtex": "@inproceedings{10-1007-978-981-92-7675-2-15,\n  title = {{Weak-Key Quantum Periodic Distinguishers for Generalized Feistel Structures}},\n  author = {Wenhao Liu and Boyun Li and Qun Liu},\n  booktitle = {Information Security and Cryptology},\n  series = {Lecture Notes in Computer Science},\n  year = {2027},\n  pages = {298--320},\n  publisher = {Springer Nature Singapore},\n  doi = {10.1007/978-981-92-7675-2_15},\n  url = {https://doi.org/10.1007/978-981-92-7675-2_15}\n}\n"
+  },
+  {
+    "id": "10-46586-tches-v2026-i4-62-115",
+    "title": "RainHash2.0: Hardware- and Arithmetization-friendly Hash Function",
+    "authors": [
+      "Jiamin Cui",
+      "Lorenzo Grassi",
+      "Katharina Koschatko",
+      "Florian Krieger",
+      "Shibam Mukherjee",
+      "Christian Rechberger",
+      "Sujoy Sinha Roy",
+      "Markus Schofnegger",
+      "Verena Schröppel"
+    ],
+    "venue": "IACR TCHES 2026(4)",
+    "year": 2026,
+    "publicationYear": 2026,
+    "pages": "62-115",
+    "doi": "https://doi.org/10.46586/tches.v2026.i4.62-115",
+    "pdf": "https://tches.iacr.org/index.php/TCHES/article/download/13234/12744",
+    "bibFile": "assets/publications/10-46586-tches-v2026-i4-62-115.bib",
+    "bibtex": "@article{10-46586-tches-v2026-i4-62-115,\n  title = {{RainHash2.0: Hardware- and Arithmetization-friendly Hash Function}},\n  author = {Jiamin Cui and Lorenzo Grassi and Katharina Koschatko and Florian Krieger and Shibam Mukherjee and Christian Rechberger and Sinha Roy, Sujoy and Markus Schofnegger and Verena Schröppel},\n  journal = {IACR Transactions on Cryptographic Hardware and Embedded Systems},\n  year = {2026},\n  volume = {2026},\n  number = {4},\n  pages = {62--115},\n  publisher = {Universitatsbibliothek der Ruhr-Universitat Bochum},\n  doi = {10.46586/tches.v2026.i4.62-115},\n  url = {https://doi.org/10.46586/tches.v2026.i4.62-115}\n}\n"
+  },
+  {
+    "id": "ouyang2026dilithium",
+    "title": "Improving Skipping Fault Correction Attacks on Randomized Dilithium via MILP",
+    "authors": [
+      "Haobo Ouyang",
+      "Chaoran Wang",
+      "Guowei Liu",
+      "Lixuan Wu",
+      "Meiqin Wang",
+      "Yanhong Fan"
+    ],
+    "venue": "SAC 2026",
+    "year": 2026,
+    "status": "accepted",
+    "pages": "",
+    "url": "https://sacworkshop.org/SAC26/accepted-papers.html",
+    "pdf": "https://sacworkshop.org/SAC26/preproceedings/SAC2026_2-final12.pdf",
+    "bibFile": "assets/publications/ouyang2026dilithium.bib",
+    "bibtex": "@inproceedings{ouyang2026dilithium,\n  title = {{Improving Skipping Fault Correction Attacks on Randomized Dilithium via MILP}},\n  author = {Haobo Ouyang and Chaoran Wang and Guowei Liu and Lixuan Wu and Meiqin Wang and Yanhong Fan},\n  booktitle = {Selected Areas in Cryptography -- SAC 2026},\n  year = {2026},\n  note = {Accepted},\n  url = {https://sacworkshop.org/SAC26/accepted-papers.html}\n}\n"
+  },
+  {
+    "id": "10-1007-978-981-92-3015-0-7",
+    "title": "Beyond the 𝒰-Method: Automating the Search for UID-Based Contradictions with Constraint Programming",
+    "authors": [
+      "Jinpeng Liu",
+      "Ling Sun"
+    ],
+    "venue": "ACISP 2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "pages": "140-165",
+    "doi": "https://doi.org/10.1007/978-981-92-3015-0_7",
+    "bibFile": "assets/publications/10-1007-978-981-92-3015-0-7.bib",
+    "bibtex": "@inproceedings{10-1007-978-981-92-3015-0-7,\n  title = {{Beyond the $\\mathcal{U}$-Method: Automating the Search for UID-Based Contradictions with Constraint Programming}},\n  author = {Jinpeng Liu and Ling Sun},\n  booktitle = {Information Security and Privacy},\n  series = {Lecture Notes in Computer Science},\n  year = {2026},\n  pages = {140--165},\n  publisher = {Springer Nature Singapore},\n  doi = {10.1007/978-981-92-3015-0_7},\n  url = {https://doi.org/10.1007/978-981-92-3015-0_7}\n}\n"
+  },
+  {
+    "id": "10-1007-978-981-92-3015-0-5",
+    "title": "Evaluating SAT Accelerations for Cryptanalytic Trail Search: Low-Parallelism Portfolio Parallelism and A Comparison of Matsui-Based Methods",
+    "authors": [
+      "Tenglong Yuan",
+      "Bingqing Li",
+      "Ling Sun"
+    ],
+    "venue": "ACISP 2026",
+    "year": 2026,
+    "publicationYear": 2026,
+    "pages": "96-114",
+    "doi": "https://doi.org/10.1007/978-981-92-3015-0_5",
+    "bibFile": "assets/publications/10-1007-978-981-92-3015-0-5.bib",
+    "bibtex": "@inproceedings{10-1007-978-981-92-3015-0-5,\n  title = {{Evaluating SAT Accelerations for Cryptanalytic Trail Search: Low-Parallelism Portfolio Parallelism and A Comparison of Matsui-Based Methods}},\n  author = {Tenglong Yuan and Bingqing Li and Ling Sun},\n  booktitle = {Information Security and Privacy},\n  series = {Lecture Notes in Computer Science},\n  year = {2026},\n  pages = {96--114},\n  publisher = {Springer Nature Singapore},\n  doi = {10.1007/978-981-92-3015-0_5},\n  url = {https://doi.org/10.1007/978-981-92-3015-0_5}\n}\n"
+  },
+  {
+    "id": "10-46586-tosc-av7ta6k5chw2",
+    "title": "A Deeper Look at Related-Key Differentials of Gift-64 from Trails to Differentials",
+    "authors": [
+      "Ling Sun"
+    ],
+    "venue": "IACR ToSC 2026(2)",
+    "year": 2026,
+    "publicationYear": 2026,
+    "pages": "",
+    "doi": "https://doi.org/10.46586/tosc.av7ta6k5chw2",
+    "pdf": "https://tosc.iacr.org/index.php/ToSC/en/article/download/13009/12587",
+    "bibFile": "assets/publications/10-46586-tosc-av7ta6k5chw2.bib",
+    "bibtex": "@article{10-46586-tosc-av7ta6k5chw2,\n  title = {{A Deeper Look at Related-Key Differentials of Gift-64 from Trails to Differentials}},\n  author = {Ling Sun},\n  journal = {IACR Transactions on Symmetric Cryptology},\n  year = {2026},\n  volume = {2026},\n  number = {2},\n  publisher = {Universitatsbibliothek der Ruhr-Universitat Bochum},\n  doi = {10.46586/tosc.av7ta6k5chw2},\n  url = {https://doi.org/10.46586/tosc.av7ta6k5chw2}\n}\n"
+  },
+  {
+    "id": "10-1007-s10623-025-01765-y",
+    "title": "A linearisation method for identifying dependencies in differential characteristics: examining the intersection of deterministic linear relations and nonlinear constraints",
+    "authors": [
+      "Ling Sun"
+    ],
+    "venue": "Designs, Codes and Cryptography 94(3)",
+    "year": 2026,
+    "publicationYear": 2026,
+    "pages": "Article 56",
+    "doi": "https://doi.org/10.1007/s10623-025-01765-y",
+    "bibFile": "assets/publications/10-1007-s10623-025-01765-y.bib",
+    "bibtex": "@article{10-1007-s10623-025-01765-y,\n  title = {{A linearisation method for identifying dependencies in differential characteristics: examining the intersection of deterministic linear relations and nonlinear constraints}},\n  author = {Ling Sun},\n  journal = {Designs, Codes and Cryptography},\n  year = {2026},\n  volume = {94},\n  number = {3},\n  eid = {56},\n  publisher = {Springer Science and Business Media LLC},\n  doi = {10.1007/s10623-025-01765-y},\n  url = {https://doi.org/10.1007/s10623-025-01765-y}\n}\n"
+  },
+  {
     "id": "10-46586-tosc-ae5wl8hsx4xj",
     "title": "Beyond Stepwise Transformation: MILP Model for Low-Area Implementations of Linear Layers",
     "authors": [
@@ -668,6 +867,54 @@ window.CM_PUBLICATIONS = [
     "bibtex": "@inproceedings{10-1007-978-3-032-31130-6-5,\n  title = {{Quantum Polynomial-Time Key-Recovery Attacks on Generalized TWINE and LBlock}},\n  author = {Hongyu Lu and Qingyuan Yu and Boyun Li and Qun Liu},\n  booktitle = {Progress in Cryptology - AFRICACRYPT 2026},\n  year = {2026},\n  doi = {10.1007/978-3-032-31130-6_5},\n  url = {https://doi.org/10.1007/978-3-032-31130-6_5},\n  pages = {112--129},\n  publisher = {Springer Nature Switzerland}\n}\n"
   },
   {
+    "id": "10-1007-978-981-95-8034-7-24",
+    "title": "On the Weak Differential Resistance of MGFN and the Exploration of Variants",
+    "authors": [
+      "Bingqing Li",
+      "Ling Sun"
+    ],
+    "venue": "ICISC 2025",
+    "year": 2025,
+    "publicationYear": 2026,
+    "pages": "456-470",
+    "doi": "https://doi.org/10.1007/978-981-95-8034-7_24",
+    "bibFile": "assets/publications/10-1007-978-981-95-8034-7-24.bib",
+    "bibtex": "@inproceedings{10-1007-978-981-95-8034-7-24,\n  title = {{On the Weak Differential Resistance of MGFN and the Exploration of Variants}},\n  author = {Bingqing Li and Ling Sun},\n  booktitle = {Information Security and Cryptology -- ICISC 2025},\n  series = {Lecture Notes in Computer Science},\n  year = {2026},\n  pages = {456--470},\n  publisher = {Springer Nature Singapore},\n  doi = {10.1007/978-981-95-8034-7_24},\n  url = {https://doi.org/10.1007/978-981-95-8034-7_24}\n}\n"
+  },
+  {
+    "id": "10-46586-tosc-v2025-i3-868-890",
+    "title": "New General MDS Matrix Construction Method Towards Low Area",
+    "authors": [
+      "Yan He",
+      "Tingting Cui",
+      "Qing Ling",
+      "Xi Han"
+    ],
+    "venue": "IACR ToSC 2025(3)",
+    "year": 2025,
+    "publicationYear": 2025,
+    "pages": "868-890",
+    "doi": "https://doi.org/10.46586/tosc.v2025.i3.868-890",
+    "pdf": "https://tosc.iacr.org/index.php/ToSC/en/article/download/12488/12200",
+    "bibFile": "assets/publications/10-46586-tosc-v2025-i3-868-890.bib",
+    "bibtex": "@article{10-46586-tosc-v2025-i3-868-890,\n  title = {{New General MDS Matrix Construction Method Towards Low Area}},\n  author = {Yan He and Tingting Cui and Qing Ling and Xi Han},\n  journal = {IACR Transactions on Symmetric Cryptology},\n  year = {2025},\n  volume = {2025},\n  number = {3},\n  pages = {868--890},\n  publisher = {Universitatsbibliothek der Ruhr-Universitat Bochum},\n  doi = {10.46586/tosc.v2025.i3.868-890},\n  url = {https://doi.org/10.46586/tosc.v2025.i3.868-890}\n}\n"
+  },
+  {
+    "id": "10-1007-978-981-96-9095-4-3",
+    "title": "Exploring Key-Recovery-Friendly Differential Distinguishers for SM4 and Their Performance in Differential Attacks",
+    "authors": [
+      "Bingqing Li",
+      "Ling Sun"
+    ],
+    "venue": "ACISP 2025",
+    "year": 2025,
+    "publicationYear": 2025,
+    "pages": "38-57",
+    "doi": "https://doi.org/10.1007/978-981-96-9095-4_3",
+    "bibFile": "assets/publications/10-1007-978-981-96-9095-4-3.bib",
+    "bibtex": "@inproceedings{10-1007-978-981-96-9095-4-3,\n  title = {{Exploring Key-Recovery-Friendly Differential Distinguishers for SM4 and Their Performance in Differential Attacks}},\n  author = {Bingqing Li and Ling Sun},\n  booktitle = {Information Security and Privacy},\n  series = {Lecture Notes in Computer Science},\n  year = {2025},\n  pages = {38--57},\n  publisher = {Springer Nature Singapore},\n  doi = {10.1007/978-981-96-9095-4_3},\n  url = {https://doi.org/10.1007/978-981-96-9095-4_3}\n}\n"
+  },
+  {
     "id": "10-1007-978-981-95-6206-0-21",
     "title": "Related-Key Rectangle Attacks on Round-Reduced TWINE",
     "authors": [
@@ -1152,6 +1399,111 @@ window.CM_PUBLICATIONS = [
     "bibtex": "@inproceedings{hu2025mixbasis,\n  title = {{Unlocking Mix-Basis Potential: Geometric Approach for Combined Attacks}},\n  author = {Kai Hu and Chi Zhang and Chengcheng Chang and Jiashu Zhang and Meiqin Wang and Thomas Peyrin},\n  booktitle = {Advances in Cryptology – CRYPTO 2025},\n  year = {2025},\n  pages = {293--334},\n  doi = {10.1007/978-3-032-01901-1_10},\n  url = {https://doi.org/10.1007/978-3-032-01901-1_10},\n  volume = {16004},\n  publisher = {Springer Nature Switzerland}\n}\n"
   },
   {
+    "id": "10-1007-978-981-96-5566-3-1",
+    "title": "Exploring the Optimal Differential Characteristics of SM4: Improving Automatic Search by Including Human Insights",
+    "authors": [
+      "Bingqing Li",
+      "Ling Sun"
+    ],
+    "venue": "ICISC 2024",
+    "year": 2024,
+    "publicationYear": 2025,
+    "pages": "3-17",
+    "doi": "https://doi.org/10.1007/978-981-96-5566-3_1",
+    "bibFile": "assets/publications/10-1007-978-981-96-5566-3-1.bib",
+    "bibtex": "@inproceedings{10-1007-978-981-96-5566-3-1,\n  title = {{Exploring the Optimal Differential Characteristics of SM4: Improving Automatic Search by Including Human Insights}},\n  author = {Bingqing Li and Ling Sun},\n  booktitle = {Information Security and Cryptology -- ICISC 2024},\n  series = {Lecture Notes in Computer Science},\n  year = {2025},\n  pages = {3--17},\n  publisher = {Springer Nature Singapore},\n  doi = {10.1007/978-981-96-5566-3_1},\n  url = {https://doi.org/10.1007/978-981-96-5566-3_1}\n}\n"
+  },
+  {
+    "id": "10-1007-978-981-96-5566-3-2",
+    "title": "Investigation of the Optimal Linear Characteristics of BAKSHEESH",
+    "authors": [
+      "Yuxuan Peng",
+      "Jinpeng Liu",
+      "Ling Sun"
+    ],
+    "venue": "ICISC 2024",
+    "year": 2024,
+    "publicationYear": 2025,
+    "pages": "18-32",
+    "doi": "https://doi.org/10.1007/978-981-96-5566-3_2",
+    "bibFile": "assets/publications/10-1007-978-981-96-5566-3-2.bib",
+    "bibtex": "@inproceedings{10-1007-978-981-96-5566-3-2,\n  title = {{Investigation of the Optimal Linear Characteristics of BAKSHEESH}},\n  author = {Yuxuan Peng and Jinpeng Liu and Ling Sun},\n  booktitle = {Information Security and Cryptology -- ICISC 2024},\n  series = {Lecture Notes in Computer Science},\n  year = {2025},\n  pages = {18--32},\n  publisher = {Springer Nature Singapore},\n  doi = {10.1007/978-981-96-5566-3_2},\n  url = {https://doi.org/10.1007/978-981-96-5566-3_2}\n}\n"
+  },
+  {
+    "id": "10-1007-978-981-96-4734-7-17",
+    "title": "An Automatic Search Method for 4-Bit Optimal S-Boxes Towards Considering Cryptographic Properties and Hardware Area Simultaneously",
+    "authors": [
+      "Hongtao Hu",
+      "Chenhao Jia",
+      "Qing Ling",
+      "Sijia Gong",
+      "Ting Wu",
+      "Tingting Cui"
+    ],
+    "venue": "Inscrypt 2024",
+    "year": 2024,
+    "publicationYear": 2025,
+    "pages": "342-360",
+    "doi": "https://doi.org/10.1007/978-981-96-4734-7_17",
+    "bibFile": "assets/publications/10-1007-978-981-96-4734-7-17.bib",
+    "bibtex": "@inproceedings{10-1007-978-981-96-4734-7-17,\n  title = {{An Automatic Search Method for 4-Bit Optimal S-Boxes Towards Considering Cryptographic Properties and Hardware Area Simultaneously}},\n  author = {Hongtao Hu and Chenhao Jia and Qing Ling and Sijia Gong and Ting Wu and Tingting Cui},\n  booktitle = {Information Security and Cryptology},\n  series = {Lecture Notes in Computer Science},\n  year = {2025},\n  pages = {342--360},\n  publisher = {Springer Nature Singapore},\n  doi = {10.1007/978-981-96-4734-7_17},\n  url = {https://doi.org/10.1007/978-981-96-4734-7_17}\n}\n"
+  },
+  {
+    "id": "10-1007-s10623-024-01506-7",
+    "title": "A quantum-secure partial parallel MAC QPCBC",
+    "authors": [
+      "Shuping Mao",
+      "Tingting Guo",
+      "Peng Wang",
+      "Ruozhou Xu",
+      "Yuchao Chen",
+      "Lei Hu"
+    ],
+    "venue": "Designs, Codes and Cryptography 92(12)",
+    "year": 2024,
+    "publicationYear": 2024,
+    "pages": "4453-4486",
+    "doi": "https://doi.org/10.1007/s10623-024-01506-7",
+    "bibFile": "assets/publications/10-1007-s10623-024-01506-7.bib",
+    "bibtex": "@article{10-1007-s10623-024-01506-7,\n  title = {{A quantum-secure partial parallel MAC QPCBC}},\n  author = {Shuping Mao and Tingting Guo and Peng Wang and Ruozhou Xu and Yuchao Chen and Lei Hu},\n  journal = {Designs, Codes and Cryptography},\n  year = {2024},\n  volume = {92},\n  number = {12},\n  pages = {4453--4486},\n  publisher = {Springer Science and Business Media LLC},\n  doi = {10.1007/s10623-024-01506-7},\n  url = {https://doi.org/10.1007/s10623-024-01506-7}\n}\n"
+  },
+  {
+    "id": "10-46586-tosc-v2024-i1-326-356",
+    "title": "Finding Impossible Differentials in ARX Ciphers under Weak Keys",
+    "authors": [
+      "Qing Ling",
+      "Tingting Cui",
+      "Hongtao Hu",
+      "Sijia Gong",
+      "Zijun He",
+      "Jiali Huang",
+      "Jia Xiao"
+    ],
+    "venue": "IACR ToSC 2024(1)",
+    "year": 2024,
+    "publicationYear": 2024,
+    "pages": "326-356",
+    "doi": "https://doi.org/10.46586/tosc.v2024.i1.326-356",
+    "pdf": "https://tosc.iacr.org/index.php/ToSC/en/article/download/11409/10907",
+    "bibFile": "assets/publications/10-46586-tosc-v2024-i1-326-356.bib",
+    "bibtex": "@article{10-46586-tosc-v2024-i1-326-356,\n  title = {{Finding Impossible Differentials in ARX Ciphers under Weak Keys}},\n  author = {Qing Ling and Tingting Cui and Hongtao Hu and Sijia Gong and Zijun He and Jiali Huang and Jia Xiao},\n  journal = {IACR Transactions on Symmetric Cryptology},\n  year = {2024},\n  volume = {2024},\n  number = {1},\n  pages = {326--356},\n  publisher = {Universitatsbibliothek der Ruhr-Universitat Bochum},\n  doi = {10.46586/tosc.v2024.i1.326-356},\n  url = {https://doi.org/10.46586/tosc.v2024.i1.326-356}\n}\n"
+  },
+  {
+    "id": "10-1007-978-3-031-54776-8-14",
+    "title": "Related-Tweak and Related-Key Differential Attacks on HALFLOOP-48",
+    "authors": [
+      "Yunxue Lin",
+      "Ling Sun"
+    ],
+    "venue": "ACNS 2024",
+    "year": 2024,
+    "publicationYear": 2024,
+    "pages": "355-377",
+    "doi": "https://doi.org/10.1007/978-3-031-54776-8_14",
+    "bibFile": "assets/publications/10-1007-978-3-031-54776-8-14.bib",
+    "bibtex": "@inproceedings{10-1007-978-3-031-54776-8-14,\n  title = {{Related-Tweak and Related-Key Differential Attacks on HALFLOOP-48}},\n  author = {Yunxue Lin and Ling Sun},\n  booktitle = {Applied Cryptography and Network Security},\n  series = {Lecture Notes in Computer Science},\n  year = {2024},\n  pages = {355--377},\n  publisher = {Springer Nature Switzerland},\n  doi = {10.1007/978-3-031-54776-8_14},\n  url = {https://doi.org/10.1007/978-3-031-54776-8_14}\n}\n"
+  },
+  {
     "id": "10-1007-978-981-96-4734-7-18",
     "title": "Revisiting Truncated Differential Attack from the Perspective of Equivalent Propagation Equations: Improved Attacks on TWINE and LBlock",
     "authors": [
@@ -1476,6 +1828,36 @@ window.CM_PUBLICATIONS = [
     "bibtex": "@article{jia2024dbst,\n  title = {{Structure attack on full-round DBST}},\n  author = {Chenhao Jia and Qing Ling and Ting Wu and Tingting Cui},\n  journal = {Frontiers of Computer Science},\n  year = {2024},\n  volume = {18},\n  number = {4},\n  eid = {184820},\n  doi = {10.1007/s11704-024-3438-0},\n  url = {https://doi.org/10.1007/s11704-024-3438-0},\n  publisher = {Springer Science and Business Media LLC}\n}\n"
   },
   {
+    "id": "10-1007-978-981-97-1235-9-2",
+    "title": "Distinguisher and Related-Key Attack on HALFLOOP-96",
+    "authors": [
+      "Jinpeng Liu",
+      "Ling Sun"
+    ],
+    "venue": "ICISC 2023",
+    "year": 2023,
+    "publicationYear": 2024,
+    "pages": "19-40",
+    "doi": "https://doi.org/10.1007/978-981-97-1235-9_2",
+    "bibFile": "assets/publications/10-1007-978-981-97-1235-9-2.bib",
+    "bibtex": "@inproceedings{10-1007-978-981-97-1235-9-2,\n  title = {{Distinguisher and Related-Key Attack on HALFLOOP-96}},\n  author = {Jinpeng Liu and Ling Sun},\n  booktitle = {Information Security and Cryptology -- ICISC 2023},\n  series = {Lecture Notes in Computer Science},\n  year = {2024},\n  pages = {19--40},\n  publisher = {Springer Nature Singapore},\n  doi = {10.1007/978-981-97-1235-9_2},\n  url = {https://doi.org/10.1007/978-981-97-1235-9_2}\n}\n"
+  },
+  {
+    "id": "10-1016-j-ipl-2022-106353",
+    "title": "Revisiting lower dimension lattice attacks on NTRU",
+    "authors": [
+      "Zishen Zhao",
+      "Qing Ye"
+    ],
+    "venue": "Information Processing Letters 181",
+    "year": 2023,
+    "publicationYear": 2023,
+    "pages": "Article 106353",
+    "doi": "https://doi.org/10.1016/j.ipl.2022.106353",
+    "bibFile": "assets/publications/10-1016-j-ipl-2022-106353.bib",
+    "bibtex": "@article{10-1016-j-ipl-2022-106353,\n  title = {{Revisiting lower dimension lattice attacks on NTRU}},\n  author = {Zishen Zhao and Qing Ye},\n  journal = {Information Processing Letters},\n  year = {2023},\n  volume = {181},\n  eid = {106353},\n  publisher = {Elsevier BV},\n  doi = {10.1016/j.ipl.2022.106353},\n  url = {https://doi.org/10.1016/j.ipl.2022.106353}\n}\n"
+  },
+  {
     "id": "10-1007-978-3-031-53368-6-1",
     "title": "More Balanced Polynomials: Cube Attacks on 810- And 825-Round Trivium with Practical Complexities",
     "authors": [
@@ -1685,6 +2067,38 @@ window.CM_PUBLICATIONS = [
     "pdf": "https://tosc.iacr.org/index.php/ToSC/article/download/11283/10815",
     "bibFile": "assets/publications/10-46586-tosc-v2023-i4-143-165.bib",
     "bibtex": "@article{10-46586-tosc-v2023-i4-143-165,\n  title = {{Improved Attacks on LowMC with Algebraic Techniques}},\n  author = {Yimeng Sun and Jiamin Cui and Meiqin Wang},\n  journal = {IACR Transactions on Symmetric Cryptology},\n  year = {2023},\n  doi = {10.46586/tosc.v2023.i4.143-165},\n  url = {https://doi.org/10.46586/tosc.v2023.i4.143-165},\n  pages = {143--165},\n  volume = {2023},\n  number = {4},\n  publisher = {Universitatsbibliothek der Ruhr-Universitat Bochum}\n}\n"
+  },
+  {
+    "id": "10-1007-978-3-031-26553-2-25",
+    "title": "On the Measurement and Simulation of the BKZ Behavior for q-ary Lattices",
+    "authors": [
+      "Zishen Zhao",
+      "Guangwu Xu"
+    ],
+    "venue": "Inscrypt 2022",
+    "year": 2022,
+    "publicationYear": 2023,
+    "pages": "463-482",
+    "doi": "https://doi.org/10.1007/978-3-031-26553-2_25",
+    "bibFile": "assets/publications/10-1007-978-3-031-26553-2-25.bib",
+    "bibtex": "@inproceedings{10-1007-978-3-031-26553-2-25,\n  title = {{On the Measurement and Simulation of the BKZ Behavior for q-ary Lattices}},\n  author = {Zishen Zhao and Guangwu Xu},\n  booktitle = {Information Security and Cryptology},\n  series = {Lecture Notes in Computer Science},\n  year = {2023},\n  pages = {463--482},\n  publisher = {Springer Nature Switzerland},\n  doi = {10.1007/978-3-031-26553-2_25},\n  url = {https://doi.org/10.1007/978-3-031-26553-2_25}\n}\n"
+  },
+  {
+    "id": "10-13868-j-cnki-jcr-000517",
+    "title": "A New Implementation Method of S-box for Against DFA",
+    "authors": [
+      "Yihao Xu",
+      "Zhihu Li",
+      "Yanhong Fan",
+      "Meiqin Wang"
+    ],
+    "venue": "Journal of Cryptologic Research 9(2)",
+    "year": 2022,
+    "publicationYear": 2022,
+    "pages": "257-266",
+    "doi": "https://doi.org/10.13868/j.cnki.jcr.000517",
+    "bibFile": "assets/publications/10-13868-j-cnki-jcr-000517.bib",
+    "bibtex": "@article{10-13868-j-cnki-jcr-000517,\n  title = {{A New Implementation Method of S-box for Against DFA}},\n  author = {Yi-Hao Xu and Zhi-Hu Li and Yan-Hong Fan and Mei-Qin Wang},\n  journal = {Journal of Cryptologic Research},\n  year = {2022},\n  volume = {9},\n  number = {2},\n  pages = {257--266},\n  doi = {10.13868/j.cnki.jcr.000517},\n  url = {https://doi.org/10.13868/j.cnki.jcr.000517}\n}\n"
   },
   {
     "id": "10-1007-978-3-031-58411-4-13",
@@ -2045,6 +2459,23 @@ window.CM_PUBLICATIONS = [
     "bibtex": "@article{10-1007-s11432-019-2628-9,\n  title = {{Related-tweakey impossible differential attack on QARMA-128}},\n  author = {Juan Du and Wei Wang and Muzhou Li and Meiqin Wang},\n  journal = {Science China Information Sciences},\n  year = {2022},\n  volume = {65},\n  number = {2},\n  eid = {129102},\n  publisher = {Science China Press., Co. Ltd.},\n  doi = {10.1007/s11432-019-2628-9},\n  url = {https://doi.org/10.1007/s11432-019-2628-9}\n}\n"
   },
   {
+    "id": "10-11959-j-issn-2096-109x-2021046",
+    "title": "Effect of the difference enumeration attack on LowMC instances",
+    "authors": [
+      "Xinxin Ge",
+      "Zhihu Li",
+      "Meiqin Wang",
+      "Kai Hu"
+    ],
+    "venue": "Chinese Journal of Network and Information Security 7(3)",
+    "year": 2021,
+    "publicationYear": 2021,
+    "pages": "149-155",
+    "doi": "https://doi.org/10.11959/j.issn.2096-109x.2021046",
+    "bibFile": "assets/publications/10-11959-j-issn-2096-109x-2021046.bib",
+    "bibtex": "@article{10-11959-j-issn-2096-109x-2021046,\n  title = {{Effect of the difference enumeration attack on LowMC instances}},\n  author = {Xinxin Ge and Zhihu Li and Meiqin Wang and Kai Hu},\n  journal = {Chinese Journal of Network and Information Security},\n  year = {2021},\n  volume = {7},\n  number = {3},\n  pages = {149--155},\n  doi = {10.11959/j.issn.2096-109x.2021046},\n  url = {https://doi.org/10.11959/j.issn.2096-109x.2021046}\n}\n"
+  },
+  {
     "id": "10-1007-978-3-030-99277-4-12",
     "title": "Improved Attacks on GIFT-64",
     "authors": [
@@ -2300,6 +2731,23 @@ window.CM_PUBLICATIONS = [
     "bibtex": "@article{10-1007-s11432-018-1506-4,\n  title = {{New automatic tool for finding impossible differentials and zero-correlation linear approximations}},\n  author = {Tingting Cui and Shiyao Chen and Kai Fu and Meiqin Wang and Keting Jia},\n  journal = {Science China Information Sciences},\n  year = {2021},\n  volume = {64},\n  number = {2},\n  eid = {129103},\n  publisher = {Science China Press., Co. Ltd.},\n  doi = {10.1007/s11432-018-1506-4},\n  url = {https://doi.org/10.1007/s11432-018-1506-4}\n}\n"
   },
   {
+    "id": "10-1007-978-3-030-49785-9-5",
+    "title": "NeuroGIFT: Using a Machine Learning Based Sat Solver for Cryptanalysis",
+    "authors": [
+      "Ling Sun",
+      "David Gerault",
+      "Adrien Benamira",
+      "Thomas Peyrin"
+    ],
+    "venue": "CSCML 2020",
+    "year": 2020,
+    "publicationYear": 2020,
+    "pages": "62-84",
+    "doi": "https://doi.org/10.1007/978-3-030-49785-9_5",
+    "bibFile": "assets/publications/10-1007-978-3-030-49785-9-5.bib",
+    "bibtex": "@inproceedings{10-1007-978-3-030-49785-9-5,\n  title = {{NeuroGIFT: Using a Machine Learning Based Sat Solver for Cryptanalysis}},\n  author = {Ling Sun and David Gerault and Adrien Benamira and Thomas Peyrin},\n  booktitle = {Cyber Security Cryptography and Machine Learning},\n  series = {Lecture Notes in Computer Science},\n  year = {2020},\n  pages = {62--84},\n  publisher = {Springer International Publishing},\n  doi = {10.1007/978-3-030-49785-9_5},\n  url = {https://doi.org/10.1007/978-3-030-49785-9_5}\n}\n"
+  },
+  {
     "id": "10-1007-978-3-030-64837-4-15",
     "title": "An Algebraic Formulation of the Division Property: Revisiting Degree Evaluations, Cube Attacks, and Key-Independent Sums",
     "authors": [
@@ -2478,6 +2926,41 @@ window.CM_PUBLICATIONS = [
     "bibtex": "@article{10-1007-s11432-019-1507-1,\n  title = {{Cryptanalysis of PRIMATEs}},\n  author = {Yanbin Li and Meiqin Wang and Wenqing Liu and Wei Wang},\n  journal = {Science China Information Sciences},\n  year = {2020},\n  volume = {63},\n  number = {1},\n  eid = {112106},\n  publisher = {Science China Press., Co. Ltd.},\n  doi = {10.1007/s11432-019-1507-1},\n  url = {https://doi.org/10.1007/s11432-019-1507-1}\n}\n"
   },
   {
+    "id": "10-1155-2019-2062697",
+    "title": "Security Cryptanalysis of NUX for the Internet of Things",
+    "authors": [
+      "Yu Liu",
+      "Xiaolei Liu",
+      "Yanmin Zhao"
+    ],
+    "venue": "Security and Communication Networks 2019",
+    "year": 2019,
+    "publicationYear": 2019,
+    "pages": "1-12",
+    "doi": "https://doi.org/10.1155/2019/2062697",
+    "bibFile": "assets/publications/10-1155-2019-2062697.bib",
+    "bibtex": "@article{10-1155-2019-2062697,\n  title = {{Security Cryptanalysis of NUX for the Internet of Things}},\n  author = {Yu Liu and Xiaolei Liu and Yanmin Zhao},\n  journal = {Security and Communication Networks},\n  year = {2019},\n  volume = {2019},\n  pages = {1--12},\n  publisher = {Wiley},\n  doi = {10.1155/2019/2062697},\n  url = {https://doi.org/10.1155/2019/2062697}\n}\n"
+  },
+  {
+    "id": "10-13868-j-cnki-jcr-000335",
+    "title": "Ballet: A Software-friendly Block Cipher",
+    "authors": [
+      "Tingting Cui",
+      "Meiqin Wang",
+      "Yanhong Fan",
+      "Kai Hu",
+      "Yong Fu",
+      "Luning Huang"
+    ],
+    "venue": "Journal of Cryptologic Research 6(6)",
+    "year": 2019,
+    "publicationYear": 2019,
+    "pages": "704-712",
+    "doi": "https://doi.org/10.13868/j.cnki.jcr.000335",
+    "bibFile": "assets/publications/10-13868-j-cnki-jcr-000335.bib",
+    "bibtex": "@article{10-13868-j-cnki-jcr-000335,\n  title = {{Ballet: A Software-friendly Block Cipher}},\n  author = {Ting-Ting Cui and Mei-Qin Wang and Yan-Hong Fan and Kai Hu and Yong Fu and Lu-Ning Huang},\n  journal = {Journal of Cryptologic Research},\n  year = {2019},\n  volume = {6},\n  number = {6},\n  pages = {704--712},\n  doi = {10.13868/j.cnki.jcr.000335},\n  url = {https://doi.org/10.13868/j.cnki.jcr.000335}\n}\n"
+  },
+  {
     "id": "10-1155-2019-7862738",
     "title": "Cryptanalysis of the Lightweight Block Cipher BORON",
     "authors": [
@@ -2574,6 +3057,44 @@ window.CM_PUBLICATIONS = [
     "doi": "https://doi.org/10.1007/s10623-018-0501-6",
     "bibFile": "assets/publications/10-1007-s10623-018-0501-6.bib",
     "bibtex": "@article{10-1007-s10623-018-0501-6,\n  title = {{Cryptanalysis of MORUS}},\n  author = {Yanbin Li and Meiqin Wang},\n  journal = {Designs, Codes and Cryptography},\n  year = {2019},\n  volume = {87},\n  number = {5},\n  pages = {1035--1058},\n  publisher = {Springer Science and Business Media LLC},\n  doi = {10.1007/s10623-018-0501-6},\n  url = {https://doi.org/10.1007/s10623-018-0501-6}\n}\n"
+  },
+  {
+    "id": "10-1049-iet-ifs-2017-0388",
+    "title": "Improved integral attacks without full codebook",
+    "authors": [
+      "Zhihui Chu",
+      "Huaifeng Chen",
+      "Xiaoyun Wang",
+      "Lu Li",
+      "Xiaoyang Dong",
+      "Yaoling Ding",
+      "Yonglin Hao"
+    ],
+    "venue": "IET Information Security 12(6)",
+    "year": 2018,
+    "publicationYear": 2018,
+    "pages": "513-520",
+    "doi": "https://doi.org/10.1049/iet-ifs.2017.0388",
+    "bibFile": "assets/publications/10-1049-iet-ifs-2017-0388.bib",
+    "bibtex": "@article{10-1049-iet-ifs-2017-0388,\n  title = {{Improved integral attacks without full codebook}},\n  author = {Zhihui Chu and Huaifeng Chen and Xiaoyun Wang and Lu Li and Xiaoyang Dong and Yaoling Ding and Yonglin Hao},\n  journal = {IET Information Security},\n  year = {2018},\n  volume = {12},\n  number = {6},\n  pages = {513--520},\n  publisher = {Institution of Engineering and Technology (IET)},\n  doi = {10.1049/iet-ifs.2017.0388},\n  url = {https://doi.org/10.1049/iet-ifs.2017.0388}\n}\n"
+  },
+  {
+    "id": "10-1155-2018-5160237",
+    "title": "Improved Integral Attacks on SIMON32 and SIMON48 with Dynamic Key-Guessing Techniques",
+    "authors": [
+      "Zhihui Chu",
+      "Huaifeng Chen",
+      "Xiaoyun Wang",
+      "Xiaoyang Dong",
+      "Lu Li"
+    ],
+    "venue": "Security and Communication Networks 2018",
+    "year": 2018,
+    "publicationYear": 2018,
+    "pages": "1-11",
+    "doi": "https://doi.org/10.1155/2018/5160237",
+    "bibFile": "assets/publications/10-1155-2018-5160237.bib",
+    "bibtex": "@article{10-1155-2018-5160237,\n  title = {{Improved Integral Attacks on SIMON32 and SIMON48 with Dynamic Key-Guessing Techniques}},\n  author = {Zhihui Chu and Huaifeng Chen and Xiaoyun Wang and Xiaoyang Dong and Lu Li},\n  journal = {Security and Communication Networks},\n  year = {2018},\n  volume = {2018},\n  pages = {1--11},\n  publisher = {Wiley},\n  doi = {10.1155/2018/5160237},\n  url = {https://doi.org/10.1155/2018/5160237}\n}\n"
   },
   {
     "id": "10-1007-978-3-030-10970-7-7",
@@ -2699,6 +3220,24 @@ window.CM_PUBLICATIONS = [
     "bibtex": "@article{10-1007-s12095-017-0245-6,\n  title = {{Statistical integral attack on CAST-256 and IDEA}},\n  author = {Tingting Cui and Huaifeng Chen and Long Wen and Meiqin Wang},\n  journal = {Cryptography and Communications},\n  year = {2018},\n  volume = {10},\n  number = {1},\n  pages = {195--209},\n  publisher = {Springer Science and Business Media LLC},\n  doi = {10.1007/s12095-017-0245-6},\n  url = {https://doi.org/10.1007/s12095-017-0245-6}\n}\n"
   },
   {
+    "id": "10-46586-tosc-v2017-i4-82-98",
+    "title": "Some cryptanalytic results on Lizard",
+    "authors": [
+      "Subhadeep Banik",
+      "Takanori Isobe",
+      "Tingting Cui",
+      "Jian Guo"
+    ],
+    "venue": "IACR ToSC 2017(4)",
+    "year": 2017,
+    "publicationYear": 2017,
+    "pages": "82-98",
+    "doi": "https://doi.org/10.46586/tosc.v2017.i4.82-98",
+    "pdf": "https://tosc.iacr.org/index.php/ToSC/en/article/download/804/758",
+    "bibFile": "assets/publications/10-46586-tosc-v2017-i4-82-98.bib",
+    "bibtex": "@article{10-46586-tosc-v2017-i4-82-98,\n  title = {{Some cryptanalytic results on Lizard}},\n  author = {Subhadeep Banik and Takanori Isobe and Tingting Cui and Jian Guo},\n  journal = {IACR Transactions on Symmetric Cryptology},\n  year = {2017},\n  volume = {2017},\n  number = {4},\n  pages = {82--98},\n  publisher = {Universitatsbibliothek der Ruhr-Universitat Bochum},\n  doi = {10.46586/tosc.v2017.i4.82-98},\n  url = {https://doi.org/10.46586/tosc.v2017.i4.82-98}\n}\n"
+  },
+  {
     "id": "10-1007-978-3-319-70694-8-5",
     "title": "Automatic Search of Bit-Based Division Property for ARX Ciphers and Word-Based Division Property",
     "authors": [
@@ -2813,6 +3352,53 @@ window.CM_PUBLICATIONS = [
     "doi": "https://doi.org/10.1007/s11432-016-0283-3",
     "bibFile": "assets/publications/10-1007-s11432-016-0283-3.bib",
     "bibtex": "@article{10-1007-s11432-016-0283-3,\n  title = {{Cryptanalysis of round-reduced ASCON}},\n  author = {Yanbin Li and Guoyan Zhang and Wei Wang and Meiqin Wang},\n  journal = {Science China Information Sciences},\n  year = {2017},\n  volume = {60},\n  number = {3},\n  eid = {038102},\n  publisher = {Science China Press., Co. Ltd.},\n  doi = {10.1007/s11432-016-0283-3},\n  url = {https://doi.org/10.1007/s11432-016-0283-3}\n}\n"
+  },
+  {
+    "id": "10-1007-978-3-319-49151-6-1",
+    "title": "Cryptanalysis of Midori128 Using Impossible Differential Techniques",
+    "authors": [
+      "Zhan Chen",
+      "Huaifeng Chen",
+      "Xiaoyun Wang"
+    ],
+    "venue": "ISPEC 2016",
+    "year": 2016,
+    "publicationYear": 2016,
+    "pages": "1-12",
+    "doi": "https://doi.org/10.1007/978-3-319-49151-6_1",
+    "bibFile": "assets/publications/10-1007-978-3-319-49151-6-1.bib",
+    "bibtex": "@inproceedings{10-1007-978-3-319-49151-6-1,\n  title = {{Cryptanalysis of Midori128 Using Impossible Differential Techniques}},\n  author = {Zhan Chen and Huaifeng Chen and Xiaoyun Wang},\n  booktitle = {Information Security Practice and Experience},\n  series = {Lecture Notes in Computer Science},\n  year = {2016},\n  pages = {1--12},\n  publisher = {Springer International Publishing},\n  doi = {10.1007/978-3-319-49151-6_1},\n  url = {https://doi.org/10.1007/978-3-319-49151-6_1}\n}\n"
+  },
+  {
+    "id": "10-1007-978-3-662-52993-5-22",
+    "title": "Improved Linear Hull Attack on Round-Reduced Simon with Dynamic Key-Guessing Techniques",
+    "authors": [
+      "Huaifeng Chen",
+      "Xiaoyun Wang"
+    ],
+    "venue": "FSE 2016",
+    "year": 2016,
+    "publicationYear": 2016,
+    "pages": "428-449",
+    "doi": "https://doi.org/10.1007/978-3-662-52993-5_22",
+    "bibFile": "assets/publications/10-1007-978-3-662-52993-5-22.bib",
+    "bibtex": "@inproceedings{10-1007-978-3-662-52993-5-22,\n  title = {{Improved Linear Hull Attack on Round-Reduced Simon with Dynamic Key-Guessing Techniques}},\n  author = {Huaifeng Chen and Xiaoyun Wang},\n  booktitle = {Fast Software Encryption},\n  series = {Lecture Notes in Computer Science},\n  year = {2016},\n  pages = {428--449},\n  publisher = {Springer Berlin Heidelberg},\n  doi = {10.1007/978-3-662-52993-5_22},\n  url = {https://doi.org/10.1007/978-3-662-52993-5_22}\n}\n"
+  },
+  {
+    "id": "10-1007-978-3-319-40367-0-26",
+    "title": "Linear Hull Attack on Round-Reduced Simeck with Dynamic Key-Guessing Techniques",
+    "authors": [
+      "Lingyue Qin",
+      "Huaifeng Chen",
+      "Xiaoyun Wang"
+    ],
+    "venue": "ACISP 2016",
+    "year": 2016,
+    "publicationYear": 2016,
+    "pages": "409-424",
+    "doi": "https://doi.org/10.1007/978-3-319-40367-0_26",
+    "bibFile": "assets/publications/10-1007-978-3-319-40367-0-26.bib",
+    "bibtex": "@inproceedings{10-1007-978-3-319-40367-0-26,\n  title = {{Linear Hull Attack on Round-Reduced Simeck with Dynamic Key-Guessing Techniques}},\n  author = {Lingyue Qin and Huaifeng Chen and Xiaoyun Wang},\n  booktitle = {Information Security and Privacy},\n  series = {Lecture Notes in Computer Science},\n  year = {2016},\n  pages = {409--424},\n  publisher = {Springer International Publishing},\n  doi = {10.1007/978-3-319-40367-0_26},\n  url = {https://doi.org/10.1007/978-3-319-40367-0_26}\n}\n"
   },
   {
     "id": "10-1007-978-3-319-54705-3-2",
@@ -2954,6 +3540,23 @@ window.CM_PUBLICATIONS = [
     "doi": "https://doi.org/10.1587/transfun.e98.a.843",
     "bibFile": "assets/publications/10-1587-transfun-e98-a-843.bib",
     "bibtex": "@article{10-1587-transfun-e98-a-843,\n  title = {{New Impossible Differential Attack on SAFER Block Cipher Family}},\n  author = {Jingyuan Zhao and Meiqin Wang and Jiazhe Chen and Yuliang Zheng},\n  journal = {IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences},\n  year = {2015},\n  volume = {E98.A},\n  number = {3},\n  pages = {843--852},\n  publisher = {Institute of Electronics, Information and Communications Engineers (IEICE)},\n  doi = {10.1587/transfun.e98.a.843},\n  url = {https://doi.org/10.1587/transfun.e98.a.843}\n}\n"
+  },
+  {
+    "id": "10-1155-2014-251853",
+    "title": "Differential Fault Attack on KASUMI Cipher Used in GSM Telephony",
+    "authors": [
+      "Zongyue Wang",
+      "Xiaoyang Dong",
+      "Keting Jia",
+      "Jingyuan Zhao"
+    ],
+    "venue": "Mathematical Problems in Engineering 2014(1)",
+    "year": 2014,
+    "publicationYear": 2014,
+    "pages": "Article 251853",
+    "doi": "https://doi.org/10.1155/2014/251853",
+    "bibFile": "assets/publications/10-1155-2014-251853.bib",
+    "bibtex": "@article{10-1155-2014-251853,\n  title = {{Differential Fault Attack on KASUMI Cipher Used in GSM Telephony}},\n  author = {Zongyue Wang and Xiaoyang Dong and Keting Jia and Jingyuan Zhao},\n  journal = {Mathematical Problems in Engineering},\n  year = {2014},\n  volume = {2014},\n  number = {1},\n  eid = {251853},\n  publisher = {Wiley},\n  doi = {10.1155/2014/251853},\n  url = {https://doi.org/10.1155/2014/251853}\n}\n"
   },
   {
     "id": "10-1007-978-3-662-46706-0-29",
@@ -3122,6 +3725,38 @@ window.CM_PUBLICATIONS = [
     "doi": "https://doi.org/10.1007/978-3-642-42033-7_19",
     "bibFile": "assets/publications/10-1007-978-3-642-42033-7-19.bib",
     "bibtex": "@inproceedings{10-1007-978-3-642-42033-7-19,\n  title = {{Key Difference Invariant Bias in Block Ciphers}},\n  author = {Andrey Bogdanov and Christina Boura and Vincent Rijmen and Meiqin Wang and Long Wen and Jingyuan Zhao},\n  booktitle = {Advances in Cryptology - ASIACRYPT 2013},\n  series = {Lecture Notes in Computer Science},\n  year = {2013},\n  pages = {357--376},\n  publisher = {Springer Berlin Heidelberg},\n  doi = {10.1007/978-3-642-42033-7_19},\n  url = {https://doi.org/10.1007/978-3-642-42033-7_19}\n}\n"
+  },
+  {
+    "id": "10-1016-j-comnet-2012-04-002",
+    "title": "Efficient HMAC-based secure communication for VANETs",
+    "authors": [
+      "Changhui Hu",
+      "Tat Wing Chim",
+      "Siu-Ming Yiu",
+      "Lucas Chi Kwong Hui",
+      "Victor O.K. Li"
+    ],
+    "venue": "Computer Networks 56(9)",
+    "year": 2012,
+    "publicationYear": 2012,
+    "pages": "2292-2303",
+    "doi": "https://doi.org/10.1016/j.comnet.2012.04.002",
+    "bibFile": "assets/publications/10-1016-j-comnet-2012-04-002.bib",
+    "bibtex": "@article{10-1016-j-comnet-2012-04-002,\n  title = {{Efficient HMAC-based secure communication for VANETs}},\n  author = {Changhui Hu and Tat Wing Chim and S.M. Yiu and Lucas C.K. Hui and Victor O.K. Li},\n  journal = {Computer Networks},\n  year = {2012},\n  volume = {56},\n  number = {9},\n  pages = {2292--2303},\n  publisher = {Elsevier BV},\n  doi = {10.1016/j.comnet.2012.04.002},\n  url = {https://doi.org/10.1016/j.comnet.2012.04.002}\n}\n"
+  },
+  {
+    "id": "10-1007-978-3-642-28658-2-82",
+    "title": "Linear Cryptanalysis of Light-Weight Block Cipher ICEBERG",
+    "authors": [
+      "Yue Sun"
+    ],
+    "venue": "ECWAC 2012",
+    "year": 2012,
+    "publicationYear": 2012,
+    "pages": "529-532",
+    "doi": "https://doi.org/10.1007/978-3-642-28658-2_82",
+    "bibFile": "assets/publications/10-1007-978-3-642-28658-2-82.bib",
+    "bibtex": "@inproceedings{10-1007-978-3-642-28658-2-82,\n  title = {{Linear Cryptanalysis of Light-Weight Block Cipher ICEBERG}},\n  author = {Yue Sun},\n  booktitle = {Advances in Electronic Commerce, Web Application and Communication},\n  year = {2012},\n  pages = {529--532},\n  publisher = {Springer Berlin Heidelberg},\n  doi = {10.1007/978-3-642-28658-2_82},\n  url = {https://doi.org/10.1007/978-3-642-28658-2_82}\n}\n"
   },
   {
     "id": "10-1007-978-3-642-37682-5-13",
@@ -3319,6 +3954,22 @@ window.CM_PUBLICATIONS = [
     "doi": "https://doi.org/10.1587/transfun.e93.a.2744",
     "bibFile": "assets/publications/10-1587-transfun-e93-a-2744.bib",
     "bibtex": "@article{10-1587-transfun-e93-a-2744,\n  title = {{New Differential Cryptanalytic Results for Reduced-Round CAST-128}},\n  author = {Meiqin Wang and Xiaoyun Wang and Kam Pui Chow and Lucas Chi Kwong Hui},\n  journal = {IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences},\n  year = {2010},\n  volume = {E93-A},\n  number = {12},\n  pages = {2744--2754},\n  publisher = {Institute of Electronics, Information and Communications Engineers (IEICE)},\n  doi = {10.1587/transfun.e93.a.2744},\n  url = {https://doi.org/10.1587/transfun.e93.a.2744}\n}\n"
+  },
+  {
+    "id": "10-1007-978-3-642-14423-3-23",
+    "title": "Distinguishing Attack on Secret Prefix MAC Instantiated with Reduced SHA-1",
+    "authors": [
+      "Siyuan Qiao",
+      "Wei Wang",
+      "Keting Jia"
+    ],
+    "venue": "ICISC 2009",
+    "year": 2009,
+    "publicationYear": 2010,
+    "pages": "349-361",
+    "doi": "https://doi.org/10.1007/978-3-642-14423-3_23",
+    "bibFile": "assets/publications/10-1007-978-3-642-14423-3-23.bib",
+    "bibtex": "@inproceedings{10-1007-978-3-642-14423-3-23,\n  title = {{Distinguishing Attack on Secret Prefix MAC Instantiated with Reduced SHA-1}},\n  author = {Siyuan Qiao and Wei Wang and Keting Jia},\n  booktitle = {Information, Security and Cryptology -- ICISC 2009},\n  series = {Lecture Notes in Computer Science},\n  year = {2010},\n  pages = {349--361},\n  publisher = {Springer Berlin Heidelberg},\n  doi = {10.1007/978-3-642-14423-3_23},\n  url = {https://doi.org/10.1007/978-3-642-14423-3_23}\n}\n"
   },
   {
     "id": "10-1007-978-90-481-9151-2-91",
